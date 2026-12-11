@@ -23,6 +23,20 @@ const src = (angle, scene = state.scene, time = state.time) =>
 const angleName = (a) => ANGLES.find(([k]) => k === a)[1];
 const renderAlt = (angle) => `${angleName(angle)} of the Porsche 911 GTS ${SCENE_ALT[state.scene]} ${state.time === 'day' ? 'in daylight' : 'after dark'}`;
 
+function revealWash() {
+  if (!root.hasAttribute('data-entrance-only')) return;
+  delete root.dataset.entranceOnly;
+  render();
+  watchChapterEntrances();
+}
+
+document.querySelector('.wash-hero-cta').addEventListener('click', revealWash);
+window.addEventListener('hashchange', () => {
+  if (!root.hasAttribute('data-entrance-only') || !location.hash || location.hash === '#top') return;
+  revealWash();
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+});
+
 /* ---------- crossfade ---------- */
 const cache = new Map();
 function preload(url) {
@@ -66,6 +80,11 @@ const scanName = document.getElementById('scan-name');
 const thumbs = document.querySelector('.thumbs');
 
 function render() {
+  if (root.hasAttribute('data-entrance-only')) {
+    const hero = document.querySelector('.wash-hero-image');
+    setImage(hero, src(hero.dataset.angle), renderAlt(hero.dataset.angle));
+    return;
+  }
   for (const xf of document.querySelectorAll('.xf[data-angle]')) {
     if (xf === scanXf) continue;
     setImage(xf, src(xf.dataset.angle), renderAlt(xf.dataset.angle));
@@ -148,6 +167,9 @@ document.querySelector('.viewer').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') step(1);
 });
 render();
+
+const arrivalHero = document.querySelector('.wash-hero-image');
+startHeadlightReveal(arrivalHero, () => preload(src(arrivalHero.dataset.angle)));
 
 /* ---------- guided wash ---------- */
 const guidedWash = document.getElementById('guided-wash');
@@ -439,7 +461,9 @@ document.querySelectorAll('.care-card--flip').forEach((card) => {
 });
 
 /* ---------- chapter entrances ---------- */
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+function watchChapterEntrances() {
+  if (root.hasAttribute('data-entrance-only') || !('IntersectionObserver' in window) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const chapters = document.querySelectorAll('#routine, #care-guides > .section, #products, #gallery');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
@@ -456,3 +480,4 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     }
   });
 }
+watchChapterEntrances();

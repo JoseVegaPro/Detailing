@@ -3,631 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2ea">
-  <meta name="description" content="A wash and interior care routine for the Porsche 911 Carrera GTS (992.2), in five steps.">
-  <title>The Wash Log · 911 Carrera GTS</title>
+  <meta name="description" content="An owner’s look at the choices behind a 2027 Porsche 911 Carrera GTS in Ice Grey Metallic and Classic Cognac.">
+  <title>My 911 · Carrera GTS</title>
   <script>
-    (() => {
-      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      try {
-        const saved = localStorage.getItem('wash-log-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch {}
-      document.documentElement.dataset.theme = theme;
-    })();
+    if ((!location.hash || location.hash === "#top") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.arrival = "headlight";
+    try {
+      const saved = localStorage.getItem('wash-log-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=editorial-wash">
-  <script src="viewer.js?v=editorial-wash" defer></script>
+  <link rel="stylesheet" href="build.css?v=paint-14s">
+  <script src="assets/gsap-3.15.1.min.js" defer></script>
+  <script src="arrival.js?v=studio" defer></script>
+  <script src="build.js?v=paint-under-photo" defer></script>
 </head>
 <body id="top">
-  <header class="top">
-    <a class="brand" href="#top">The Wash Log</a>
-    <nav aria-label="Guide">
-      <a href="#guided-wash">Guided wash</a>
-      <a href="#care-guides">Care guides</a>
-      <a href="#products">Products</a>
-      <a href="#gallery">Gallery</a>
-      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
-        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15a8.5 8.5 0 0 1-11.4-11.4A8.5 8.5 0 1 0 20.5 15Z"/></svg>
-        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="wash-hero" aria-labelledby="wash-hero-title">
-      <figure class="wash-hero-image xf" data-angle="04-rear-three-quarter">
-        <img src="assets/courtyard/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the Porsche 911 Carrera GTS" width="1920" height="1080" fetchpriority="high">
-      </figure>
-      <div class="wrap wash-hero-copy">
-        <p class="wash-hero-model">911 Carrera GTS</p>
-        <h1 id="wash-hero-title">Build your <em>wash.</em></h1>
-        <p>Choose what needs attention and build a routine for the car in front of you.</p>
-        <a class="wash-hero-cta" href="#guided-wash">Start guided wash <span aria-hidden="true">↓</span></a>
+<div class="arrival">
+  <div class="arrival-mask" aria-hidden="true"></div>
+  <figure class="build-quote"><blockquote>“Change is easy. Improvement is far more difficult.”</blockquote><figcaption>Ferdinand Porsche</figcaption></figure>
+  <button class="arrival-skip" type="button" hidden>Skip intro</button>
+</div>
+<a class="skip" href="#build">Skip to the story</a>
+<header><div class="bar">
+  <a class="brand" href="#top">My 911</a>
+  <div class="tools">
+    <details class="chapters"><summary>Chapters</summary><nav aria-label="Chapters">
+      <a href="#build">Overview</a><a href="#exterior">Exterior</a><a href="#interior">Interior</a><a href="#driving">Driving</a><a href="#specification">Specification</a>
+    </nav></details>
+    <button hidden type="button" aria-label="Night mode" aria-pressed="false">Night</button>
+  </div>
+</div></header>
+<main id="story-content" tabindex="-1">
+<section id="build" class="studio" aria-labelledby="title">
+  <h1 id="title">911 Carrera GTS</h1>
+  <picture class="scene" data-headlight-x="1115"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/lights-on/01-front-three-quarter.jpg"><img src="assets/studio/day/01-front-three-quarter.jpg" alt="Ice Grey Carrera GTS seen from the front in the studio" width="1920" height="1080" fetchpriority="high"></picture>
+</section>
+<section id="exterior" class="story" aria-labelledby="exterior-title">
+  <h2 id="exterior-title" class="paint-name">Ice Grey<span>Metallic</span></h2>
+  <p class="owner">Ice Grey can look almost silver in daylight. After dark, it takes on the tones around it. Each wipe holds the angle so you can see the light change across the same panels.</p>
+  <div class="paint-sequence">
+    <figure class="paint-study">
+      <div class="paint-frame">
+        <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
+        <img class="paint-night" src="assets/courtyard/night/01-front-three-quarter.jpg" alt="The same front three-quarter view after dark" width="1920" height="1080" loading="lazy">
       </div>
+      <div class="paint-transport" hidden>
+          <span class="paint-progress" aria-hidden="true"><span></span></span>
+          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
+        </div>
+      <figcaption>Front three-quarter · Courtyard</figcaption>
+    </figure>
+    <figure class="paint-study">
+      <div class="paint-frame">
+        <img src="assets/urban/day/03-left-profile.jpg" alt="Side profile view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
+        <img class="paint-night" src="assets/urban/night/03-left-profile.jpg" alt="The same side profile view after dark" width="1920" height="1080" loading="lazy">
+      </div>
+      <div class="paint-transport" hidden>
+          <span class="paint-progress" aria-hidden="true"><span></span></span>
+          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
+        </div>
+      <figcaption>Side profile · City</figcaption>
+    </figure>
+    <figure class="paint-study">
+      <div class="paint-frame">
+        <img src="assets/courtyard/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
+        <img class="paint-night" src="assets/courtyard/night/04-rear-three-quarter.jpg" alt="The same rear three-quarter view after dark" width="1920" height="1080" loading="lazy">
+      </div>
+      <div class="paint-transport" hidden>
+          <span class="paint-progress" aria-hidden="true"><span></span></span>
+          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
+        </div>
+      <figcaption>Rear three-quarter · Courtyard</figcaption>
+    </figure>
+  </div>
+  <details class="option-gallery">
+    <summary>Exterior option photos</summary>
+    <div class="option-sequence">
+    <section class="option-photo-set" aria-labelledby="photo-G7">
+      <h3 id="photo-G7">Ice Grey Metallic</h3>
+      <p>Full-car render of the selected paint.</p>
+      <a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Open full-size render of Ice Grey Metallic"><img src="assets/courtyard/day/03-left-profile.jpg" alt="Ice Grey Metallic" width="1920" height="1080" loading="lazy" decoding="async"></a>
     </section>
-
-    <section class="wash-guide" id="guided-wash" aria-labelledby="guided-wash-title">
-      <div class="wash-stage wrap">
-        <figure class="wash-image xf" data-angle="01-front-three-quarter">
-          <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
-        </figure>
-        <div class="wash-content">
-          <div class="wash-top">
-            <h2 id="guided-wash-title">Guided wash</h2>
-            <a href="#routine">View full wash <span aria-hidden="true">↓</span></a>
-            <a id="wash-plan-link" href="#wash-plan" hidden>My wash <span id="wash-plan-count">(0)</span></a>
-          </div>
-          <p id="wash-plan-status" class="visually-hidden" role="status"></p>
-          <template id="wash-step-controls">
-            <div class="wash-step-controls" role="group" aria-label="Instructions">
-              <p class="wash-step-position" aria-live="polite" aria-atomic="true"></p>
-              <button type="button" data-wash-step="-1">Previous</button>
-              <button type="button" data-wash-step="1">Next step <span aria-hidden="true">→</span></button>
-            </div>
-          </template>
-          <div class="wash-panel" data-wash-panel="start" data-wash-angle="01-front-three-quarter" hidden>
-            <h2 tabindex="-1">What’s on the car today?</h2>
-            <p>Choose what you’re seeing. Start with the area that needs attention.</p>
-            <div class="wash-choices">
-              <button type="button" data-wash-to="light">Light dust or pollen<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="film">Oily road film<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="wheels">Dirty wheels or tires<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="spots">Spots that survived the wash<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="cabin">A dirty interior<span aria-hidden="true">›</span></button>
-            </div>
-          </div>
-          <div class="wash-panel" data-wash-panel="wheels" data-wash-angle="02-wheel-detail" hidden>
-            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">What’s dirty on the wheels?</h2>
-            <p>Pick the surface and the type of dirt.</p>
-            <div class="wash-choices">
-              <button type="button" data-wash-to="tires">Greasy tire sidewalls<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="wheel-finish">Grime on the wheel finish<span aria-hidden="true">›</span></button>
-            </div>
-          </div>
-          <div class="wash-panel" data-wash-panel="spots" data-wash-angle="03-left-profile" hidden>
-            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">What do the spots look like?</h2>
-            <p>Appearance is a clue. If you’re unsure what caused the spots, inspect the clean panel before choosing a treatment.</p>
-            <div class="wash-choices">
-              <button type="button" data-wash-to="water-spots">Rings where water dried<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="iron">Tiny rust-colored specks<span aria-hidden="true">›</span></button>
-            </div>
-          </div>
-          <div class="wash-panel" data-wash-panel="cabin" data-wash-angle="09-front-seats" hidden>
-            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Which surface needs attention?</h2>
-            <p>Use a cleaner suited to the material.</p>
-            <div class="wash-choices">
-              <button type="button" data-wash-to="leather">Leather with body oils<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="carpet">Carpet stains<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="plastics">Sticky plastics<span aria-hidden="true">›</span></button>
-              <button type="button" data-wash-to="glass">Hazy or fingerprinted glass<span aria-hidden="true">›</span></button>
-            </div>
-          </div>
-          <div class="wash-panel" data-wash-panel="light" data-wash-angle="05-overhead" hidden>
-            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Foam the paint, then contact wash</h2>
-            <ol class="wash-actions">
-              <li><strong>Pre-rinse</strong><span>Flush off loose grit before touching the paint.</span></li>
-              <li><strong>Foam</strong><span>Apply Adam’s Mega Foam and rinse it off before the mitt wash.</span></li>
-              <li><strong>Contact wash</strong><span>Use pH-neutral shampoo and a clean mitt, then rinse.</span></li>
-            </ol>
-            <p class="wash-kit">From your kit <a href="#kit-mega-foam">Adam’s Mega Foam</a></p>
-            <a class="wash-detail" href="#paint">Open contact wash <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="film" data-wash-angle="03-left-profile" hidden>
-            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Loosen the road film first</h2>
-            <ol class="wash-actions">
-              <li><strong>Pre-rinse</strong><span>Rinse loose dirt and work on cool paint.</span></li>
-              <li><strong>Break down the film</strong><span>Use a paint-safe alkaline pre-wash and rinse it off before it dries.</span></li>
-              <li><strong>Contact wash</strong><span>Use shampoo and a clean mitt once the pre-wash is rinsed away.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#prewash">Open pre-wash <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="tires" data-wash-angle="02-wheel-detail" hidden>
-            <button type="button" class="wash-back" data-wash-to="wheels"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Clean the tire sidewalls</h2>
-            <ol class="wash-actions">
-              <li><strong>Start on cool tires</strong><span>Use dedicated tire tools and keep the cleaner on compatible surfaces.</span></li>
-              <li><strong>Clean and rinse</strong><span>Dilute Green Star as directed for the job. Agitate the sidewalls and rinse before the cleaner dries.</span></li>
-            </ol>
-            <p class="wash-kit">From your kit <a href="#kit-green-star">Koch-Chemie Green Star</a></p>
-            <a class="wash-detail" href="#wheels">Open wheels step <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="wheel-finish" data-wash-angle="02-wheel-detail" hidden>
-            <button type="button" class="wash-back" data-wash-to="wheels"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Clean the wheel finish</h2>
-            <ol class="wash-actions">
-              <li><strong>Cool and rinse the wheel</strong><span>Flush grit away before using a brush.</span></li>
-              <li><strong>Use a compatible cleaner</strong><span>For ordinary grime, start with a neutral wheel cleaner approved for the wheel finish and brake setup. Rinse thoroughly.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#wheels">Open wheels step <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="water-spots" data-wash-angle="03-left-profile" hidden>
-            <button type="button" class="wash-back" data-wash-to="spots"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Treat mineral deposits</h2>
-            <ol class="wash-actions">
-              <li><strong>Start on clean paint</strong><span>Confirm the marks remain after a normal wash.</span></li>
-              <li><strong>Spot-treat</strong><span>Use a compatible water-spot remover as directed. Test a small area first and rinse as the label directs.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#chemistry">Open exterior guide <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="iron" data-wash-angle="03-left-profile" hidden>
-            <button type="button" class="wash-back" data-wash-to="spots"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Remove embedded iron</h2>
-            <ol class="wash-actions">
-              <li><strong>Choose when to apply</strong><span>Use iron remover after the contact wash by default. After the pre-wash rinse is an option if the label permits it and loose dirt is gone.</span></li>
-              <li><strong>Treat and rinse</strong><span>Use on cool, compatible paint. Follow the label’s dwell time and rinse thoroughly before the product dries.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#chemistry">Open exterior guide <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="leather" data-wash-angle="09-front-seats" hidden>
-            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Lift body oils from leather</h2>
-            <ol class="wash-actions">
-              <li><strong>Remove loose grit</strong><span>Wipe the leather with a soft cloth first.</span></li>
-              <li><strong>Clean the affected area</strong><span>Test diluted Pol Star in a hidden spot on compatible leather. Lift the residue with a damp microfiber cloth.</span></li>
-            </ol>
-            <p class="wash-kit">From your kit <a href="#kit-pol-star">Koch-Chemie Pol Star</a></p>
-            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="carpet" data-wash-angle="10-rear-seats" hidden>
-            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Spot-clean the carpet</h2>
-            <ol class="wash-actions">
-              <li><strong>Remove what you can</strong><span>Vacuum dry grit and blot fresh spills.</span></li>
-              <li><strong>Treat the stain</strong><span>Test diluted Pol Star for colorfastness first. Spot-clean compatible carpet and lift the residue with a damp cloth.</span></li>
-            </ol>
-            <p class="wash-kit">From your kit <a href="#kit-pol-star">Koch-Chemie Pol Star</a></p>
-            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="plastics" data-wash-angle="08-dashboard" hidden>
-            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Remove sticky residue from plastics</h2>
-            <ol class="wash-actions">
-              <li><strong>Lift the residue</strong><span>Use a microfiber cloth and a cleaner approved for the plastic finish. Test in a hidden spot.</span></li>
-              <li><strong>Wipe away cleaner residue</strong><span>Follow the label for screens, glossy trim, and other sensitive finishes.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="wash-panel" data-wash-panel="glass" data-wash-angle="08-dashboard" hidden>
-            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
-            <h2 tabindex="-1">Clear the interior glass</h2>
-            <ol class="wash-actions">
-              <li><strong>Clean the haze</strong><span>Use an automotive glass cleaner and a clean glass cloth. For tinted glass, choose a cleaner approved for the tint film.</span></li>
-              <li><strong>Finish with a dry cloth</strong><span>Buff away streaks with a separate clean glass cloth.</span></li>
-            </ol>
-            <p class="wash-kit">Your kit lists no direct match for this job.</p>
-            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-      </div>
+    <section class="option-photo-set" aria-labelledby="photo-6FU">
+      <h3 id="photo-6FU">Exterior-color mirror bases</h3>
+      <a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Open full-size render of Exterior-color mirror bases"><img src="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" alt="Exterior-color mirror bases" width="1920" height="1080" loading="lazy" decoding="async"></a>
     </section>
-
-    <section class="wash-plan wrap" id="wash-plan" aria-labelledby="wash-plan-title" hidden>
-      <div class="wash-plan-heading">
-        <h2 id="wash-plan-title">My wash</h2>
-        <a class="secondary-link" href="#guided-wash">Back to guided wash <span aria-hidden="true">↑</span></a>
-      </div>
-      <ol id="wash-plan-tasks"></ol>
+    <section class="option-photo-set" aria-labelledby="photo-8JU">
+      <h3 id="photo-8JU">Tinted HD Matrix LED headlights</h3>
+      <a href="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" aria-label="Open full-size render of Tinted HD Matrix LED headlights"><img src="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" alt="Tinted HD Matrix LED headlights" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <a href="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" aria-label="Open full-size render of Tinted HD Matrix LED headlights"><img src="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" alt="Tinted HD Matrix LED headlights" width="1920" height="1080" loading="lazy" decoding="async"></a>
     </section>
-
-    <section class="routine-carousel wrap" id="routine" aria-labelledby="routine-title">
-      <div class="routine-heading">
-        <h2 id="routine-title">Five steps to a clean GTS</h2>
-        <div class="routine-controls" role="group" aria-label="Carousel controls" hidden>
-          <button type="button" data-routine-direction="-1" aria-label="Previous wash step" aria-controls="routine-track" aria-disabled="true">‹</button>
-          <p id="routine-position" aria-live="polite" aria-atomic="true">1 of 5</p>
-          <button type="button" data-routine-direction="1" aria-label="Next wash step" aria-controls="routine-track">›</button>
-        </div>
-      </div>
-      <ol class="steps" id="routine-track" role="list" tabindex="0" aria-label="Wash steps">
-        <li class="step" id="wheels">
-          <figure class="xf" data-angle="02-wheel-detail"><img src="assets/courtyard/day/02-wheel-detail.jpg" alt="Close-up of the GTS front wheel and red brake caliper" width="1920" height="1080" loading="lazy"></figure>
-          <div class="step-copy">
-            <h2>Wheels first</h2>
-            <p>Work on cool wheels with a cleaner approved for the finish and brake setup. Use dedicated wheel tools and rinse each wheel before moving on.</p>
-          </div>
-        </li>
-        <li class="step" id="prewash">
-          <figure class="xf" data-angle="05-overhead"><img src="assets/urban/day/05-overhead.jpg" alt="Overhead view of the GTS showing the roof and body panels" width="1920" height="1080" loading="lazy"></figure>
-          <div class="step-copy">
-            <h2>Pre-wash</h2>
-            <p>Rinse off loose grit. Use foam for light dirt or a paint-safe alkaline pre-wash for oily road film. Rinse thoroughly before the mitt wash.</p>
-            <p class="step-option"><strong>Optional chemical decon.</strong> After the pre-wash rinse, treat embedded iron only if the product directions allow use before the contact wash and the paint is free of loose dirt and grit. Otherwise, treat it after Step 3.</p>
-          </div>
-        </li>
-        <li class="step" id="paint">
-          <figure class="xf" data-angle="03-left-profile"><img src="assets/studio/day/03-left-profile.jpg" alt="Side profile showing the GTS paint and lower panels" width="1920" height="1080" loading="lazy"></figure>
-          <div class="step-copy">
-            <h2>Contact wash</h2>
-            <p>Wash from the roof down with pH-neutral shampoo and a clean, well-lubricated mitt. Save the dirtiest lower panels for last, then rinse the paint.</p>
-            <p class="step-option"><strong>Optional clay.</strong> After the contact wash and any chemical decon, clay thoroughly cleaned paint with clay lubricant if bonded contamination remains.</p>
-          </div>
-        </li>
-        <li class="step" id="dry">
-          <figure class="xf" data-angle="04-rear-three-quarter"><img src="assets/urban/night/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the GTS with its light bar lit" width="1920" height="1080" loading="lazy"></figure>
-          <div class="step-copy">
-            <h2>Protect and dry</h2>
-            <p>If you’re topping up protection with WetCoat, apply it to clean, wet panels and rinse immediately. Dry with a clean microfiber towel and check the mirrors and panel gaps for trapped water.</p>
-          </div>
-        </li>
-        <li class="step" id="interior">
-          <figure class="xf" data-angle="09-front-seats"><img src="assets/courtyard/day/09-front-seats.jpg" alt="Close-up of the GTS front seats and cabin trim" width="1920" height="1080" loading="lazy"></figure>
-          <div class="step-copy">
-            <h2>Give the cabin a once-over</h2>
-            <p>Vacuum loose dust and grit from the mats and seat seams. Wipe surfaces with a clean microfiber cloth and use a cleaner approved for the specific material. Test any new product on a hidden spot first.</p>
-          </div>
-        </li>
-      </ol>
+    <section class="option-photo-set" aria-labelledby="photo-58Y">
+      <h3 id="photo-58Y">20/21-inch Carrera GTS wheels</h3>
+      <a href="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" aria-label="Open full-size render of 20/21-inch Carrera GTS wheels"><img src="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" alt="20/21-inch Carrera GTS wheels" width="1920" height="1080" loading="lazy" decoding="async"></a>
     </section>
-
-    <div id="care-guides">
-      <div class="care-tab-bar">
-        <nav class="wrap care-tabs" aria-label="Care guides">
-          <a id="exterior-tab" href="#chemistry">Exterior</a>
-          <a id="interior-tab" href="#interior-care">Interior</a>
-          <a id="protection-tab" href="#protection">Paint Protection</a>
-        </nav>
-      </div>
-
-      <section class="section" id="chemistry" aria-labelledby="chemistry-title">
-        <div class="wrap">
-          <div class="care-explorer" data-care-explorer>
-            <div class="care-explorer-copy">
-              <h2 id="chemistry-title">Exterior care</h2>
-              <p class="section-intro">Compare acidic, neutral, and alkaline cleaners by wash step.</p>
-              <div class="care-filters" role="group" aria-label="Wash step" aria-controls="exterior-matrix" hidden>
-                <button type="button" data-care-filter="all" data-care-angle="01-front-three-quarter" aria-pressed="true">All steps</button>
-                <button type="button" data-care-filter="prewash" data-care-angle="05-overhead" aria-pressed="false">Pre-wash</button>
-                <button type="button" data-care-filter="wheels" data-care-angle="02-wheel-detail" aria-pressed="false">Wheels &amp; tires</button>
-                <button type="button" data-care-filter="decon" data-care-angle="03-left-profile" aria-pressed="false">Decontamination</button>
-              </div>
-            </div>
-            <div class="care-explorer-image xf" data-angle="01-front-three-quarter">
-              <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
-            </div>
-          </div>
-          <div class="ph-spectrum" aria-hidden="true">
-            <div><span>0 · Acidic</span><span>7 · Neutral</span><span>14 · Alkaline</span></div>
-          </div>
-          <table id="exterior-matrix" class="care-matrix care-matrix--exterior" role="table" aria-labelledby="chemistry-title" aria-describedby="chemistry-note">
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">Wash step</th>
-                <th scope="col" role="columnheader">Acidic <span>Below pH 7</span></th>
-                <th scope="col" role="columnheader">pH-neutral <span>pH 7</span></th>
-                <th scope="col" role="columnheader">Alkaline <span>Above pH 7</span></th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr role="row" data-care-row="prewash">
-                <th scope="row" role="rowheader">Pre-wash</th>
-                <td class="care-empty" role="cell"></td>
-                <td role="cell">
-                  <div class="care-card care-card--flip">
-                    <div class="care-flip-faces">
-                      <div class="care-flip-front">
-                        <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
-                        <p class="care-issue"><strong>Light surface dirt</strong></p>
-                        <p>A pH-neutral pre-wash foam helps loosen light dirt before rinsing.</p>
-                      </div>
-                      <div class="care-flip-back" id="reveal-light-dirt" hidden inert aria-hidden="true">
-                        <p class="care-category">What I use</p>
-                        <p class="care-issue"><strong><a href="#kit-mega-foam">Adam’s Mega Foam</a></strong></p>
-                        <p>Foam the pre-rinsed paint, then rinse before the mitt wash.</p>
-                      </div>
-                    </div>
-                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-light-dirt" aria-label="What I use for light surface dirt" hidden>What I use <span aria-hidden="true">↻</span></button>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Alkaline · Above pH 7</p>
-                    <p class="care-issue"><strong>Oily road film</strong></p>
-                    <p>A paint-safe alkaline pre-wash helps loosen oily grime before the mitt wash.</p>
-                  </div>
-                </td>
-              </tr>
-              <tr role="row" data-care-row="wheels">
-                <th scope="row" role="rowheader">Wheels &amp; tires</th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Acidic · Below pH 7</p>
-                    <p class="care-issue"><strong>Mineral buildup</strong></p>
-                    <p>An acidic wheel cleaner can dissolve mineral deposits on compatible wheel finishes.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
-                    <p class="care-issue"><strong>Everyday wheel grime</strong></p>
-                    <p>A neutral wheel cleaner helps lift light dirt during a maintenance wash.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card care-card--flip">
-                    <div class="care-flip-faces">
-                      <div class="care-flip-front">
-                        <p class="care-category" aria-hidden="true">Alkaline · Above pH 7</p>
-                        <p class="care-issue"><strong>Greasy tire grime</strong></p>
-                        <p>An alkaline cleaner helps lift oily residue from compatible rubber.</p>
-                      </div>
-                      <div class="care-flip-back" id="reveal-tire-grime" hidden inert aria-hidden="true">
-                        <p class="care-category">What I use</p>
-                        <p class="care-issue"><strong><a href="#kit-green-star">Koch-Chemie Green Star</a></strong></p>
-                        <p>Dilute as directed for the surface. Work on cool tires and rinse before it dries.</p>
-                      </div>
-                    </div>
-                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-tire-grime" aria-label="What I use for greasy tire grime" hidden>What I use <span aria-hidden="true">↻</span></button>
-                  </div>
-                </td>
-              </tr>
-              <tr role="row" data-care-row="decon">
-                <th scope="row" role="rowheader">Decontamination <span>As needed</span></th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Acidic · Below pH 7</p>
-                    <p class="care-issue"><strong>Mineral water spots</strong></p>
-                    <p>An acidic water-spot remover can dissolve deposits left by dried water.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
-                    <p class="care-issue"><strong>Embedded iron</strong></p>
-                    <p>A pH-neutral iron remover helps release iron particles from compatible surfaces.</p>
-                  </div>
-                </td>
-                <td class="care-empty" role="cell"></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="note" id="chemistry-note">Dilution can change pH. Follow the label for surface compatibility, dilution, and dwell time.</p>
-        </div>
-      </section>
-
-      <section class="section tint" id="interior-care" aria-labelledby="interior-care-title">
-        <div class="wrap">
-          <div class="care-explorer" data-care-explorer>
-            <div class="care-explorer-copy">
-              <h2 id="interior-care-title">Interior care</h2>
-              <p class="section-intro">Find the right approach for routine cleanup and specific stains.</p>
-              <div class="care-filters" role="group" aria-label="Surface" aria-controls="interior-matrix" hidden>
-                <button type="button" data-care-filter="all" data-care-angle="09-front-seats" aria-pressed="true">All surfaces</button>
-                <button type="button" data-care-filter="leather" data-care-angle="09-front-seats" aria-pressed="false">Leather</button>
-                <button type="button" data-care-filter="plastics" data-care-angle="08-dashboard" aria-pressed="false">Plastics</button>
-                <button type="button" data-care-filter="carpets" data-care-angle="10-rear-seats" aria-pressed="false">Carpets &amp; mats</button>
-                <button type="button" data-care-filter="glass" data-care-angle="08-dashboard" aria-pressed="false">Glass</button>
-              </div>
-            </div>
-            <div class="care-explorer-image xf" data-angle="09-front-seats">
-              <img src="assets/courtyard/day/09-front-seats.jpg" alt="Front seats of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
-            </div>
-          </div>
-          <table id="interior-matrix" class="care-matrix care-matrix--interior" role="table" aria-labelledby="interior-care-title">
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">Material</th>
-                <th scope="col" role="columnheader">Routine cleanup</th>
-                <th scope="col" role="columnheader">Specific problems</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              <tr role="row" data-care-row="leather">
-                <th scope="row" role="rowheader">Leather</th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
-                    <p class="care-issue"><strong>Dust and light dirt</strong></p>
-                    <p>Wipe with a soft microfiber cloth.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card care-card--flip">
-                    <div class="care-flip-faces">
-                      <div class="care-flip-front">
-                        <p class="care-category" aria-hidden="true">Specific problems</p>
-                        <p class="care-issue"><strong>Body oils on high-touch areas</strong></p>
-                        <p>Use a cleaner approved for the leather finish.</p>
-                      </div>
-                      <div class="care-flip-back" id="reveal-leather-oils" hidden inert aria-hidden="true">
-                        <p class="care-category">What I use</p>
-                        <p class="care-issue"><strong><a href="#kit-pol-star">Koch-Chemie Pol Star</a></strong></p>
-                        <p>Use on compatible leather. Test a hidden spot, then lift the residue with a damp microfiber cloth.</p>
-                      </div>
-                    </div>
-                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-leather-oils" aria-label="What I use for body oils on high-touch areas" hidden>What I use <span aria-hidden="true">↻</span></button>
-                  </div>
-                </td>
-              </tr>
-              <tr role="row" data-care-row="plastics">
-                <th scope="row" role="rowheader">Plastics</th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
-                    <p class="care-issue"><strong>Dust and fingerprints</strong></p>
-                    <p>Use a soft microfiber cloth and a compatible interior cleaner as needed.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Specific problems</p>
-                    <p class="care-issue"><strong>Sticky residue or greasy marks</strong></p>
-                    <p>Use a plastic-safe interior cleaner.</p>
-                  </div>
-                </td>
-              </tr>
-              <tr role="row" data-care-row="carpets">
-                <th scope="row" role="rowheader">Carpets &amp; mats</th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
-                    <p class="care-issue"><strong>Sand and crumbs</strong></p>
-                    <p>Vacuum loose debris.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card care-card--flip">
-                    <div class="care-flip-faces">
-                      <div class="care-flip-front">
-                        <p class="care-category" aria-hidden="true">Specific problems</p>
-                        <p class="care-issue"><strong>Spills and tracked-in stains</strong></p>
-                        <p>Blot spills promptly and use a carpet-safe spot cleaner on stains.</p>
-                      </div>
-                      <div class="care-flip-back" id="reveal-carpet-stains" hidden inert aria-hidden="true">
-                        <p class="care-category">What I use</p>
-                        <p class="care-issue"><strong><a href="#kit-pol-star">Koch-Chemie Pol Star</a></strong></p>
-                        <p>After blotting the spill, spot-clean compatible carpet. Test for colorfastness first.</p>
-                      </div>
-                    </div>
-                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-carpet-stains" aria-label="What I use for spills and tracked-in stains" hidden>What I use <span aria-hidden="true">↻</span></button>
-                  </div>
-                </td>
-              </tr>
-              <tr role="row" data-care-row="glass">
-                <th scope="row" role="rowheader">Interior glass</th>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
-                    <p class="care-issue"><strong>Fingerprints and haze</strong></p>
-                    <p>Use an automotive glass cleaner and a clean glass cloth.</p>
-                  </div>
-                </td>
-                <td role="cell">
-                  <div class="care-card">
-                    <p class="care-category" aria-hidden="true">Specific problems</p>
-                    <p class="care-issue"><strong>Film on tinted glass</strong></p>
-                    <p>Use a glass cleaner approved for the tint film.</p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="section" id="protection" aria-labelledby="protection-title">
-        <div class="wrap">
-          <h2 id="protection-title">Toppers and ceramic coatings</h2>
-          <ol class="protection-layers" aria-label="Paint protection layers, from the outer layer down">
-            <li>Topper <span>Optional maintenance layer</span></li>
-            <li>Ceramic coating <span>Durable base layer</span></li>
-            <li>Paint <span>Prepared surface</span></li>
-          </ol>
-          <div class="protection-cards">
-            <article class="care-card care-card--flip">
-              <div class="care-flip-faces">
-                <div class="care-flip-front">
-                  <p class="care-category">Topper</p>
-                  <h3>Refresh water repellency during a wash</h3>
-                  <p>A topper is a quick maintenance step for compatible surfaces. Some formulas also provide short-term protection on their own.</p>
-                  <a class="care-source" href="https://gyeon.co/product/wetcoat/" aria-label="Topper application source from Gyeon">Application reference <span aria-hidden="true">↗</span></a>
-                </div>
-                <div class="care-flip-back" id="reveal-water-repellency" hidden inert aria-hidden="true">
-                  <p class="care-category">What I use</p>
-                  <p class="care-issue"><strong><a href="#kit-wetcoat">Gyeon WetCoat</a></strong></p>
-                  <p>Apply to a clean, wet panel and rinse immediately before drying.</p>
-                </div>
-              </div>
-              <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-water-repellency" aria-label="What I use for water repellency" hidden>What I use <span aria-hidden="true">↻</span></button>
-            </article>
-            <article class="care-card">
-              <p class="care-category">Ceramic coating</p>
-              <h3>Build a durable base layer for the paint</h3>
-              <p>A ceramic coating is a longer-lasting layer that requires clean, prepared paint and time to cure. A compatible topper can help maintain water repellency after the coating has cured.</p>
-              <a class="care-source" href="https://gyeon.co/wp-content/uploads/2022/01/paint-coatings-manual.pdf" aria-label="Ceramic coating application source from Gyeon">Application reference <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
+    <section class="option-photo-set" aria-labelledby="photo-8VG">
+      <h3 id="photo-8VG">Taillight strip with Porsche logo</h3>
+      <a href="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" aria-label="Open full-size render of Taillight strip with Porsche logo"><img src="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" alt="Taillight strip with Porsche logo" width="1920" height="1080" loading="lazy" decoding="async"></a>
+      <a href="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" aria-label="Open full-size render of Taillight strip with Porsche logo"><img src="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" alt="Taillight strip with Porsche logo" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    </section>
+    <section class="option-photo-set" aria-labelledby="photo-2W6">
+      <h3 id="photo-2W6">Exclusive Design fuel cap</h3>
+      <p>The render compares the standard cap with the Exclusive Design cap on the right.</p>
+      <a href="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" aria-label="Open full-size render of Exclusive Design fuel cap"><img src="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" alt="Exclusive Design fuel cap" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    </section>
+    <section class="option-photo-set" aria-labelledby="photo-4GP">
+      <h3 id="photo-4GP">Windscreen with grey top tint</h3>
+      <p>Front view showing the windscreen area.</p>
+      <a href="assets/courtyard/day/06-front.jpg" aria-label="Open full-size render of Windscreen with grey top tint"><img src="assets/courtyard/day/06-front.jpg" alt="Windscreen with grey top tint" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    </section>
+    <section class="option-photo-set" aria-labelledby="photo-1G8">
+      <h3 id="photo-1G8">Tire sealant and electric compressor</h3>
+      <p>Wheel shown for context. The repair kit is separate.</p>
+      <a href="assets/courtyard/day/02-wheel-detail.jpg" aria-label="Open full-size render of Tire sealant and electric compressor"><img src="assets/courtyard/day/02-wheel-detail.jpg" alt="Tire sealant and electric compressor" width="1920" height="1080" loading="lazy" decoding="async"></a>
+    </section>
     </div>
-
-    <section class="section tint" id="products" aria-labelledby="kit-title">
-      <div class="wrap">
-        <h2 id="kit-title">The detailing kit.</h2>
-        <p class="section-intro">What each product does and when I reach for it.</p>
-        <div class="kit">
-          <article>
-            <p class="product-type">Snow foam</p>
-            <h3 id="kit-mega-foam">Adam’s Mega Foam</h3>
-            <p class="product-description">A concentrated, pH-neutral soap for a foam cannon or gun. Apply it during the foam stage and rinse before the mitt wash.</p>
-            <a class="product-use" href="#prewash">Pre-wash <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Alkaline cleaner</p>
-            <h3 id="kit-green-star">Koch-Chemie Green Star</h3>
-            <p class="product-description">A concentrated all-purpose cleaner for tires, compatible wheel finishes, and stubborn grime such as bug residue. Dilute it for the job and rinse before it dries.</p>
-            <a class="product-use" href="#wheels">Wheels and tires <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Rinseless wash</p>
-            <h3>Armour Detail Supply Hero</h3>
-            <p class="product-description">A wash solution for light maintenance that skips the final hose rinse. Pre-rinse heavy grit before wiping. Use the label’s dilution for each application.</p>
-            <p class="product-use">Between full washes</p>
-          </article>
-          <article>
-            <p class="product-type">Interior cleaner</p>
-            <h3 id="kit-pol-star">Koch-Chemie Pol Star</h3>
-            <p class="product-description">A low-residue cleaner for compatible leather, Alcantara, and interior textiles. Test a hidden spot first, then lift the foam and loosened dirt with a clean towel.</p>
-            <a class="product-use" href="#interior">Cabin care <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Rubber and trim dressing</p>
-            <h3>CarPro PERL</h3>
-            <p class="product-description">A water-based dressing for clean tire sidewalls and compatible plastic or rubber trim. Use the label’s dilution for the surface.</p>
-            <a class="product-use" href="#wheels">After tire cleaning <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Spray-on protection</p>
-            <h3 id="kit-wetcoat">Gyeon WetCoat</h3>
-            <p class="product-description">An optional topper that helps water bead and run off. Spray it on clean, wet surfaces and rinse immediately before drying.</p>
-            <a class="product-use" href="#dry">Before drying <span aria-hidden="true">›</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark" id="gallery" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <p class="label">Gallery</p>
-        <h2 id="gallery-title">Every angle.</h2>
-        <div class="viewer">
-          <div class="xf" id="scan-xf" data-angle="01-front-three-quarter">
-            <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view" width="1920" height="1080" loading="lazy">
-          </div>
-          <button type="button" class="arrow prev" aria-label="Previous angle" hidden>‹</button>
-          <button type="button" class="arrow next" aria-label="Next angle" hidden>›</button>
-        </div>
-        <div class="viewer-bar">
-          <p id="scan-name" aria-live="polite">Front three-quarter</p>
-          <div class="env" role="group" aria-label="Environment" hidden>
-            <div class="seg" role="group" aria-label="Scene">
-              <button type="button" data-scene="courtyard" aria-pressed="true">Courtyard</button>
-              <button type="button" data-scene="studio" aria-pressed="false">Studio</button>
-              <button type="button" data-scene="urban" aria-pressed="false">Urban</button>
-            </div>
-          </div>
-        </div>
-        <div class="thumbs" role="group" aria-label="Choose an angle" hidden></div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <span>The Wash Log · Porsche configurator renders</span>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
+  </details>
+</section>
+<section id="interior" class="story" aria-labelledby="interior-title">
+  <h2 id="interior-title">Inside the 911</h2>
+  <div class="photo-walkthrough">
+    <figure><figcaption><strong>Two-tone Club Leather in Basalt Black and Classic Cognac</strong>The Cognac leather wraps around the door pull. This is the warm half of the two-tone interior, paired with Basalt Black above.</figcaption><img src="assets/Build/detail_IZC_l_2.70436afe85bd2e47dffed197055958e7.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_IZC_l_1.3fa077287b7aeef3ea57463afc2a1ae2.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>930 Leather Package</strong>The stitched panels run across the seat centre. This detail render shows their shape in black leather.</figcaption><img src="assets/Build/detail_M3HB_l_0.8a4e21a0c313f528d315f7f55d83ccfc.jpg" alt="930 Leather Package" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M3HB_l_2.abf76d9fc771fcf69cfcd83d722d8d41.jpg" alt="930 Leather Package, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>930 stitching on the door</strong>The stitched panels carry the seat pattern onto the door. This configurator detail shows the stitching in black leather.</figcaption><img src="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" alt="Horizontal stitching on the 930 Leather Package door panel" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Matte carbon interior package with black accents</strong>The narrow strip across the passenger door shows the carbon weave and its low-sheen finish.</figcaption><img src="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" alt="Matte carbon interior package with black accents" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M5MH_l_0.1d825dbadda8cbcf8da3bee46987ca79.jpg" alt="Matte carbon interior package with black accents, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" alt="Matte carbon interior package with black accents, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Adaptive Sports Seats Plus, 18-way with memory</strong>The switches on the side of the seat put the adjustments within reach. The memory function saves the driving position.</figcaption><img src="assets/Build/detail_MQ1J_l_1.44219fc498e45822ad31d54e6756e584.jpg" alt="Adaptive Sports Seats Plus, 18-way with memory" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_MQ1J_l_2.c19f646ff3c9f7f35cad0f732cc8f3af.jpg" alt="Adaptive Sports Seats Plus, 18-way with memory, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Heated leather GT Sport steering wheel with matte carbon trim</strong>A leather rim and matte carbon trim bring the cabin materials together at the wheel. Heating adds comfort on cold mornings.</figcaption><img src="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" alt="Heated leather GT Sport steering wheel with matte carbon trim" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Porsche crest on headrests</strong></figcaption><img src="assets/Build/detail_M3J7_l_0.d7b571ec616b01a6fb709d0f401dc0d5.jpg" alt="Porsche crest on headrests" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Rear seats</strong></figcaption><img src="assets/Build/detail_M3UG_l_0.45e92709c3b4bea6751dc042460a7862.jpg" alt="Rear seats" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Race-Tex seat belt outlet trim</strong></figcaption><img src="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" alt="Race-Tex seat belt outlet trim" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M3B5_l_1.5a634c607fd41f817b0fe236efec2c43.jpg" alt="Race-Tex seat belt outlet trim, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Race-Tex sun visors</strong></figcaption><img src="assets/Build/detail_M5XK_l_0.112636de59c7281d2e0bc27d1e007334.jpg" alt="Race-Tex sun visors" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Aluminium pedals</strong></figcaption><img src="assets/Build/detail_MVF3_l_0.39124998b7bc4362162ac9a66eb1b9b8.jpg" alt="Aluminium pedals" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Passenger footwell storage net</strong></figcaption><img src="assets/Build/detail_MQE3_l_0.0dffbc95e7f7e4f6af8bc6e8d6a1f098.jpg" alt="Passenger footwell storage net" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Painted vehicle key and pouch</strong>The configurator render illustrates the option with a red key.</figcaption><img src="assets/Build/detail_CBYE_l_0.299a11faf859a65c9f7459d384c907d5.jpg" alt="Painted vehicle key and pouch" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Front seat ventilation</strong>Front seats shown for context.</figcaption><img src="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" alt="Front seat ventilation" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Three-point automatic seat belts</strong>Seat belt shown with the Race-Tex outlet trim.</figcaption><img src="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" alt="Three-point automatic seat belts" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>BOSE Surround Sound System</strong></figcaption><img src="assets/Build/detail_M9VL_l_1.8b1cbec83ac7972357cc6fbc760a851a.jpg" alt="BOSE Surround Sound System" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M9VL_l_2.5dc4004e5106104edfc3d2e9373f9a63.jpg" alt="BOSE Surround Sound System, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Ionizer</strong>Dashboard and air vents shown for context.</figcaption><img src="assets/courtyard/day/08-dashboard.jpg" alt="Ionizer" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>The finished cabin</strong>Classic Cognac seats and doors sit beneath the Basalt Black dashboard. Here the individual choices come together in the configured car.</figcaption><picture class="scene"><source media="(prefers-color-scheme: dark)" srcset="assets/courtyard/night/09-front-seats.jpg"><img src="assets/courtyard/day/09-front-seats.jpg" alt="Classic Cognac front seats beneath the black dashboard" width="1920" height="1080" loading="lazy"></picture></figure>
+  </div>
+</section>
+<section id="driving" class="story" aria-labelledby="driving-title">
+  <h2 id="driving-title">On the road</h2>
+  <div class="photo-walkthrough">
+    <figure><figcaption><strong>Front axle lift</strong>I chose the lift for steep ramps. It raises the front end when the nose needs extra clearance.</figcaption><img src="assets/Build/detail_M2UH_l_0.ad1a6762c2e228abaf9558a834bf7c2e.jpg" alt="Front axle lift" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Porsche Dynamic Chassis Control (PDCC)</strong>I chose PDCC to help keep the body level through bends.</figcaption><img src="assets/Build/detail_M1P7_l_0.4319e004bc14f6e4326859b857529a15.jpg" alt="Porsche Dynamic Chassis Control (PDCC)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure class="alternate-photo"><img src="assets/Build/detail_M1P7_l_1.fda9b1adfc720695eb397f036c52104a.jpg" alt="Porsche Dynamic Chassis Control (PDCC)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Eight-speed Porsche Doppelkupplung (PDK)</strong>The standard eight-speed dual-clutch gearbox handles shifts. The render shows the centre console.</figcaption><img src="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" alt="Eight-speed Porsche Doppelkupplung (PDK)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Power Steering Plus</strong>Power Steering Plus makes the wheel lighter to turn at low speeds. The steering wheel is shown for context.</figcaption><img src="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" alt="Power Steering Plus" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Active Parking Support with surround-view cameras</strong>The surround-view cameras help me see where the car sits in a tight parking space. The overhead render shows the car from a similar perspective.</figcaption><img src="assets/courtyard/day/05-overhead.jpg" alt="Active Parking Support with surround-view cameras" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Porsche Entry</strong>Porsche Entry lets me unlock the car with the key still in my pocket. The side view shows the door area.</figcaption><img src="assets/courtyard/day/03-left-profile.jpg" alt="Porsche Entry" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Lane Change Assist</strong>Lane Change Assist warns of vehicles alongside. The photo shows the side mirror.</figcaption><img src="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" alt="Lane Change Assist" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Adaptive Cruise Control</strong>Adaptive Cruise Control adjusts speed to maintain a gap to the car ahead. The front view is shown for context.</figcaption><img src="assets/courtyard/day/06-front.jpg" alt="Adaptive Cruise Control" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>Porsche dashcam preparation</strong>The car is prepared for a separate Porsche dashcam. The front view shows the windscreen area.</figcaption><img src="assets/courtyard/day/06-front.jpg" alt="Porsche dashcam preparation" width="1920" height="1080" loading="lazy" decoding="async"></figure>
+    <figure><figcaption><strong>The GTS on the road</strong>From the ramp out of the car park to the first bend and the longer drive home.</figcaption><picture class="scene"><source media="(prefers-color-scheme: dark)" srcset="assets/urban/night/04-rear-three-quarter.jpg"><img src="assets/urban/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the GTS in an urban setting" width="1920" height="1080" loading="lazy"></picture></figure>
+  </div>
+</section>
+<section id="specification" class="specs" aria-labelledby="spec-title">
+  <h2 id="spec-title">The specification</h2>
+<article class="decision"><h3>Keeping the shape clear</h3><p>Ice Grey and the matching mirror bases let the body read as one continuous surface. The tinted lamps and dark wheels pick out its edges. The fuel cap is a smaller detail, visible only when the flap opens.</p><details class="spec-fold"><summary>Equipment and renders <small>7 items</small></summary><ul><li data-option-code="G7"><strong>Ice Grey Metallic</strong><small>G7</small><span><a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Ice Grey Metallic · full-car render">View 1</a></span><p>Full-car render of the selected paint.</p></li><li data-option-code="6FU"><strong>Exterior-color mirror bases</strong><small>6FU</small><span><a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Exterior-color mirror bases · render 1">View 1</a></span></li><li data-option-code="8JU"><strong>Tinted HD Matrix LED headlights</strong><small>8JU</small><span><a href="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" aria-label="Tinted HD Matrix LED headlights · render 1">View 1</a> · <a href="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" aria-label="Tinted HD Matrix LED headlights · render 2">View 2</a></span></li><li data-option-code="58Y"><strong>20/21-inch Carrera GTS wheels</strong><small>58Y · Standard equipment</small><span><a href="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" aria-label="20/21-inch Carrera GTS wheels · render 1">View 1</a></span></li><li data-option-code="8VG"><strong>Taillight strip with Porsche logo</strong><small>8VG · Standard equipment</small><span><a href="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" aria-label="Taillight strip with Porsche logo · render 1">View 1</a> · <a href="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" aria-label="Taillight strip with Porsche logo · render 2">View 2</a></span></li><li data-option-code="2W6"><strong>Exclusive Design fuel cap</strong><small>2W6</small><span><a href="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" aria-label="Exclusive Design fuel cap · render 1">View 1</a></span><p>The render compares the standard cap with the Exclusive Design cap on the right.</p></li><li data-option-code="BYE"><strong>Painted vehicle key and pouch</strong><small>BYE</small><span><a href="assets/Build/detail_CBYE_l_0.299a11faf859a65c9f7459d384c907d5.jpg" aria-label="Painted vehicle key and pouch · render 1">View 1</a></span><p>The configurator render illustrates the option with a red key.</p></li></ul></details></article>
+  <article class="decision"><h3>Leather, stitching and touch</h3><p>Classic Cognac gives the 930 stitching room to stand out. Matte carbon, Race-Tex and aluminium change the texture across the cabin, from the visors overhead to the pedals underfoot.</p><details class="spec-fold"><summary>Equipment and renders <small>7 items</small></summary><ul><li data-option-code="ZC"><strong>Two-tone Club Leather in Basalt Black and Classic Cognac</strong><small>ZC</small><span><a href="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 1">View 1</a> · <a href="assets/Build/detail_IZC_l_1.3fa077287b7aeef3ea57463afc2a1ae2.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 2">View 2</a> · <a href="assets/Build/detail_IZC_l_2.70436afe85bd2e47dffed197055958e7.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 3">View 3</a></span><p>Semi-aniline leather.</p></li><li data-option-code="3HB"><strong>930 Leather Package</strong><small>3HB</small><span><a href="assets/Build/detail_M3HB_l_0.8a4e21a0c313f528d315f7f55d83ccfc.jpg" aria-label="930 Leather Package · render 1">View 1</a> · <a href="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" aria-label="930 Leather Package · render 2">View 2</a> · <a href="assets/Build/detail_M3HB_l_2.abf76d9fc771fcf69cfcd83d722d8d41.jpg" aria-label="930 Leather Package · render 3">View 3</a></span></li><li data-option-code="5MH"><strong>Matte carbon interior package with black accents</strong><small>5MH</small><span><a href="assets/Build/detail_M5MH_l_0.1d825dbadda8cbcf8da3bee46987ca79.jpg" aria-label="Matte carbon interior package with black accents · render 1">View 1</a> · <a href="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" aria-label="Matte carbon interior package with black accents · render 2">View 2</a> · <a href="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" aria-label="Matte carbon interior package with black accents · render 3">View 3</a></span></li><li data-option-code="3J7"><strong>Porsche crest on headrests</strong><small>3J7</small><span><a href="assets/Build/detail_M3J7_l_0.d7b571ec616b01a6fb709d0f401dc0d5.jpg" aria-label="Porsche crest on headrests · render 1">View 1</a></span></li><li data-option-code="3B5"><strong>Race-Tex seat belt outlet trim</strong><small>3B5</small><span><a href="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" aria-label="Race-Tex seat belt outlet trim · render 1">View 1</a> · <a href="assets/Build/detail_M3B5_l_1.5a634c607fd41f817b0fe236efec2c43.jpg" aria-label="Race-Tex seat belt outlet trim · render 2">View 2</a></span></li><li data-option-code="5XK"><strong>Race-Tex sun visors</strong><small>5XK</small><span><a href="assets/Build/detail_M5XK_l_0.112636de59c7281d2e0bc27d1e007334.jpg" aria-label="Race-Tex sun visors · render 1">View 1</a></span></li><li data-option-code="VF3"><strong>Aluminium pedals</strong><small>VF3</small><span><a href="assets/Build/detail_MVF3_l_0.39124998b7bc4362162ac9a66eb1b9b8.jpg" aria-label="Aluminium pedals · render 1">View 1</a></span></li></ul></details></article>
+  <article class="decision"><h3>Settling in for a long drive</h3><p>Seat adjustment and ventilation shape the hours behind the wheel. The heated GT Sport wheel takes care of cold mornings, and BOSE gives the cabin its soundtrack.</p><details class="spec-fold"><summary>Equipment and renders <small>6 items</small></summary><ul><li data-option-code="Q1J"><strong>Adaptive Sports Seats Plus, 18-way with memory</strong><small>Q1J</small><span><a href="assets/Build/detail_MQ1J_l_1.44219fc498e45822ad31d54e6756e584.jpg" aria-label="Adaptive Sports Seats Plus, 18-way with memory · render 1">View 1</a> · <a href="assets/Build/detail_MQ1J_l_2.c19f646ff3c9f7f35cad0f732cc8f3af.jpg" aria-label="Adaptive Sports Seats Plus, 18-way with memory · render 2">View 2</a></span></li><li data-option-code="4D3"><strong>Front seat ventilation</strong><small>4D3</small><span><a href="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" aria-label="Front seat ventilation · reference image">View 1</a></span><p>Front seats shown for context.</p></li><li data-option-code="2PF"><strong>Heated leather GT Sport steering wheel with matte carbon trim</strong><small>2PF</small><span><a href="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" aria-label="Heated leather GT Sport steering wheel with matte carbon trim · render 1">View 1</a></span></li><li data-option-code="9VL"><strong>BOSE Surround Sound System</strong><small>9VL</small><span><a href="assets/Build/detail_M9VL_l_1.8b1cbec83ac7972357cc6fbc760a851a.jpg" aria-label="BOSE Surround Sound System · render 1">View 1</a> · <a href="assets/Build/detail_M9VL_l_2.5dc4004e5106104edfc3d2e9373f9a63.jpg" aria-label="BOSE Surround Sound System · render 2">View 2</a></span></li><li data-option-code="2V4"><strong>Ionizer</strong><small>2V4</small><span><a href="assets/courtyard/day/08-dashboard.jpg" aria-label="Ionizer · reference image">View 1</a></span><p>Dashboard and air vents shown for context.</p></li><li data-option-code="4GP"><strong>Windscreen with grey top tint</strong><small>4GP</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Windscreen with grey top tint · reference image">View 1</a></span><p>Front view showing the windscreen area.</p></li></ul></details></article>
+  <article class="decision"><h3>From the ramp to the bend</h3><p>The lift raises the nose where clearance matters. PDCC handles a different part of the drive, controlling body roll as the road turns. The standard PDK and steering complete the picture.</p><details class="spec-fold"><summary>Equipment and renders <small>4 items</small></summary><ul><li data-option-code="2UH"><strong>Front axle lift</strong><small>2UH</small><span><a href="assets/Build/detail_M2UH_l_0.ad1a6762c2e228abaf9558a834bf7c2e.jpg" aria-label="Front axle lift · render 1">View 1</a></span></li><li data-option-code="1P7"><strong>Porsche Dynamic Chassis Control (PDCC)</strong><small>1P7</small><span><a href="assets/Build/detail_M1P7_l_0.4319e004bc14f6e4326859b857529a15.jpg" aria-label="Porsche Dynamic Chassis Control (PDCC) · render 1">View 1</a> · <a href="assets/Build/detail_M1P7_l_1.fda9b1adfc720695eb397f036c52104a.jpg" aria-label="Porsche Dynamic Chassis Control (PDCC) · render 2">View 2</a></span></li><li data-option-code="G1F"><strong>Eight-speed Porsche Doppelkupplung (PDK)</strong><small>G1F · Standard equipment</small><span><a href="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" aria-label="Eight-speed Porsche Doppelkupplung (PDK) · reference image">View 1</a></span><p>Centre console shown for context.</p></li><li data-option-code="1N3"><strong>Power Steering Plus</strong><small>1N3 · Standard equipment</small><span><a href="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" aria-label="Power Steering Plus · reference image">View 1</a></span><p>Steering wheel shown for context.</p></li></ul></details></article>
+  <article class="decision"><h3>Living with a 911</h3><p>The rear seats and footwell net make room for passengers and their belongings. Surround-view cameras help place the car in a tight space. The remaining equipment covers access, assistance and roadside essentials.</p><details class="spec-fold"><summary>Equipment and renders <small>9 items</small></summary><ul><li data-option-code="3UG"><strong>Rear seats</strong><small>3UG</small><span><a href="assets/Build/detail_M3UG_l_0.45e92709c3b4bea6751dc042460a7862.jpg" aria-label="Rear seats · render 1">View 1</a></span></li><li data-option-code="QE3"><strong>Passenger footwell storage net</strong><small>QE3</small><span><a href="assets/Build/detail_MQE3_l_0.0dffbc95e7f7e4f6af8bc6e8d6a1f098.jpg" aria-label="Passenger footwell storage net · render 1">View 1</a></span></li><li data-option-code="FT3"><strong>Active Parking Support with surround-view cameras</strong><small>FT3 · Standard equipment</small><span><a href="assets/courtyard/day/05-overhead.jpg" aria-label="Active Parking Support with surround-view cameras · reference image">View 1</a></span><p>Exterior overhead render for context.</p></li><li data-option-code="4F2"><strong>Porsche Entry</strong><small>4F2 · Standard equipment</small><span><a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Porsche Entry · reference image">View 1</a></span><p>Side profile showing the door area.</p></li><li data-option-code="7Y8"><strong>Lane Change Assist</strong><small>7Y8 · Standard equipment</small><span><a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Lane Change Assist · reference image">View 1</a></span><p>Side mirror shown for context.</p></li><li data-option-code="8T3"><strong>Adaptive Cruise Control</strong><small>8T3 · Standard equipment</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Adaptive Cruise Control · reference image">View 1</a></span><p>Front exterior shown for context.</p></li><li data-option-code="1G8"><strong>Tire sealant and electric compressor</strong><small>1G8</small><span><a href="assets/courtyard/day/02-wheel-detail.jpg" aria-label="Tire sealant and electric compressor · reference image">View 1</a></span><p>Wheel shown for context. The repair kit is separate.</p></li><li data-option-code="QK3"><strong>Porsche dashcam preparation</strong><small>QK3 · Standard equipment</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Porsche dashcam preparation · reference image">View 1</a></span><p>Windscreen area shown for context. The preparation is for a separate dashcam.</p></li><li data-option-code="4QE"><strong>Three-point automatic seat belts</strong><small>4QE · Standard equipment</small><span><a href="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" aria-label="Three-point automatic seat belts · reference image">View 1</a></span><p>Seat belt shown with the Race-Tex outlet trim.</p></li></ul></details></article>
+  <p class="credit">Configurator renders may show equipment in another finish. Captions identify views included for context.</p>
+</section>
+</main>
+<footer><div class="bar"><a class="brand" href="#top">My 911</a><a href="wash.html">Wash Log ↗</a></div></footer>
 </body>
 </html>

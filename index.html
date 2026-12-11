@@ -3,94 +3,597 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f7f2ea">
   <meta name="description" content="A wash and interior care routine for the Porsche 911 Carrera GTS (992.2), in five steps.">
   <title>The Wash Log · 911 Carrera GTS</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="viewer.js" defer></script>
+  <script>
+    (() => {
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('wash-log-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=editorial-wash">
+  <script src="viewer.js?v=editorial-wash" defer></script>
 </head>
-<body>
-  <header class="top" id="top">
+<body id="top">
+  <header class="top">
     <a class="brand" href="#top">The Wash Log</a>
     <nav aria-label="Guide">
-      <a href="#routine">Routine</a>
+      <a href="#guided-wash">Guided wash</a>
+      <a href="#care-guides">Care guides</a>
+      <a href="#products">Products</a>
       <a href="#gallery">Gallery</a>
-      <a href="#chemistry">Chemistry</a>
-      <a href="#products">Kit</a>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15a8.5 8.5 0 0 1-11.4-11.4A8.5 8.5 0 1 0 20.5 15Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-img xf" data-angle="01-front-three-quarter">
-        <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Ice Grey Metallic 911 Carrera GTS in a sunlit courtyard" width="1920" height="1080" fetchpriority="high">
+    <section class="wash-hero" aria-labelledby="wash-hero-title">
+      <figure class="wash-hero-image xf" data-angle="04-rear-three-quarter">
+        <img src="assets/courtyard/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the Porsche 911 Carrera GTS" width="1920" height="1080" fetchpriority="high">
+      </figure>
+      <div class="wrap wash-hero-copy">
+        <p class="wash-hero-model">911 Carrera GTS</p>
+        <h1 id="wash-hero-title">Build your <em>wash.</em></h1>
+        <p>Choose what needs attention and build a routine for the car in front of you.</p>
+        <a class="wash-hero-cta" href="#guided-wash">Start guided wash <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-text">
-        <p class="label">911 Carrera GTS · 992.2</p>
-        <h1 id="title">A good day for a wash.</h1>
-        <p class="lede">My wash-day routine for the GTS, from the wheels to the last pass through the cabin.</p>
-        <a class="link" href="#routine">Start the routine</a>
-      </div>
-      <div class="env" role="group" aria-label="Environment" hidden>
-        <div class="seg" role="group" aria-label="Scene">
-          <button type="button" data-scene="courtyard" aria-pressed="true">Courtyard</button>
-          <button type="button" data-scene="studio" aria-pressed="false">Studio</button>
-          <button type="button" data-scene="urban" aria-pressed="false">Urban</button>
-        </div>
-        <div class="seg" role="group" aria-label="Time of day">
-          <button type="button" data-time="day" aria-pressed="true">Day</button>
-          <button type="button" data-time="night" aria-pressed="false">Night</button>
+    </section>
+
+    <section class="wash-guide" id="guided-wash" aria-labelledby="guided-wash-title">
+      <div class="wash-stage wrap">
+        <figure class="wash-image xf" data-angle="01-front-three-quarter">
+          <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+        </figure>
+        <div class="wash-content">
+          <div class="wash-top">
+            <h2 id="guided-wash-title">Guided wash</h2>
+            <a href="#routine">View full wash <span aria-hidden="true">↓</span></a>
+            <a id="wash-plan-link" href="#wash-plan" hidden>My wash <span id="wash-plan-count">(0)</span></a>
+          </div>
+          <p id="wash-plan-status" class="visually-hidden" role="status"></p>
+          <template id="wash-step-controls">
+            <div class="wash-step-controls" role="group" aria-label="Instructions">
+              <p class="wash-step-position" aria-live="polite" aria-atomic="true"></p>
+              <button type="button" data-wash-step="-1">Previous</button>
+              <button type="button" data-wash-step="1">Next step <span aria-hidden="true">→</span></button>
+            </div>
+          </template>
+          <div class="wash-panel" data-wash-panel="start" data-wash-angle="01-front-three-quarter" hidden>
+            <h2 tabindex="-1">What’s on the car today?</h2>
+            <p>Choose what you’re seeing. Start with the area that needs attention.</p>
+            <div class="wash-choices">
+              <button type="button" data-wash-to="light">Light dust or pollen<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="film">Oily road film<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="wheels">Dirty wheels or tires<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="spots">Spots that survived the wash<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="cabin">A dirty interior<span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <div class="wash-panel" data-wash-panel="wheels" data-wash-angle="02-wheel-detail" hidden>
+            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">What’s dirty on the wheels?</h2>
+            <p>Pick the surface and the type of dirt.</p>
+            <div class="wash-choices">
+              <button type="button" data-wash-to="tires">Greasy tire sidewalls<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="wheel-finish">Grime on the wheel finish<span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <div class="wash-panel" data-wash-panel="spots" data-wash-angle="03-left-profile" hidden>
+            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">What do the spots look like?</h2>
+            <p>Appearance is a clue. If you’re unsure what caused the spots, inspect the clean panel before choosing a treatment.</p>
+            <div class="wash-choices">
+              <button type="button" data-wash-to="water-spots">Rings where water dried<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="iron">Tiny rust-colored specks<span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <div class="wash-panel" data-wash-panel="cabin" data-wash-angle="09-front-seats" hidden>
+            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Which surface needs attention?</h2>
+            <p>Use a cleaner suited to the material.</p>
+            <div class="wash-choices">
+              <button type="button" data-wash-to="leather">Leather with body oils<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="carpet">Carpet stains<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="plastics">Sticky plastics<span aria-hidden="true">›</span></button>
+              <button type="button" data-wash-to="glass">Hazy or fingerprinted glass<span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <div class="wash-panel" data-wash-panel="light" data-wash-angle="05-overhead" hidden>
+            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Foam the paint, then contact wash</h2>
+            <ol class="wash-actions">
+              <li><strong>Pre-rinse</strong><span>Flush off loose grit before touching the paint.</span></li>
+              <li><strong>Foam</strong><span>Apply Adam’s Mega Foam and rinse it off before the mitt wash.</span></li>
+              <li><strong>Contact wash</strong><span>Use pH-neutral shampoo and a clean mitt, then rinse.</span></li>
+            </ol>
+            <p class="wash-kit">From your kit <a href="#kit-mega-foam">Adam’s Mega Foam</a></p>
+            <a class="wash-detail" href="#paint">Open contact wash <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="film" data-wash-angle="03-left-profile" hidden>
+            <button type="button" class="wash-back" data-wash-to="start"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Loosen the road film first</h2>
+            <ol class="wash-actions">
+              <li><strong>Pre-rinse</strong><span>Rinse loose dirt and work on cool paint.</span></li>
+              <li><strong>Break down the film</strong><span>Use a paint-safe alkaline pre-wash and rinse it off before it dries.</span></li>
+              <li><strong>Contact wash</strong><span>Use shampoo and a clean mitt once the pre-wash is rinsed away.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#prewash">Open pre-wash <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="tires" data-wash-angle="02-wheel-detail" hidden>
+            <button type="button" class="wash-back" data-wash-to="wheels"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Clean the tire sidewalls</h2>
+            <ol class="wash-actions">
+              <li><strong>Start on cool tires</strong><span>Use dedicated tire tools and keep the cleaner on compatible surfaces.</span></li>
+              <li><strong>Clean and rinse</strong><span>Dilute Green Star as directed for the job. Agitate the sidewalls and rinse before the cleaner dries.</span></li>
+            </ol>
+            <p class="wash-kit">From your kit <a href="#kit-green-star">Koch-Chemie Green Star</a></p>
+            <a class="wash-detail" href="#wheels">Open wheels step <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="wheel-finish" data-wash-angle="02-wheel-detail" hidden>
+            <button type="button" class="wash-back" data-wash-to="wheels"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Clean the wheel finish</h2>
+            <ol class="wash-actions">
+              <li><strong>Cool and rinse the wheel</strong><span>Flush grit away before using a brush.</span></li>
+              <li><strong>Use a compatible cleaner</strong><span>For ordinary grime, start with a neutral wheel cleaner approved for the wheel finish and brake setup. Rinse thoroughly.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#wheels">Open wheels step <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="water-spots" data-wash-angle="03-left-profile" hidden>
+            <button type="button" class="wash-back" data-wash-to="spots"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Treat mineral deposits</h2>
+            <ol class="wash-actions">
+              <li><strong>Start on clean paint</strong><span>Confirm the marks remain after a normal wash.</span></li>
+              <li><strong>Spot-treat</strong><span>Use a compatible water-spot remover as directed. Test a small area first and rinse as the label directs.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#chemistry">Open exterior guide <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="iron" data-wash-angle="03-left-profile" hidden>
+            <button type="button" class="wash-back" data-wash-to="spots"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Remove embedded iron</h2>
+            <ol class="wash-actions">
+              <li><strong>Choose when to apply</strong><span>Use iron remover after the contact wash by default. After the pre-wash rinse is an option if the label permits it and loose dirt is gone.</span></li>
+              <li><strong>Treat and rinse</strong><span>Use on cool, compatible paint. Follow the label’s dwell time and rinse thoroughly before the product dries.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#chemistry">Open exterior guide <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="leather" data-wash-angle="09-front-seats" hidden>
+            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Lift body oils from leather</h2>
+            <ol class="wash-actions">
+              <li><strong>Remove loose grit</strong><span>Wipe the leather with a soft cloth first.</span></li>
+              <li><strong>Clean the affected area</strong><span>Test diluted Pol Star in a hidden spot on compatible leather. Lift the residue with a damp microfiber cloth.</span></li>
+            </ol>
+            <p class="wash-kit">From your kit <a href="#kit-pol-star">Koch-Chemie Pol Star</a></p>
+            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="carpet" data-wash-angle="10-rear-seats" hidden>
+            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Spot-clean the carpet</h2>
+            <ol class="wash-actions">
+              <li><strong>Remove what you can</strong><span>Vacuum dry grit and blot fresh spills.</span></li>
+              <li><strong>Treat the stain</strong><span>Test diluted Pol Star for colorfastness first. Spot-clean compatible carpet and lift the residue with a damp cloth.</span></li>
+            </ol>
+            <p class="wash-kit">From your kit <a href="#kit-pol-star">Koch-Chemie Pol Star</a></p>
+            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="plastics" data-wash-angle="08-dashboard" hidden>
+            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Remove sticky residue from plastics</h2>
+            <ol class="wash-actions">
+              <li><strong>Lift the residue</strong><span>Use a microfiber cloth and a cleaner approved for the plastic finish. Test in a hidden spot.</span></li>
+              <li><strong>Wipe away cleaner residue</strong><span>Follow the label for screens, glossy trim, and other sensitive finishes.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="wash-panel" data-wash-panel="glass" data-wash-angle="08-dashboard" hidden>
+            <button type="button" class="wash-back" data-wash-to="cabin"><span aria-hidden="true">←</span> Back</button>
+            <h2 tabindex="-1">Clear the interior glass</h2>
+            <ol class="wash-actions">
+              <li><strong>Clean the haze</strong><span>Use an automotive glass cleaner and a clean glass cloth. For tinted glass, choose a cleaner approved for the tint film.</span></li>
+              <li><strong>Finish with a dry cloth</strong><span>Buff away streaks with a separate clean glass cloth.</span></li>
+            </ol>
+            <p class="wash-kit">Your kit lists no direct match for this job.</p>
+            <a class="wash-detail" href="#interior-care">Open interior guide <span aria-hidden="true">›</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="routine" aria-labelledby="routine-title">
-      <div class="wrap">
-        <p class="label">The routine</p>
-        <h2 id="routine-title">Five steps to a clean GTS.</h2>
+    <section class="wash-plan wrap" id="wash-plan" aria-labelledby="wash-plan-title" hidden>
+      <div class="wash-plan-heading">
+        <h2 id="wash-plan-title">My wash</h2>
+        <a class="secondary-link" href="#guided-wash">Back to guided wash <span aria-hidden="true">↑</span></a>
       </div>
-      <ol class="steps" role="list">
+      <ol id="wash-plan-tasks"></ol>
+    </section>
+
+    <section class="routine-carousel wrap" id="routine" aria-labelledby="routine-title">
+      <div class="routine-heading">
+        <h2 id="routine-title">Five steps to a clean GTS</h2>
+        <div class="routine-controls" role="group" aria-label="Carousel controls" hidden>
+          <button type="button" data-routine-direction="-1" aria-label="Previous wash step" aria-controls="routine-track" aria-disabled="true">‹</button>
+          <p id="routine-position" aria-live="polite" aria-atomic="true">1 of 5</p>
+          <button type="button" data-routine-direction="1" aria-label="Next wash step" aria-controls="routine-track">›</button>
+        </div>
+      </div>
+      <ol class="steps" id="routine-track" role="list" tabindex="0" aria-label="Wash steps">
         <li class="step" id="wheels">
           <figure class="xf" data-angle="02-wheel-detail"><img src="assets/courtyard/day/02-wheel-detail.jpg" alt="Close-up of the GTS front wheel and red brake caliper" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
-            <p class="num">01</p>
-            <h3>Wheels first</h3>
+            <h2>Wheels first</h2>
             <p>Work on cool wheels with a cleaner approved for the finish and brake setup. Use dedicated wheel tools and rinse each wheel before moving on.</p>
           </div>
         </li>
         <li class="step" id="prewash">
           <figure class="xf" data-angle="05-overhead"><img src="assets/urban/day/05-overhead.jpg" alt="Overhead view of the GTS showing the roof and body panels" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
-            <p class="num">02</p>
-            <h3>Loosen the road grime</h3>
-            <p>Start with a thorough rinse. If the paint has oily road film, use a paint-safe alkaline pre-wash on cool panels and rinse it off before it dries. If you add a separate Mega Foam stage, follow the label and rinse before the mitt wash.</p>
+            <h2>Pre-wash</h2>
+            <p>Rinse off loose grit. Use foam for light dirt or a paint-safe alkaline pre-wash for oily road film. Rinse thoroughly before the mitt wash.</p>
+            <p class="step-option"><strong>Optional chemical decon.</strong> After the pre-wash rinse, treat embedded iron only if the product directions allow use before the contact wash and the paint is free of loose dirt and grit. Otherwise, treat it after Step 3.</p>
           </div>
         </li>
         <li class="step" id="paint">
           <figure class="xf" data-angle="03-left-profile"><img src="assets/studio/day/03-left-profile.jpg" alt="Side profile showing the GTS paint and lower panels" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
-            <p class="num">03</p>
-            <h3>Wash from the roof down</h3>
-            <p>Mix a pH-neutral bucket shampoo as directed. Use a clean, well-lubricated mitt, rinse it often, and save the dirtiest lower panels for last.</p>
+            <h2>Contact wash</h2>
+            <p>Wash from the roof down with pH-neutral shampoo and a clean, well-lubricated mitt. Save the dirtiest lower panels for last, then rinse the paint.</p>
+            <p class="step-option"><strong>Optional clay.</strong> After the contact wash and any chemical decon, clay thoroughly cleaned paint with clay lubricant if bonded contamination remains.</p>
           </div>
         </li>
         <li class="step" id="dry">
           <figure class="xf" data-angle="04-rear-three-quarter"><img src="assets/urban/night/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the GTS with its light bar lit" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
-            <p class="num">04</p>
-            <h3>Rinse and dry</h3>
-            <p>Rinse away the shampoo. If you’re topping up protection with WetCoat, apply and rinse it while the car is still wet. Dry with a clean microfiber towel and check the mirrors and panel gaps for trapped water.</p>
+            <h2>Protect and dry</h2>
+            <p>If you’re topping up protection with WetCoat, apply it to clean, wet panels and rinse immediately. Dry with a clean microfiber towel and check the mirrors and panel gaps for trapped water.</p>
           </div>
         </li>
         <li class="step" id="interior">
           <figure class="xf" data-angle="09-front-seats"><img src="assets/courtyard/day/09-front-seats.jpg" alt="Close-up of the GTS front seats and cabin trim" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
-            <p class="num">05</p>
-            <h3>Give the cabin a once-over</h3>
+            <h2>Give the cabin a once-over</h2>
             <p>Vacuum loose dust and grit from the mats and seat seams. Wipe surfaces with a clean microfiber cloth and use a cleaner approved for the specific material. Test any new product on a hidden spot first.</p>
           </div>
         </li>
       </ol>
+    </section>
+
+    <div id="care-guides">
+      <div class="care-tab-bar">
+        <nav class="wrap care-tabs" aria-label="Care guides">
+          <a id="exterior-tab" href="#chemistry">Exterior</a>
+          <a id="interior-tab" href="#interior-care">Interior</a>
+          <a id="protection-tab" href="#protection">Paint Protection</a>
+        </nav>
+      </div>
+
+      <section class="section" id="chemistry" aria-labelledby="chemistry-title">
+        <div class="wrap">
+          <div class="care-explorer" data-care-explorer>
+            <div class="care-explorer-copy">
+              <h2 id="chemistry-title">Exterior care</h2>
+              <p class="section-intro">Compare acidic, neutral, and alkaline cleaners by wash step.</p>
+              <div class="care-filters" role="group" aria-label="Wash step" aria-controls="exterior-matrix" hidden>
+                <button type="button" data-care-filter="all" data-care-angle="01-front-three-quarter" aria-pressed="true">All steps</button>
+                <button type="button" data-care-filter="prewash" data-care-angle="05-overhead" aria-pressed="false">Pre-wash</button>
+                <button type="button" data-care-filter="wheels" data-care-angle="02-wheel-detail" aria-pressed="false">Wheels &amp; tires</button>
+                <button type="button" data-care-filter="decon" data-care-angle="03-left-profile" aria-pressed="false">Decontamination</button>
+              </div>
+            </div>
+            <div class="care-explorer-image xf" data-angle="01-front-three-quarter">
+              <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+            </div>
+          </div>
+          <div class="ph-spectrum" aria-hidden="true">
+            <div><span>0 · Acidic</span><span>7 · Neutral</span><span>14 · Alkaline</span></div>
+          </div>
+          <table id="exterior-matrix" class="care-matrix care-matrix--exterior" role="table" aria-labelledby="chemistry-title" aria-describedby="chemistry-note">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Wash step</th>
+                <th scope="col" role="columnheader">Acidic <span>Below pH 7</span></th>
+                <th scope="col" role="columnheader">pH-neutral <span>pH 7</span></th>
+                <th scope="col" role="columnheader">Alkaline <span>Above pH 7</span></th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" data-care-row="prewash">
+                <th scope="row" role="rowheader">Pre-wash</th>
+                <td class="care-empty" role="cell"></td>
+                <td role="cell">
+                  <div class="care-card care-card--flip">
+                    <div class="care-flip-faces">
+                      <div class="care-flip-front">
+                        <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
+                        <p class="care-issue"><strong>Light surface dirt</strong></p>
+                        <p>A pH-neutral pre-wash foam helps loosen light dirt before rinsing.</p>
+                      </div>
+                      <div class="care-flip-back" id="reveal-light-dirt" hidden inert aria-hidden="true">
+                        <p class="care-category">What I use</p>
+                        <p class="care-issue"><strong><a href="#kit-mega-foam">Adam’s Mega Foam</a></strong></p>
+                        <p>Foam the pre-rinsed paint, then rinse before the mitt wash.</p>
+                      </div>
+                    </div>
+                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-light-dirt" aria-label="What I use for light surface dirt" hidden>What I use <span aria-hidden="true">↻</span></button>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Alkaline · Above pH 7</p>
+                    <p class="care-issue"><strong>Oily road film</strong></p>
+                    <p>A paint-safe alkaline pre-wash helps loosen oily grime before the mitt wash.</p>
+                  </div>
+                </td>
+              </tr>
+              <tr role="row" data-care-row="wheels">
+                <th scope="row" role="rowheader">Wheels &amp; tires</th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Acidic · Below pH 7</p>
+                    <p class="care-issue"><strong>Mineral buildup</strong></p>
+                    <p>An acidic wheel cleaner can dissolve mineral deposits on compatible wheel finishes.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
+                    <p class="care-issue"><strong>Everyday wheel grime</strong></p>
+                    <p>A neutral wheel cleaner helps lift light dirt during a maintenance wash.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card care-card--flip">
+                    <div class="care-flip-faces">
+                      <div class="care-flip-front">
+                        <p class="care-category" aria-hidden="true">Alkaline · Above pH 7</p>
+                        <p class="care-issue"><strong>Greasy tire grime</strong></p>
+                        <p>An alkaline cleaner helps lift oily residue from compatible rubber.</p>
+                      </div>
+                      <div class="care-flip-back" id="reveal-tire-grime" hidden inert aria-hidden="true">
+                        <p class="care-category">What I use</p>
+                        <p class="care-issue"><strong><a href="#kit-green-star">Koch-Chemie Green Star</a></strong></p>
+                        <p>Dilute as directed for the surface. Work on cool tires and rinse before it dries.</p>
+                      </div>
+                    </div>
+                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-tire-grime" aria-label="What I use for greasy tire grime" hidden>What I use <span aria-hidden="true">↻</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr role="row" data-care-row="decon">
+                <th scope="row" role="rowheader">Decontamination <span>As needed</span></th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Acidic · Below pH 7</p>
+                    <p class="care-issue"><strong>Mineral water spots</strong></p>
+                    <p>An acidic water-spot remover can dissolve deposits left by dried water.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">pH-neutral · pH 7</p>
+                    <p class="care-issue"><strong>Embedded iron</strong></p>
+                    <p>A pH-neutral iron remover helps release iron particles from compatible surfaces.</p>
+                  </div>
+                </td>
+                <td class="care-empty" role="cell"></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note" id="chemistry-note">Dilution can change pH. Follow the label for surface compatibility, dilution, and dwell time.</p>
+        </div>
+      </section>
+
+      <section class="section tint" id="interior-care" aria-labelledby="interior-care-title">
+        <div class="wrap">
+          <div class="care-explorer" data-care-explorer>
+            <div class="care-explorer-copy">
+              <h2 id="interior-care-title">Interior care</h2>
+              <p class="section-intro">Find the right approach for routine cleanup and specific stains.</p>
+              <div class="care-filters" role="group" aria-label="Surface" aria-controls="interior-matrix" hidden>
+                <button type="button" data-care-filter="all" data-care-angle="09-front-seats" aria-pressed="true">All surfaces</button>
+                <button type="button" data-care-filter="leather" data-care-angle="09-front-seats" aria-pressed="false">Leather</button>
+                <button type="button" data-care-filter="plastics" data-care-angle="08-dashboard" aria-pressed="false">Plastics</button>
+                <button type="button" data-care-filter="carpets" data-care-angle="10-rear-seats" aria-pressed="false">Carpets &amp; mats</button>
+                <button type="button" data-care-filter="glass" data-care-angle="08-dashboard" aria-pressed="false">Glass</button>
+              </div>
+            </div>
+            <div class="care-explorer-image xf" data-angle="09-front-seats">
+              <img src="assets/courtyard/day/09-front-seats.jpg" alt="Front seats of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+            </div>
+          </div>
+          <table id="interior-matrix" class="care-matrix care-matrix--interior" role="table" aria-labelledby="interior-care-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Material</th>
+                <th scope="col" role="columnheader">Routine cleanup</th>
+                <th scope="col" role="columnheader">Specific problems</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" data-care-row="leather">
+                <th scope="row" role="rowheader">Leather</th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
+                    <p class="care-issue"><strong>Dust and light dirt</strong></p>
+                    <p>Wipe with a soft microfiber cloth.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card care-card--flip">
+                    <div class="care-flip-faces">
+                      <div class="care-flip-front">
+                        <p class="care-category" aria-hidden="true">Specific problems</p>
+                        <p class="care-issue"><strong>Body oils on high-touch areas</strong></p>
+                        <p>Use a cleaner approved for the leather finish.</p>
+                      </div>
+                      <div class="care-flip-back" id="reveal-leather-oils" hidden inert aria-hidden="true">
+                        <p class="care-category">What I use</p>
+                        <p class="care-issue"><strong><a href="#kit-pol-star">Koch-Chemie Pol Star</a></strong></p>
+                        <p>Use on compatible leather. Test a hidden spot, then lift the residue with a damp microfiber cloth.</p>
+                      </div>
+                    </div>
+                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-leather-oils" aria-label="What I use for body oils on high-touch areas" hidden>What I use <span aria-hidden="true">↻</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr role="row" data-care-row="plastics">
+                <th scope="row" role="rowheader">Plastics</th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
+                    <p class="care-issue"><strong>Dust and fingerprints</strong></p>
+                    <p>Use a soft microfiber cloth and a compatible interior cleaner as needed.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Specific problems</p>
+                    <p class="care-issue"><strong>Sticky residue or greasy marks</strong></p>
+                    <p>Use a plastic-safe interior cleaner.</p>
+                  </div>
+                </td>
+              </tr>
+              <tr role="row" data-care-row="carpets">
+                <th scope="row" role="rowheader">Carpets &amp; mats</th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
+                    <p class="care-issue"><strong>Sand and crumbs</strong></p>
+                    <p>Vacuum loose debris.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card care-card--flip">
+                    <div class="care-flip-faces">
+                      <div class="care-flip-front">
+                        <p class="care-category" aria-hidden="true">Specific problems</p>
+                        <p class="care-issue"><strong>Spills and tracked-in stains</strong></p>
+                        <p>Blot spills promptly and use a carpet-safe spot cleaner on stains.</p>
+                      </div>
+                      <div class="care-flip-back" id="reveal-carpet-stains" hidden inert aria-hidden="true">
+                        <p class="care-category">What I use</p>
+                        <p class="care-issue"><strong><a href="#kit-pol-star">Koch-Chemie Pol Star</a></strong></p>
+                        <p>After blotting the spill, spot-clean compatible carpet. Test for colorfastness first.</p>
+                      </div>
+                    </div>
+                    <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-carpet-stains" aria-label="What I use for spills and tracked-in stains" hidden>What I use <span aria-hidden="true">↻</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr role="row" data-care-row="glass">
+                <th scope="row" role="rowheader">Interior glass</th>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Routine cleanup</p>
+                    <p class="care-issue"><strong>Fingerprints and haze</strong></p>
+                    <p>Use an automotive glass cleaner and a clean glass cloth.</p>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="care-card">
+                    <p class="care-category" aria-hidden="true">Specific problems</p>
+                    <p class="care-issue"><strong>Film on tinted glass</strong></p>
+                    <p>Use a glass cleaner approved for the tint film.</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="protection" aria-labelledby="protection-title">
+        <div class="wrap">
+          <h2 id="protection-title">Toppers and ceramic coatings</h2>
+          <ol class="protection-layers" aria-label="Paint protection layers, from the outer layer down">
+            <li>Topper <span>Optional maintenance layer</span></li>
+            <li>Ceramic coating <span>Durable base layer</span></li>
+            <li>Paint <span>Prepared surface</span></li>
+          </ol>
+          <div class="protection-cards">
+            <article class="care-card care-card--flip">
+              <div class="care-flip-faces">
+                <div class="care-flip-front">
+                  <p class="care-category">Topper</p>
+                  <h3>Refresh water repellency during a wash</h3>
+                  <p>A topper is a quick maintenance step for compatible surfaces. Some formulas also provide short-term protection on their own.</p>
+                  <a class="care-source" href="https://gyeon.co/product/wetcoat/" aria-label="Topper application source from Gyeon">Application reference <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="care-flip-back" id="reveal-water-repellency" hidden inert aria-hidden="true">
+                  <p class="care-category">What I use</p>
+                  <p class="care-issue"><strong><a href="#kit-wetcoat">Gyeon WetCoat</a></strong></p>
+                  <p>Apply to a clean, wet panel and rinse immediately before drying.</p>
+                </div>
+              </div>
+              <button class="care-flip-toggle" type="button" aria-expanded="false" aria-controls="reveal-water-repellency" aria-label="What I use for water repellency" hidden>What I use <span aria-hidden="true">↻</span></button>
+            </article>
+            <article class="care-card">
+              <p class="care-category">Ceramic coating</p>
+              <h3>Build a durable base layer for the paint</h3>
+              <p>A ceramic coating is a longer-lasting layer that requires clean, prepared paint and time to cure. A compatible topper can help maintain water repellency after the coating has cured.</p>
+              <a class="care-source" href="https://gyeon.co/wp-content/uploads/2022/01/paint-coatings-manual.pdf" aria-label="Ceramic coating application source from Gyeon">Application reference <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section tint" id="products" aria-labelledby="kit-title">
+      <div class="wrap">
+        <h2 id="kit-title">The detailing kit.</h2>
+        <p class="section-intro">What each product does and when I reach for it.</p>
+        <div class="kit">
+          <article>
+            <p class="product-type">Snow foam</p>
+            <h3 id="kit-mega-foam">Adam’s Mega Foam</h3>
+            <p class="product-description">A concentrated, pH-neutral soap for a foam cannon or gun. Apply it during the foam stage and rinse before the mitt wash.</p>
+            <a class="product-use" href="#prewash">Pre-wash <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Alkaline cleaner</p>
+            <h3 id="kit-green-star">Koch-Chemie Green Star</h3>
+            <p class="product-description">A concentrated all-purpose cleaner for tires, compatible wheel finishes, and stubborn grime such as bug residue. Dilute it for the job and rinse before it dries.</p>
+            <a class="product-use" href="#wheels">Wheels and tires <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Rinseless wash</p>
+            <h3>Armour Detail Supply Hero</h3>
+            <p class="product-description">A wash solution for light maintenance that skips the final hose rinse. Pre-rinse heavy grit before wiping. Use the label’s dilution for each application.</p>
+            <p class="product-use">Between full washes</p>
+          </article>
+          <article>
+            <p class="product-type">Interior cleaner</p>
+            <h3 id="kit-pol-star">Koch-Chemie Pol Star</h3>
+            <p class="product-description">A low-residue cleaner for compatible leather, Alcantara, and interior textiles. Test a hidden spot first, then lift the foam and loosened dirt with a clean towel.</p>
+            <a class="product-use" href="#interior">Cabin care <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Rubber and trim dressing</p>
+            <h3>CarPro PERL</h3>
+            <p class="product-description">A water-based dressing for clean tire sidewalls and compatible plastic or rubber trim. Use the label’s dilution for the surface.</p>
+            <a class="product-use" href="#wheels">After tire cleaning <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Spray-on protection</p>
+            <h3 id="kit-wetcoat">Gyeon WetCoat</h3>
+            <p class="product-description">An optional topper that helps water bead and run off. Spray it on clean, wet surfaces and rinse immediately before drying.</p>
+            <a class="product-use" href="#dry">Before drying <span aria-hidden="true">›</span></a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section dark" id="gallery" aria-labelledby="gallery-title">
@@ -112,51 +615,12 @@
               <button type="button" data-scene="studio" aria-pressed="false">Studio</button>
               <button type="button" data-scene="urban" aria-pressed="false">Urban</button>
             </div>
-            <div class="seg" role="group" aria-label="Time of day">
-              <button type="button" data-time="day" aria-pressed="true">Day</button>
-              <button type="button" data-time="night" aria-pressed="false">Night</button>
-            </div>
           </div>
         </div>
         <div class="thumbs" role="group" aria-label="Choose an angle" hidden></div>
       </div>
     </section>
 
-    <section class="section" id="chemistry" aria-labelledby="chemistry-title">
-      <div class="wrap">
-        <p class="label">Chemistry</p>
-        <h2 id="chemistry-title">Alkaline or pH-neutral?</h2>
-        <div class="cols">
-          <article>
-            <p class="label">pH around 7</p>
-            <h3>pH-neutral</h3>
-            <p>A pH-neutral car shampoo is a good starting point for routine contact washing. A lubricating formula helps the mitt glide over paint once loose grit has been rinsed away.</p>
-            <p class="note">Check the label for compatibility with your wax, sealant, coating, or film. pH is only one part of the formula.</p>
-          </article>
-          <article>
-            <p class="label">pH above 7</p>
-            <h3>Alkaline</h3>
-            <p>An alkaline pre-wash helps loosen oily road film and stubborn grime before a mitt touches the paint. Reach for a paint-safe formula when the car needs extra cleaning power.</p>
-            <p class="note">Use the label’s dilution and dwell time. Apply to cool panels and rinse thoroughly before it dries.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section tint" id="products" aria-labelledby="kit-title">
-      <div class="wrap">
-        <p class="label">The kit</p>
-        <h2 id="kit-title">What I keep on hand.</h2>
-        <div class="kit">
-          <article><p class="label">pH-neutral snow foam</p><h3>Adam’s Mega Foam</h3><p>Concentrated, high-sudsing soap for a foam cannon or gun. Use it in the foam stage and follow the label for mixing and application.</p></article>
-          <article><p class="label">Alkaline all-purpose cleaner</p><h3>Koch-Chemie Green Star</h3><p>A concentrated APC for jobs such as tires, compatible wheel finishes, and bug residue. Choose the dilution for the surface and task, then rinse before it dries.</p></article>
-          <article><p class="label">Rinseless wash</p><h3>Armour Detail Supply Hero</h3><p>A rinseless wash for maintenance days. It can also serve as a quick detailer, waterless wash, or glass cleaner at the appropriate dilution. Pre-rinse heavy grit before wiping.</p></article>
-          <article><p class="label">pH-neutral interior cleaner</p><h3>Koch-Chemie Pol Star</h3><p>A low-residue cleaner for interior textiles and Alcantara. Follow the dilution instructions, test on a hidden spot, and lift the foam with a clean towel.</p></article>
-          <article><p class="label">Rubber &amp; trim dressing</p><h3>CarPro PERL</h3><p>A water-based dressing for tire sidewalls and compatible plastic or rubber trim, including engine-bay plastics. Apply to clean surfaces at the dilution recommended for the job.</p></article>
-          <article><p class="label">Optional protection topper</p><h3>Gyeon WetCoat</h3><p>Spray onto clean, wet paint, wheels, or trim and rinse immediately as directed before drying. Expect roughly one to three months of protection, depending on conditions.</p></article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">

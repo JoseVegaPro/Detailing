@@ -1,182 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An owner’s look at the choices behind a 2027 Porsche 911 Carrera GTS in Ice Grey Metallic and Classic Cognac.">
-  <title>My 911 · Carrera GTS</title>
-  <script>
-    if ((!location.hash || location.hash === "#top") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.arrival = "headlight";
-    try {
-      const saved = localStorage.getItem('wash-log-theme');
-      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="build.css?v=paint-14s">
-  <script src="assets/gsap-3.15.1.min.js" defer></script>
-  <script src="arrival.js?v=studio" defer></script>
-  <script src="build.js?v=paint-under-photo" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911 Carrera GTS · My 911</title>
+<meta name="description" content="An Ice Grey Metallic 911 Carrera GTS with a Classic Cognac interior. Explore the build, specification and detailing routine.">
+<meta name="theme-color" content="#dedfe4">
+<script>
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try { theme = localStorage.getItem('wash-log-theme') || theme; } catch {}
+  document.documentElement.dataset.theme = theme;
+</script>
+
+<link rel="stylesheet" href="build.css">
+
+<script defer src="build.js"></script>
+
 </head>
-<body id="top">
-<div class="arrival">
-  <div class="arrival-mask" aria-hidden="true"></div>
-  <figure class="build-quote"><blockquote>“Change is easy. Improvement is far more difficult.”</blockquote><figcaption>Ferdinand Porsche</figcaption></figure>
-  <button class="arrival-skip" type="button" hidden>Skip intro</button>
-</div>
-<a class="skip" href="#build">Skip to the story</a>
-<header><div class="bar">
-  <a class="brand" href="#top">My 911</a>
-  <div class="tools">
-    <details class="chapters"><summary>Chapters</summary><nav aria-label="Chapters">
-      <a href="#build">Overview</a><a href="#exterior">Exterior</a><a href="#interior">Interior</a><a href="#driving">Driving</a><a href="#specification">Specification</a>
-    </nav></details>
-    <button hidden type="button" aria-label="Night mode" aria-pressed="false">Night</button>
+<body class="book" id="top">
+<a class="skip" href="#story-content">Skip to content</a>
+<header class="mast">
+  <a class="mark" href="index.html"><svg aria-hidden="true" viewBox="0 0 92 24"><path d="M2 20 Q4 14 24 12 Q43 1 55 4 Q65 5 78 12 L89 14 L90 19 H82 M61 19 H33 M11 19 A9 9 0 0 1 29 19 M64 19 A8 8 0 0 1 80 19"/></svg>My 911</a>
+  <nav aria-label="Main">
+    <a href="index.html#build" aria-current="page">The Build</a>
+    <a href="options.html">Specification</a>
+    <a href="wash.html">Wash Log</a>
+    <button class="lighting" aria-label="Night mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+<main id="story-content">
+<section class="cover" id="build">
+  <div class="cover-title"><p class="label">Porsche <i></i> 992.2</p>
+    <h1>911 Carrera GTS</h1>
   </div>
-</div></header>
-<main id="story-content" tabindex="-1">
-<section id="build" class="studio" aria-labelledby="title">
-  <h1 id="title">911 Carrera GTS</h1>
-  <picture class="scene" data-headlight-x="1115"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/lights-on/01-front-three-quarter.jpg"><img src="assets/studio/day/01-front-three-quarter.jpg" alt="Ice Grey Carrera GTS seen from the front in the studio" width="1920" height="1080" fetchpriority="high"></picture>
-</section>
-<section id="exterior" class="story" aria-labelledby="exterior-title">
-  <h2 id="exterior-title" class="paint-name">Ice Grey<span>Metallic</span></h2>
-  <p class="owner">Ice Grey can look almost silver in daylight. After dark, it takes on the tones around it. Each wipe holds the angle so you can see the light change across the same panels.</p>
-  <div class="paint-sequence">
-    <figure class="paint-study">
-      <div class="paint-frame">
-        <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
-        <img class="paint-night" src="assets/courtyard/night/01-front-three-quarter.jpg" alt="The same front three-quarter view after dark" width="1920" height="1080" loading="lazy">
-      </div>
-      <div class="paint-transport" hidden>
-          <span class="paint-progress" aria-hidden="true"><span></span></span>
-          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
-        </div>
-      <figcaption>Front three-quarter · Courtyard</figcaption>
-    </figure>
-    <figure class="paint-study">
-      <div class="paint-frame">
-        <img src="assets/urban/day/03-left-profile.jpg" alt="Side profile view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
-        <img class="paint-night" src="assets/urban/night/03-left-profile.jpg" alt="The same side profile view after dark" width="1920" height="1080" loading="lazy">
-      </div>
-      <div class="paint-transport" hidden>
-          <span class="paint-progress" aria-hidden="true"><span></span></span>
-          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
-        </div>
-      <figcaption>Side profile · City</figcaption>
-    </figure>
-    <figure class="paint-study">
-      <div class="paint-frame">
-        <img src="assets/courtyard/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the Ice Grey 911 in daylight" width="1920" height="1080" loading="lazy">
-        <img class="paint-night" src="assets/courtyard/night/04-rear-three-quarter.jpg" alt="The same rear three-quarter view after dark" width="1920" height="1080" loading="lazy">
-      </div>
-      <div class="paint-transport" hidden>
-          <span class="paint-progress" aria-hidden="true"><span></span></span>
-          <button class="paint-toggle" type="button" aria-label="Pause wipe"></button>
-        </div>
-      <figcaption>Rear three-quarter · Courtyard</figcaption>
-    </figure>
-  </div>
-  <details class="option-gallery">
-    <summary>Exterior option photos</summary>
-    <div class="option-sequence">
-    <section class="option-photo-set" aria-labelledby="photo-G7">
-      <h3 id="photo-G7">Ice Grey Metallic</h3>
-      <p>Full-car render of the selected paint.</p>
-      <a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Open full-size render of Ice Grey Metallic"><img src="assets/courtyard/day/03-left-profile.jpg" alt="Ice Grey Metallic" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-6FU">
-      <h3 id="photo-6FU">Exterior-color mirror bases</h3>
-      <a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Open full-size render of Exterior-color mirror bases"><img src="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" alt="Exterior-color mirror bases" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-8JU">
-      <h3 id="photo-8JU">Tinted HD Matrix LED headlights</h3>
-      <a href="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" aria-label="Open full-size render of Tinted HD Matrix LED headlights"><img src="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" alt="Tinted HD Matrix LED headlights" width="1920" height="1080" loading="lazy" decoding="async"></a>
-      <a href="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" aria-label="Open full-size render of Tinted HD Matrix LED headlights"><img src="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" alt="Tinted HD Matrix LED headlights" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-58Y">
-      <h3 id="photo-58Y">20/21-inch Carrera GTS wheels</h3>
-      <a href="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" aria-label="Open full-size render of 20/21-inch Carrera GTS wheels"><img src="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" alt="20/21-inch Carrera GTS wheels" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-8VG">
-      <h3 id="photo-8VG">Taillight strip with Porsche logo</h3>
-      <a href="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" aria-label="Open full-size render of Taillight strip with Porsche logo"><img src="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" alt="Taillight strip with Porsche logo" width="1920" height="1080" loading="lazy" decoding="async"></a>
-      <a href="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" aria-label="Open full-size render of Taillight strip with Porsche logo"><img src="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" alt="Taillight strip with Porsche logo" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-2W6">
-      <h3 id="photo-2W6">Exclusive Design fuel cap</h3>
-      <p>The render compares the standard cap with the Exclusive Design cap on the right.</p>
-      <a href="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" aria-label="Open full-size render of Exclusive Design fuel cap"><img src="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" alt="Exclusive Design fuel cap" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-4GP">
-      <h3 id="photo-4GP">Windscreen with grey top tint</h3>
-      <p>Front view showing the windscreen area.</p>
-      <a href="assets/courtyard/day/06-front.jpg" aria-label="Open full-size render of Windscreen with grey top tint"><img src="assets/courtyard/day/06-front.jpg" alt="Windscreen with grey top tint" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    <section class="option-photo-set" aria-labelledby="photo-1G8">
-      <h3 id="photo-1G8">Tire sealant and electric compressor</h3>
-      <p>Wheel shown for context. The repair kit is separate.</p>
-      <a href="assets/courtyard/day/02-wheel-detail.jpg" aria-label="Open full-size render of Tire sealant and electric compressor"><img src="assets/courtyard/day/02-wheel-detail.jpg" alt="Tire sealant and electric compressor" width="1920" height="1080" loading="lazy" decoding="async"></a>
-    </section>
-    </div>
-  </details>
-</section>
-<section id="interior" class="story" aria-labelledby="interior-title">
-  <h2 id="interior-title">Inside the 911</h2>
-  <div class="photo-walkthrough">
-    <figure><figcaption><strong>Two-tone Club Leather in Basalt Black and Classic Cognac</strong>The Cognac leather wraps around the door pull. This is the warm half of the two-tone interior, paired with Basalt Black above.</figcaption><img src="assets/Build/detail_IZC_l_2.70436afe85bd2e47dffed197055958e7.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_IZC_l_1.3fa077287b7aeef3ea57463afc2a1ae2.jpg" alt="Two-tone Club Leather in Basalt Black and Classic Cognac, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>930 Leather Package</strong>The stitched panels run across the seat centre. This detail render shows their shape in black leather.</figcaption><img src="assets/Build/detail_M3HB_l_0.8a4e21a0c313f528d315f7f55d83ccfc.jpg" alt="930 Leather Package" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M3HB_l_2.abf76d9fc771fcf69cfcd83d722d8d41.jpg" alt="930 Leather Package, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>930 stitching on the door</strong>The stitched panels carry the seat pattern onto the door. This configurator detail shows the stitching in black leather.</figcaption><img src="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" alt="Horizontal stitching on the 930 Leather Package door panel" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Matte carbon interior package with black accents</strong>The narrow strip across the passenger door shows the carbon weave and its low-sheen finish.</figcaption><img src="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" alt="Matte carbon interior package with black accents" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M5MH_l_0.1d825dbadda8cbcf8da3bee46987ca79.jpg" alt="Matte carbon interior package with black accents, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" alt="Matte carbon interior package with black accents, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Adaptive Sports Seats Plus, 18-way with memory</strong>The switches on the side of the seat put the adjustments within reach. The memory function saves the driving position.</figcaption><img src="assets/Build/detail_MQ1J_l_1.44219fc498e45822ad31d54e6756e584.jpg" alt="Adaptive Sports Seats Plus, 18-way with memory" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_MQ1J_l_2.c19f646ff3c9f7f35cad0f732cc8f3af.jpg" alt="Adaptive Sports Seats Plus, 18-way with memory, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Heated leather GT Sport steering wheel with matte carbon trim</strong>A leather rim and matte carbon trim bring the cabin materials together at the wheel. Heating adds comfort on cold mornings.</figcaption><img src="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" alt="Heated leather GT Sport steering wheel with matte carbon trim" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Porsche crest on headrests</strong></figcaption><img src="assets/Build/detail_M3J7_l_0.d7b571ec616b01a6fb709d0f401dc0d5.jpg" alt="Porsche crest on headrests" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Rear seats</strong></figcaption><img src="assets/Build/detail_M3UG_l_0.45e92709c3b4bea6751dc042460a7862.jpg" alt="Rear seats" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Race-Tex seat belt outlet trim</strong></figcaption><img src="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" alt="Race-Tex seat belt outlet trim" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M3B5_l_1.5a634c607fd41f817b0fe236efec2c43.jpg" alt="Race-Tex seat belt outlet trim, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Race-Tex sun visors</strong></figcaption><img src="assets/Build/detail_M5XK_l_0.112636de59c7281d2e0bc27d1e007334.jpg" alt="Race-Tex sun visors" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Aluminium pedals</strong></figcaption><img src="assets/Build/detail_MVF3_l_0.39124998b7bc4362162ac9a66eb1b9b8.jpg" alt="Aluminium pedals" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Passenger footwell storage net</strong></figcaption><img src="assets/Build/detail_MQE3_l_0.0dffbc95e7f7e4f6af8bc6e8d6a1f098.jpg" alt="Passenger footwell storage net" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Painted vehicle key and pouch</strong>The configurator render illustrates the option with a red key.</figcaption><img src="assets/Build/detail_CBYE_l_0.299a11faf859a65c9f7459d384c907d5.jpg" alt="Painted vehicle key and pouch" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Front seat ventilation</strong>Front seats shown for context.</figcaption><img src="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" alt="Front seat ventilation" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Three-point automatic seat belts</strong>Seat belt shown with the Race-Tex outlet trim.</figcaption><img src="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" alt="Three-point automatic seat belts" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>BOSE Surround Sound System</strong></figcaption><img src="assets/Build/detail_M9VL_l_1.8b1cbec83ac7972357cc6fbc760a851a.jpg" alt="BOSE Surround Sound System" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M9VL_l_2.5dc4004e5106104edfc3d2e9373f9a63.jpg" alt="BOSE Surround Sound System, alternate configurator angle" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Ionizer</strong>Dashboard and air vents shown for context.</figcaption><img src="assets/courtyard/day/08-dashboard.jpg" alt="Ionizer" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>The finished cabin</strong>Classic Cognac seats and doors sit beneath the Basalt Black dashboard. Here the individual choices come together in the configured car.</figcaption><picture class="scene"><source media="(prefers-color-scheme: dark)" srcset="assets/courtyard/night/09-front-seats.jpg"><img src="assets/courtyard/day/09-front-seats.jpg" alt="Classic Cognac front seats beneath the black dashboard" width="1920" height="1080" loading="lazy"></picture></figure>
+  <a class="plate" href="assets/studio/day/01-front-three-quarter.jpg" data-night="assets/urban/night/01-front-three-quarter.jpg" aria-label="Enlarge 911 Carrera GTS in Ice Grey Metallic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/urban/night/01-front-three-quarter.webp 800w, assets/urban/night/01-front-three-quarter.jpg 1920w"><img src="assets/studio/day/01-front-three-quarter.jpg" srcset="assets/compact/studio/day/01-front-three-quarter.webp 800w, assets/studio/day/01-front-three-quarter.jpg 1920w" sizes="100vw" alt="911 Carrera GTS in Ice Grey Metallic" width="1920" height="1080" fetchpriority="high"></picture></a>
+  <div class="folio">
+    <span><b class="paint"></b>Ice Grey Metallic</span>
+    <a href="#exterior">Explore <span aria-hidden="true">↓</span></a>
+    <span><b class="hide"></b>Classic Cognac</span>
   </div>
 </section>
-<section id="driving" class="story" aria-labelledby="driving-title">
-  <h2 id="driving-title">On the road</h2>
-  <div class="photo-walkthrough">
-    <figure><figcaption><strong>Front axle lift</strong>I chose the lift for steep ramps. It raises the front end when the nose needs extra clearance.</figcaption><img src="assets/Build/detail_M2UH_l_0.ad1a6762c2e228abaf9558a834bf7c2e.jpg" alt="Front axle lift" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Porsche Dynamic Chassis Control (PDCC)</strong>I chose PDCC to help keep the body level through bends.</figcaption><img src="assets/Build/detail_M1P7_l_0.4319e004bc14f6e4326859b857529a15.jpg" alt="Porsche Dynamic Chassis Control (PDCC)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure class="alternate-photo"><img src="assets/Build/detail_M1P7_l_1.fda9b1adfc720695eb397f036c52104a.jpg" alt="Porsche Dynamic Chassis Control (PDCC)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Eight-speed Porsche Doppelkupplung (PDK)</strong>The standard eight-speed dual-clutch gearbox handles shifts. The render shows the centre console.</figcaption><img src="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" alt="Eight-speed Porsche Doppelkupplung (PDK)" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Power Steering Plus</strong>Power Steering Plus makes the wheel lighter to turn at low speeds. The steering wheel is shown for context.</figcaption><img src="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" alt="Power Steering Plus" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Active Parking Support with surround-view cameras</strong>The surround-view cameras help me see where the car sits in a tight parking space. The overhead render shows the car from a similar perspective.</figcaption><img src="assets/courtyard/day/05-overhead.jpg" alt="Active Parking Support with surround-view cameras" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Porsche Entry</strong>Porsche Entry lets me unlock the car with the key still in my pocket. The side view shows the door area.</figcaption><img src="assets/courtyard/day/03-left-profile.jpg" alt="Porsche Entry" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Lane Change Assist</strong>Lane Change Assist warns of vehicles alongside. The photo shows the side mirror.</figcaption><img src="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" alt="Lane Change Assist" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Adaptive Cruise Control</strong>Adaptive Cruise Control adjusts speed to maintain a gap to the car ahead. The front view is shown for context.</figcaption><img src="assets/courtyard/day/06-front.jpg" alt="Adaptive Cruise Control" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>Porsche dashcam preparation</strong>The car is prepared for a separate Porsche dashcam. The front view shows the windscreen area.</figcaption><img src="assets/courtyard/day/06-front.jpg" alt="Porsche dashcam preparation" width="1920" height="1080" loading="lazy" decoding="async"></figure>
-    <figure><figcaption><strong>The GTS on the road</strong>From the ramp out of the car park to the first bend and the longer drive home.</figcaption><picture class="scene"><source media="(prefers-color-scheme: dark)" srcset="assets/urban/night/04-rear-three-quarter.jpg"><img src="assets/urban/day/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the GTS in an urban setting" width="1920" height="1080" loading="lazy"></picture></figure>
+<section id="exterior" class="chapter">
+  <div class="lead"><div><p class="label">01 <i></i> Exterior</p><h2>Ice Grey Metallic.</h2></div>
+  <p>The mirror bases match the body. From the side, one silver-grey line runs from the front wing to the curve of the rear wheel arch.</p></div>
+  <a class="plate" href="assets/courtyard/day/03-left-profile.jpg" data-night="assets/courtyard/night/03-left-profile.jpg" aria-label="Enlarge The 911 in profile"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/courtyard/night/03-left-profile.webp 800w, assets/courtyard/night/03-left-profile.jpg 1920w"><img src="assets/courtyard/day/03-left-profile.jpg" srcset="assets/compact/courtyard/day/03-left-profile.webp 800w, assets/courtyard/day/03-left-profile.jpg 1920w" sizes="100vw" alt="The 911 in profile" width="1920" height="1080" loading="lazy"></picture></a>
+  <div class="pair">
+    <figure><a class="plate" href="assets/studio/day/02-wheel-detail.jpg" data-night="assets/studio/lights-on/02-wheel-detail.jpg" aria-label="Enlarge Carrera GTS wheel and red brake caliper"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/studio/lights-on/02-wheel-detail.webp 800w, assets/studio/lights-on/02-wheel-detail.jpg 1920w"><img src="assets/studio/day/02-wheel-detail.jpg" srcset="assets/compact/studio/day/02-wheel-detail.webp 800w, assets/studio/day/02-wheel-detail.jpg 1920w" sizes="100vw" alt="Carrera GTS wheel and red brake caliper" width="1920" height="1080" loading="lazy"></picture></a><figcaption>20-inch front and 21-inch rear Carrera GTS wheels</figcaption></figure>
+    <figure><a class="plate" href="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" data-night="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" aria-label="Enlarge Tinted HD Matrix LED headlight"><picture><img src="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" srcset="assets/compact/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.webp 800w, assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg 1440w" sizes="(min-width: 800px) 48vw, 100vw" alt="Tinted HD Matrix LED headlight" width="1920" height="1080" loading="lazy"></picture></a><figcaption>Tinted HD Matrix LED headlights</figcaption></figure>
   </div>
 </section>
-<section id="specification" class="specs" aria-labelledby="spec-title">
-  <h2 id="spec-title">The specification</h2>
-<article class="decision"><h3>Keeping the shape clear</h3><p>Ice Grey and the matching mirror bases let the body read as one continuous surface. The tinted lamps and dark wheels pick out its edges. The fuel cap is a smaller detail, visible only when the flap opens.</p><details class="spec-fold"><summary>Equipment and renders <small>7 items</small></summary><ul><li data-option-code="G7"><strong>Ice Grey Metallic</strong><small>G7</small><span><a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Ice Grey Metallic · full-car render">View 1</a></span><p>Full-car render of the selected paint.</p></li><li data-option-code="6FU"><strong>Exterior-color mirror bases</strong><small>6FU</small><span><a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Exterior-color mirror bases · render 1">View 1</a></span></li><li data-option-code="8JU"><strong>Tinted HD Matrix LED headlights</strong><small>8JU</small><span><a href="assets/Build/detail_M8JU_l_0.c0df5e818aab2e8c283fdadc0fff1702.jpg" aria-label="Tinted HD Matrix LED headlights · render 1">View 1</a> · <a href="assets/Build/detail_M8JU_l_2.4b1eaee5e6df9a0f55389d97dcbc384b.jpg" aria-label="Tinted HD Matrix LED headlights · render 2">View 2</a></span></li><li data-option-code="58Y"><strong>20/21-inch Carrera GTS wheels</strong><small>58Y · Standard equipment</small><span><a href="assets/Build/studio_58Y.0bbf55ef54034c998b5623dbb5df1660.jpg" aria-label="20/21-inch Carrera GTS wheels · render 1">View 1</a></span></li><li data-option-code="8VG"><strong>Taillight strip with Porsche logo</strong><small>8VG · Standard equipment</small><span><a href="assets/Build/detail_M8VG_l_1.8b8b5e494e56588fa687e0b653ece620.jpg" aria-label="Taillight strip with Porsche logo · render 1">View 1</a> · <a href="assets/Build/detail_M8VG_l_2.222dd945dee353852be0f26ea80a0dff.jpg" aria-label="Taillight strip with Porsche logo · render 2">View 2</a></span></li><li data-option-code="2W6"><strong>Exclusive Design fuel cap</strong><small>2W6</small><span><a href="assets/Build/detail_M2W6_l_1.2bc0d05706f86d090649814de4e9d64b.jpg" aria-label="Exclusive Design fuel cap · render 1">View 1</a></span><p>The render compares the standard cap with the Exclusive Design cap on the right.</p></li><li data-option-code="BYE"><strong>Painted vehicle key and pouch</strong><small>BYE</small><span><a href="assets/Build/detail_CBYE_l_0.299a11faf859a65c9f7459d384c907d5.jpg" aria-label="Painted vehicle key and pouch · render 1">View 1</a></span><p>The configurator render illustrates the option with a red key.</p></li></ul></details></article>
-  <article class="decision"><h3>Leather, stitching and touch</h3><p>Classic Cognac gives the 930 stitching room to stand out. Matte carbon, Race-Tex and aluminium change the texture across the cabin, from the visors overhead to the pedals underfoot.</p><details class="spec-fold"><summary>Equipment and renders <small>7 items</small></summary><ul><li data-option-code="ZC"><strong>Two-tone Club Leather in Basalt Black and Classic Cognac</strong><small>ZC</small><span><a href="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 1">View 1</a> · <a href="assets/Build/detail_IZC_l_1.3fa077287b7aeef3ea57463afc2a1ae2.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 2">View 2</a> · <a href="assets/Build/detail_IZC_l_2.70436afe85bd2e47dffed197055958e7.jpg" aria-label="Two-tone Club Leather in Basalt Black and Classic Cognac · render 3">View 3</a></span><p>Semi-aniline leather.</p></li><li data-option-code="3HB"><strong>930 Leather Package</strong><small>3HB</small><span><a href="assets/Build/detail_M3HB_l_0.8a4e21a0c313f528d315f7f55d83ccfc.jpg" aria-label="930 Leather Package · render 1">View 1</a> · <a href="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" aria-label="930 Leather Package · render 2">View 2</a> · <a href="assets/Build/detail_M3HB_l_2.abf76d9fc771fcf69cfcd83d722d8d41.jpg" aria-label="930 Leather Package · render 3">View 3</a></span></li><li data-option-code="5MH"><strong>Matte carbon interior package with black accents</strong><small>5MH</small><span><a href="assets/Build/detail_M5MH_l_0.1d825dbadda8cbcf8da3bee46987ca79.jpg" aria-label="Matte carbon interior package with black accents · render 1">View 1</a> · <a href="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" aria-label="Matte carbon interior package with black accents · render 2">View 2</a> · <a href="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" aria-label="Matte carbon interior package with black accents · render 3">View 3</a></span></li><li data-option-code="3J7"><strong>Porsche crest on headrests</strong><small>3J7</small><span><a href="assets/Build/detail_M3J7_l_0.d7b571ec616b01a6fb709d0f401dc0d5.jpg" aria-label="Porsche crest on headrests · render 1">View 1</a></span></li><li data-option-code="3B5"><strong>Race-Tex seat belt outlet trim</strong><small>3B5</small><span><a href="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" aria-label="Race-Tex seat belt outlet trim · render 1">View 1</a> · <a href="assets/Build/detail_M3B5_l_1.5a634c607fd41f817b0fe236efec2c43.jpg" aria-label="Race-Tex seat belt outlet trim · render 2">View 2</a></span></li><li data-option-code="5XK"><strong>Race-Tex sun visors</strong><small>5XK</small><span><a href="assets/Build/detail_M5XK_l_0.112636de59c7281d2e0bc27d1e007334.jpg" aria-label="Race-Tex sun visors · render 1">View 1</a></span></li><li data-option-code="VF3"><strong>Aluminium pedals</strong><small>VF3</small><span><a href="assets/Build/detail_MVF3_l_0.39124998b7bc4362162ac9a66eb1b9b8.jpg" aria-label="Aluminium pedals · render 1">View 1</a></span></li></ul></details></article>
-  <article class="decision"><h3>Settling in for a long drive</h3><p>Seat adjustment and ventilation shape the hours behind the wheel. The heated GT Sport wheel takes care of cold mornings, and BOSE gives the cabin its soundtrack.</p><details class="spec-fold"><summary>Equipment and renders <small>6 items</small></summary><ul><li data-option-code="Q1J"><strong>Adaptive Sports Seats Plus, 18-way with memory</strong><small>Q1J</small><span><a href="assets/Build/detail_MQ1J_l_1.44219fc498e45822ad31d54e6756e584.jpg" aria-label="Adaptive Sports Seats Plus, 18-way with memory · render 1">View 1</a> · <a href="assets/Build/detail_MQ1J_l_2.c19f646ff3c9f7f35cad0f732cc8f3af.jpg" aria-label="Adaptive Sports Seats Plus, 18-way with memory · render 2">View 2</a></span></li><li data-option-code="4D3"><strong>Front seat ventilation</strong><small>4D3</small><span><a href="assets/Build/detail_IZC_l_0.98f1d8c3f2d2ce41495dd95c4996c854.jpg" aria-label="Front seat ventilation · reference image">View 1</a></span><p>Front seats shown for context.</p></li><li data-option-code="2PF"><strong>Heated leather GT Sport steering wheel with matte carbon trim</strong><small>2PF</small><span><a href="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" aria-label="Heated leather GT Sport steering wheel with matte carbon trim · render 1">View 1</a></span></li><li data-option-code="9VL"><strong>BOSE Surround Sound System</strong><small>9VL</small><span><a href="assets/Build/detail_M9VL_l_1.8b1cbec83ac7972357cc6fbc760a851a.jpg" aria-label="BOSE Surround Sound System · render 1">View 1</a> · <a href="assets/Build/detail_M9VL_l_2.5dc4004e5106104edfc3d2e9373f9a63.jpg" aria-label="BOSE Surround Sound System · render 2">View 2</a></span></li><li data-option-code="2V4"><strong>Ionizer</strong><small>2V4</small><span><a href="assets/courtyard/day/08-dashboard.jpg" aria-label="Ionizer · reference image">View 1</a></span><p>Dashboard and air vents shown for context.</p></li><li data-option-code="4GP"><strong>Windscreen with grey top tint</strong><small>4GP</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Windscreen with grey top tint · reference image">View 1</a></span><p>Front view showing the windscreen area.</p></li></ul></details></article>
-  <article class="decision"><h3>From the ramp to the bend</h3><p>The lift raises the nose where clearance matters. PDCC handles a different part of the drive, controlling body roll as the road turns. The standard PDK and steering complete the picture.</p><details class="spec-fold"><summary>Equipment and renders <small>4 items</small></summary><ul><li data-option-code="2UH"><strong>Front axle lift</strong><small>2UH</small><span><a href="assets/Build/detail_M2UH_l_0.ad1a6762c2e228abaf9558a834bf7c2e.jpg" aria-label="Front axle lift · render 1">View 1</a></span></li><li data-option-code="1P7"><strong>Porsche Dynamic Chassis Control (PDCC)</strong><small>1P7</small><span><a href="assets/Build/detail_M1P7_l_0.4319e004bc14f6e4326859b857529a15.jpg" aria-label="Porsche Dynamic Chassis Control (PDCC) · render 1">View 1</a> · <a href="assets/Build/detail_M1P7_l_1.fda9b1adfc720695eb397f036c52104a.jpg" aria-label="Porsche Dynamic Chassis Control (PDCC) · render 2">View 2</a></span></li><li data-option-code="G1F"><strong>Eight-speed Porsche Doppelkupplung (PDK)</strong><small>G1F · Standard equipment</small><span><a href="assets/Build/detail_M5MH_l_2.60931348e7bfdf9963748ba921fe4b72.jpg" aria-label="Eight-speed Porsche Doppelkupplung (PDK) · reference image">View 1</a></span><p>Centre console shown for context.</p></li><li data-option-code="1N3"><strong>Power Steering Plus</strong><small>1N3 · Standard equipment</small><span><a href="assets/Build/detail_M2PF_l_0.cdcfa4481ed1eca98b6ddb791da9f5f9.jpg" aria-label="Power Steering Plus · reference image">View 1</a></span><p>Steering wheel shown for context.</p></li></ul></details></article>
-  <article class="decision"><h3>Living with a 911</h3><p>The rear seats and footwell net make room for passengers and their belongings. Surround-view cameras help place the car in a tight space. The remaining equipment covers access, assistance and roadside essentials.</p><details class="spec-fold"><summary>Equipment and renders <small>9 items</small></summary><ul><li data-option-code="3UG"><strong>Rear seats</strong><small>3UG</small><span><a href="assets/Build/detail_M3UG_l_0.45e92709c3b4bea6751dc042460a7862.jpg" aria-label="Rear seats · render 1">View 1</a></span></li><li data-option-code="QE3"><strong>Passenger footwell storage net</strong><small>QE3</small><span><a href="assets/Build/detail_MQE3_l_0.0dffbc95e7f7e4f6af8bc6e8d6a1f098.jpg" aria-label="Passenger footwell storage net · render 1">View 1</a></span></li><li data-option-code="FT3"><strong>Active Parking Support with surround-view cameras</strong><small>FT3 · Standard equipment</small><span><a href="assets/courtyard/day/05-overhead.jpg" aria-label="Active Parking Support with surround-view cameras · reference image">View 1</a></span><p>Exterior overhead render for context.</p></li><li data-option-code="4F2"><strong>Porsche Entry</strong><small>4F2 · Standard equipment</small><span><a href="assets/courtyard/day/03-left-profile.jpg" aria-label="Porsche Entry · reference image">View 1</a></span><p>Side profile showing the door area.</p></li><li data-option-code="7Y8"><strong>Lane Change Assist</strong><small>7Y8 · Standard equipment</small><span><a href="assets/Build/detail_M6FU_l_0.8e58bcc29ab91f88d99e3bded7cc890c.jpg" aria-label="Lane Change Assist · reference image">View 1</a></span><p>Side mirror shown for context.</p></li><li data-option-code="8T3"><strong>Adaptive Cruise Control</strong><small>8T3 · Standard equipment</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Adaptive Cruise Control · reference image">View 1</a></span><p>Front exterior shown for context.</p></li><li data-option-code="1G8"><strong>Tire sealant and electric compressor</strong><small>1G8</small><span><a href="assets/courtyard/day/02-wheel-detail.jpg" aria-label="Tire sealant and electric compressor · reference image">View 1</a></span><p>Wheel shown for context. The repair kit is separate.</p></li><li data-option-code="QK3"><strong>Porsche dashcam preparation</strong><small>QK3 · Standard equipment</small><span><a href="assets/courtyard/day/06-front.jpg" aria-label="Porsche dashcam preparation · reference image">View 1</a></span><p>Windscreen area shown for context. The preparation is for a separate dashcam.</p></li><li data-option-code="4QE"><strong>Three-point automatic seat belts</strong><small>4QE · Standard equipment</small><span><a href="assets/Build/detail_M3B5_l_0.f0a56eedb27506f9df4aea1d3a0c04a9.jpg" aria-label="Three-point automatic seat belts · reference image">View 1</a></span><p>Seat belt shown with the Race-Tex outlet trim.</p></li></ul></details></article>
-  <p class="credit">Configurator renders may show equipment in another finish. Captions identify views included for context.</p>
+<section id="interior" class="chapter cabin">
+  <div class="lead"><div><p class="label">02 <i></i> Interior</p><h2>Classic Cognac.</h2></div>
+  <p>Basalt Black across the dash. Below it, the warmth of Classic Cognac leather carries from the seats into the doors.</p></div>
+  <a class="plate" href="assets/studio/day/09-front-seats.jpg" data-night="assets/studio/lights-on/09-front-seats.jpg" aria-label="Enlarge Two-tone Club Leather seats"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/studio/lights-on/09-front-seats.webp 800w, assets/studio/lights-on/09-front-seats.jpg 1920w"><img src="assets/studio/day/09-front-seats.jpg" srcset="assets/compact/studio/day/09-front-seats.webp 800w, assets/studio/day/09-front-seats.jpg 1920w" sizes="100vw" alt="Two-tone Club Leather seats" width="1920" height="1080" loading="lazy"></picture></a>
+  <div class="pair">
+    <figure><a class="plate" href="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" data-night="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" aria-label="Enlarge 930 Leather Package door stitching"><picture><img src="assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg" srcset="assets/compact/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.webp 800w, assets/Build/detail_M3HB_l_1.b581250fa07e90e9e6efa147a9f9d46f.jpg 1440w" sizes="(min-width: 800px) 48vw, 100vw" alt="930 Leather Package door stitching" width="1920" height="1080" loading="lazy"></picture></a><figcaption>930 Leather Package · Door stitching</figcaption></figure>
+    <figure><a class="plate" href="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" data-night="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" aria-label="Enlarge Matte carbon door trim"><picture><img src="assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg" srcset="assets/compact/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.webp 800w, assets/Build/detail_M5MH_l_1.89619920845ba2e22675f1ba61f8d6cd.jpg 1440w" sizes="(min-width: 800px) 48vw, 100vw" alt="Matte carbon door trim" width="1920" height="1080" loading="lazy"></picture></a><figcaption>Matte carbon trim</figcaption></figure>
+  </div>
+</section>
+<section id="driving" class="chapter drive">
+  <div class="lead"><div><p class="label">03 <i></i> Driving</p><h2>Behind the wheel.</h2></div>
+  <p>The front axle lift helps clear steep ramps. Out on the road, Porsche Dynamic Chassis Control manages body roll through bends.</p></div>
+  <a class="plate" href="assets/courtyard/day/08-dashboard.jpg" data-night="assets/courtyard/night/08-dashboard.jpg" aria-label="Enlarge The view from the cockpit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/courtyard/night/08-dashboard.webp 800w, assets/courtyard/night/08-dashboard.jpg 1920w"><img src="assets/courtyard/day/08-dashboard.jpg" srcset="assets/compact/courtyard/day/08-dashboard.webp 800w, assets/courtyard/day/08-dashboard.jpg 1920w" sizes="100vw" alt="The view from the cockpit" width="1920" height="1080" loading="lazy"></picture></a>
+  <dl><div><dt>8-speed</dt><dd>Porsche Doppelkupplung</dd></div><div><dt>18-way</dt><dd>Adaptive Sports Seats Plus</dd></div><div><dt>PDCC</dt><dd>Dynamic Chassis Control</dd></div></dl>
+  <a class="plate" href="assets/urban/night/04-rear-three-quarter.jpg" data-night="assets/urban/night/04-rear-three-quarter.jpg" aria-label="Enlarge Rear light strip after dark"><picture><img src="assets/urban/night/04-rear-three-quarter.jpg" srcset="assets/compact/urban/night/04-rear-three-quarter.webp 800w, assets/urban/night/04-rear-three-quarter.jpg 1920w" sizes="100vw" alt="Rear light strip after dark" width="1920" height="1080" loading="lazy"></picture></a>
+  <div class="close" id="options-overview"><p class="label">04 <i></i> After dark</p><h2>Every detail, considered.</h2>
+  <div id="specification"><a href="options.html">Full specification ↗</a><a href="wash.html">Wash Log ↗</a></div></div>
 </section>
 </main>
-<footer><div class="bar"><a class="brand" href="#top">My 911</a><a href="wash.html">Wash Log ↗</a></div></footer>
+<footer class="end"><a href="index.html">My 911</a><span>Porsche configurator renders</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

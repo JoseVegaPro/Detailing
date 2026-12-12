@@ -1,69 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2ea">
-  <meta name="description" content="A wash and interior care routine for the Porsche 911 Carrera GTS (992.2), in five steps.">
-  <title>The Wash Log · 911 Carrera GTS</title>
-  <script>
-    (() => {
-      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      try {
-        const saved = localStorage.getItem('wash-log-theme');
-        if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch {}
-      const page = document.documentElement;
-      page.dataset.theme = theme;
-      const atEntrance = !location.hash || location.hash === '#top';
-      const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-      if (atEntrance) page.dataset.entranceOnly = '';
-      if ((atEntrance || reloading) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        page.dataset.arrival = atEntrance ? 'headlight' : 'section';
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="style.css?v=headlight-reveal">
-  <script src="assets/gsap-3.15.1.min.js" defer></script>
-  <script src="arrival.js" defer></script>
-  <script src="viewer.js?v=shared-arrival" defer></script>
-</head>
-<body id="top">
-  <div class="arrival">
-    <div class="arrival-mask" aria-hidden="true"></div>
-    <button class="arrival-skip" type="button" hidden>Skip intro</button>
-  </div>
-  <header class="top">
-    <a class="brand" href="index.html">← My 911</a>
-    <nav aria-label="Guide">
-      <a href="#guided-wash">Guided wash</a>
-      <a href="#care-guides">Care guides</a>
-      <a href="#products">Products</a>
-      <a href="#gallery">Gallery</a>
-      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
-        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15a8.5 8.5 0 0 1-11.4-11.4A8.5 8.5 0 1 0 20.5 15Z"/></svg>
-        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
-    </nav>
-  </header>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash Log · My 911</title>
+<meta name="description" content="Guided wash, detailing products and care for the 911 Carrera GTS.">
+<meta name="theme-color" content="#dedfe4">
+<script>
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try { theme = localStorage.getItem('wash-log-theme') || theme; } catch {}
+  document.documentElement.dataset.theme = theme;
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="build.css">
 
-  <main>
+<script defer src="build.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body class="wash" id="top">
+<a class="skip" href="#story-content">Skip to content</a>
+<header class="mast">
+  <a class="mark" href="index.html"><svg aria-hidden="true" viewBox="0 0 92 24"><path d="M2 20 Q4 14 24 12 Q43 1 55 4 Q65 5 78 12 L89 14 L90 19 H82 M61 19 H33 M11 19 A9 9 0 0 1 29 19 M64 19 A8 8 0 0 1 80 19"/></svg>My 911</a>
+  <nav aria-label="Main">
+    <a href="index.html#build">The Build</a>
+    <a href="options.html">Specification</a>
+    <a href="wash.html" aria-current="page">Wash Log</a>
+    <button class="lighting" aria-label="Night mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+<main id="story-content">
     <section class="wash-hero" aria-labelledby="wash-hero-title">
-      <figure class="wash-hero-image xf" data-angle="01-front-three-quarter">
-        <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Porsche 911 Carrera GTS" width="1920" height="1080" fetchpriority="high">
+      <figure class="wash-hero-image xf" data-angle="02-wheel-detail">
+        <img src="assets/courtyard/day/02-wheel-detail.jpg" srcset="assets/compact/courtyard/day/02-wheel-detail.webp 800w, assets/courtyard/day/02-wheel-detail.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Carrera GTS wheel detail" width="1920" height="1080" fetchpriority="high">
       </figure>
       <div class="wrap wash-hero-copy">
         <p class="wash-hero-model">911 Carrera GTS</p>
-        <h1 id="wash-hero-title">Build your <em>wash.</em></h1>
+        <h1 id="wash-hero-title">Wash Log</h1>
         <p>Choose what needs attention and build a routine for the car in front of you.</p>
         <a class="wash-hero-cta" href="#guided-wash">Start guided wash <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
+    <nav class="guide-links" aria-label="Guide"><a href="#guided-wash">Guided wash</a><a href="#products">Products</a><a href="#care-guides">Care guides</a><a href="#gallery">Gallery</a></nav>
     <section class="wash-guide" id="guided-wash" aria-labelledby="guided-wash-title">
       <div class="wash-stage wrap">
         <figure class="wash-image xf" data-angle="01-front-three-quarter">
-          <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+          <img src="assets/courtyard/day/01-front-three-quarter.jpg" srcset="assets/compact/courtyard/day/01-front-three-quarter.webp 800w, assets/courtyard/day/01-front-three-quarter.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Front three-quarter view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
         </figure>
         <div class="wash-content">
           <div class="wash-top">
@@ -233,6 +215,51 @@
       <ol id="wash-plan-tasks"></ol>
     </section>
 
+    <section class="section tint" id="products" aria-labelledby="kit-title">
+      <div class="wrap">
+        <h2 id="kit-title">The detailing kit.</h2>
+        <p class="section-intro">What each product does and when I reach for it.</p>
+        <div class="kit">
+          <article>
+            <p class="product-type">Snow foam</p>
+            <h3 id="kit-mega-foam">Adam’s Mega Foam</h3>
+            <p class="product-description">A concentrated, pH-neutral soap for a foam cannon or gun. Apply it during the foam stage and rinse before the mitt wash.</p>
+            <a class="product-use" href="#prewash">Pre-wash <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Alkaline cleaner</p>
+            <h3 id="kit-green-star">Koch-Chemie Green Star</h3>
+            <p class="product-description">A concentrated all-purpose cleaner for tires, compatible wheel finishes, and stubborn grime such as bug residue. Dilute it for the job and rinse before it dries.</p>
+            <a class="product-use" href="#wheels">Wheels and tires <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Rinseless wash</p>
+            <h3>Armour Detail Supply Hero</h3>
+            <p class="product-description">A wash solution for light maintenance that skips the final hose rinse. Pre-rinse heavy grit before wiping. Use the label’s dilution for each application.</p>
+            <p class="product-use">Between full washes</p>
+          </article>
+          <article>
+            <p class="product-type">Interior cleaner</p>
+            <h3 id="kit-pol-star">Koch-Chemie Pol Star</h3>
+            <p class="product-description">A low-residue cleaner for compatible leather, Alcantara, and interior textiles. Test a hidden spot first, then lift the foam and loosened dirt with a clean towel.</p>
+            <a class="product-use" href="#interior">Cabin care <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Rubber and trim dressing</p>
+            <h3>CarPro PERL</h3>
+            <p class="product-description">A water-based dressing for clean tire sidewalls and compatible plastic or rubber trim. Use the label’s dilution for the surface.</p>
+            <a class="product-use" href="#wheels">After tire cleaning <span aria-hidden="true">›</span></a>
+          </article>
+          <article>
+            <p class="product-type">Spray-on protection</p>
+            <h3 id="kit-wetcoat">Gyeon WetCoat</h3>
+            <p class="product-description">An optional topper that helps water bead and run off. Spray it on clean, wet surfaces and rinse immediately before drying.</p>
+            <a class="product-use" href="#dry">Before drying <span aria-hidden="true">›</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="routine-carousel wrap" id="routine" aria-labelledby="routine-title">
       <div class="routine-heading">
         <h2 id="routine-title">Five steps to a clean GTS</h2>
@@ -244,14 +271,14 @@
       </div>
       <ol class="steps" id="routine-track" role="list" tabindex="0" aria-label="Wash steps">
         <li class="step" id="wheels">
-          <figure class="xf" data-angle="02-wheel-detail"><img src="assets/courtyard/day/02-wheel-detail.jpg" alt="Close-up of the GTS front wheel and red brake caliper" width="1920" height="1080" loading="lazy"></figure>
+          <figure class="xf" data-angle="02-wheel-detail"><img src="assets/courtyard/day/02-wheel-detail.jpg" srcset="assets/compact/courtyard/day/02-wheel-detail.webp 800w, assets/courtyard/day/02-wheel-detail.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Close-up of the GTS front wheel and red brake caliper" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
             <h2>Wheels first</h2>
             <p>Work on cool wheels with a cleaner approved for the finish and brake setup. Use dedicated wheel tools and rinse each wheel before moving on.</p>
           </div>
         </li>
         <li class="step" id="prewash">
-          <figure class="xf" data-angle="05-overhead"><img src="assets/urban/day/05-overhead.jpg" alt="Overhead view of the GTS showing the roof and body panels" width="1920" height="1080" loading="lazy"></figure>
+          <figure class="xf" data-angle="05-overhead"><img src="assets/courtyard/day/05-overhead.jpg" srcset="assets/compact/courtyard/day/05-overhead.webp 800w, assets/courtyard/day/05-overhead.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Overhead view of the GTS showing the roof and body panels" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
             <h2>Pre-wash</h2>
             <p>Rinse off loose grit. Use foam for light dirt or a paint-safe alkaline pre-wash for oily road film. Rinse thoroughly before the mitt wash.</p>
@@ -259,7 +286,7 @@
           </div>
         </li>
         <li class="step" id="paint">
-          <figure class="xf" data-angle="03-left-profile"><img src="assets/studio/day/03-left-profile.jpg" alt="Side profile showing the GTS paint and lower panels" width="1920" height="1080" loading="lazy"></figure>
+          <figure class="xf" data-angle="03-left-profile"><img src="assets/courtyard/day/03-left-profile.jpg" srcset="assets/compact/courtyard/day/03-left-profile.webp 800w, assets/courtyard/day/03-left-profile.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Side profile showing the GTS paint and lower panels" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
             <h2>Contact wash</h2>
             <p>Wash from the roof down with pH-neutral shampoo and a clean, well-lubricated mitt. Save the dirtiest lower panels for last, then rinse the paint.</p>
@@ -267,14 +294,14 @@
           </div>
         </li>
         <li class="step" id="dry">
-          <figure class="xf" data-angle="04-rear-three-quarter"><img src="assets/urban/night/04-rear-three-quarter.jpg" alt="Rear three-quarter view of the GTS with its light bar lit" width="1920" height="1080" loading="lazy"></figure>
+          <figure class="xf" data-angle="04-rear-three-quarter"><img src="assets/courtyard/day/04-rear-three-quarter.jpg" srcset="assets/compact/courtyard/day/04-rear-three-quarter.webp 800w, assets/courtyard/day/04-rear-three-quarter.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Rear three-quarter view of the GTS with its light bar lit" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
             <h2>Protect and dry</h2>
             <p>If you’re topping up protection with WetCoat, apply it to clean, wet panels and rinse immediately. Dry with a clean microfiber towel and check the mirrors and panel gaps for trapped water.</p>
           </div>
         </li>
         <li class="step" id="interior">
-          <figure class="xf" data-angle="09-front-seats"><img src="assets/courtyard/day/09-front-seats.jpg" alt="Close-up of the GTS front seats and cabin trim" width="1920" height="1080" loading="lazy"></figure>
+          <figure class="xf" data-angle="09-front-seats"><img src="assets/courtyard/day/09-front-seats.jpg" srcset="assets/compact/courtyard/day/09-front-seats.webp 800w, assets/courtyard/day/09-front-seats.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Close-up of the GTS front seats and cabin trim" width="1920" height="1080" loading="lazy"></figure>
           <div class="step-copy">
             <h2>Give the cabin a once-over</h2>
             <p>Vacuum loose dust and grit from the mats and seat seams. Wipe surfaces with a clean microfiber cloth and use a cleaner approved for the specific material. Test any new product on a hidden spot first.</p>
@@ -306,7 +333,7 @@
               </div>
             </div>
             <div class="care-explorer-image xf" data-angle="01-front-three-quarter">
-              <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+              <img src="assets/courtyard/day/01-front-three-quarter.jpg" srcset="assets/compact/courtyard/day/01-front-three-quarter.webp 800w, assets/courtyard/day/01-front-three-quarter.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Front view of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
             </div>
           </div>
           <div class="ph-spectrum" aria-hidden="true">
@@ -423,7 +450,7 @@
               </div>
             </div>
             <div class="care-explorer-image xf" data-angle="09-front-seats">
-              <img src="assets/courtyard/day/09-front-seats.jpg" alt="Front seats of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
+              <img src="assets/courtyard/day/09-front-seats.jpg" srcset="assets/compact/courtyard/day/09-front-seats.webp 800w, assets/courtyard/day/09-front-seats.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Front seats of the Porsche 911 GTS" width="1920" height="1080" loading="lazy">
             </div>
           </div>
           <table id="interior-matrix" class="care-matrix care-matrix--interior" role="table" aria-labelledby="interior-care-title">
@@ -564,58 +591,13 @@
       </section>
     </div>
 
-    <section class="section tint" id="products" aria-labelledby="kit-title">
-      <div class="wrap">
-        <h2 id="kit-title">The detailing kit.</h2>
-        <p class="section-intro">What each product does and when I reach for it.</p>
-        <div class="kit">
-          <article>
-            <p class="product-type">Snow foam</p>
-            <h3 id="kit-mega-foam">Adam’s Mega Foam</h3>
-            <p class="product-description">A concentrated, pH-neutral soap for a foam cannon or gun. Apply it during the foam stage and rinse before the mitt wash.</p>
-            <a class="product-use" href="#prewash">Pre-wash <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Alkaline cleaner</p>
-            <h3 id="kit-green-star">Koch-Chemie Green Star</h3>
-            <p class="product-description">A concentrated all-purpose cleaner for tires, compatible wheel finishes, and stubborn grime such as bug residue. Dilute it for the job and rinse before it dries.</p>
-            <a class="product-use" href="#wheels">Wheels and tires <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Rinseless wash</p>
-            <h3>Armour Detail Supply Hero</h3>
-            <p class="product-description">A wash solution for light maintenance that skips the final hose rinse. Pre-rinse heavy grit before wiping. Use the label’s dilution for each application.</p>
-            <p class="product-use">Between full washes</p>
-          </article>
-          <article>
-            <p class="product-type">Interior cleaner</p>
-            <h3 id="kit-pol-star">Koch-Chemie Pol Star</h3>
-            <p class="product-description">A low-residue cleaner for compatible leather, Alcantara, and interior textiles. Test a hidden spot first, then lift the foam and loosened dirt with a clean towel.</p>
-            <a class="product-use" href="#interior">Cabin care <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Rubber and trim dressing</p>
-            <h3>CarPro PERL</h3>
-            <p class="product-description">A water-based dressing for clean tire sidewalls and compatible plastic or rubber trim. Use the label’s dilution for the surface.</p>
-            <a class="product-use" href="#wheels">After tire cleaning <span aria-hidden="true">›</span></a>
-          </article>
-          <article>
-            <p class="product-type">Spray-on protection</p>
-            <h3 id="kit-wetcoat">Gyeon WetCoat</h3>
-            <p class="product-description">An optional topper that helps water bead and run off. Spray it on clean, wet surfaces and rinse immediately before drying.</p>
-            <a class="product-use" href="#dry">Before drying <span aria-hidden="true">›</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section dark" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
         <p class="label">Gallery</p>
         <h2 id="gallery-title">Every angle.</h2>
         <div class="viewer">
           <div class="xf" id="scan-xf" data-angle="01-front-three-quarter">
-            <img src="assets/courtyard/day/01-front-three-quarter.jpg" alt="Front three-quarter view" width="1920" height="1080" loading="lazy">
+            <img src="assets/courtyard/day/01-front-three-quarter.jpg" srcset="assets/compact/courtyard/day/01-front-three-quarter.webp 800w, assets/courtyard/day/01-front-three-quarter.jpg 1920w" sizes="(max-width: 760px) 100vw, 68vw" alt="Front three-quarter view" width="1920" height="1080" loading="lazy">
           </div>
           <button type="button" class="arrow prev" aria-label="Previous angle" hidden>‹</button>
           <button type="button" class="arrow next" aria-label="Next angle" hidden>›</button>
@@ -635,12 +617,6 @@
     </section>
 
   </main>
-
-  <footer class="footer">
-    <div class="wrap footer-in">
-      <span>The Wash Log · Porsche configurator renders</span>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
+<footer class="end"><a href="index.html">My 911</a><span>Porsche configurator renders</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

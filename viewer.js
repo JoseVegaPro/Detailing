@@ -18,24 +18,15 @@ const SCENE_ALT = { courtyard: 'in a courtyard', studio: 'in a studio', urban: '
 
 const root = document.documentElement;
 const state = { scene: 'courtyard', time: root.dataset.theme === 'dark' ? 'night' : 'day', angle: ANGLES[0][0] };
-const src = (angle, scene = state.scene, time = state.time) =>
+const original = (angle, scene = state.scene, time = state.time) =>
   `assets/${scene}/${TIME_DIR[scene]?.[time] ?? time}/${angle}.jpg`;
+const src = angle => {
+  const url = original(angle);
+  return state.scene === 'courtyard' && matchMedia('(max-width: 760px)').matches
+    ? url.replace('assets/', 'assets/compact/').replace('.jpg', '.webp') : url;
+};
 const angleName = (a) => ANGLES.find(([k]) => k === a)[1];
 const renderAlt = (angle) => `${angleName(angle)} of the Porsche 911 GTS ${SCENE_ALT[state.scene]} ${state.time === 'day' ? 'in daylight' : 'after dark'}`;
-
-function revealWash() {
-  if (!root.hasAttribute('data-entrance-only')) return;
-  delete root.dataset.entranceOnly;
-  render();
-  watchChapterEntrances();
-}
-
-document.querySelector('.wash-hero-cta').addEventListener('click', revealWash);
-window.addEventListener('hashchange', () => {
-  if (!root.hasAttribute('data-entrance-only') || !location.hash || location.hash === '#top') return;
-  revealWash();
-  document.getElementById(location.hash.slice(1))?.scrollIntoView();
-});
 
 /* ---------- crossfade ---------- */
 const cache = new Map();
@@ -51,7 +42,14 @@ function preload(url) {
 }
 function setImage(xf, url, alt) {
   const token = (xf._t = (xf._t || 0) + 1);
-  if (xf.querySelector('img:not(.out)')?.getAttribute('src') === url) return;
+  const visible = xf.querySelector('img:not(.out)');
+  if (visible?.getAttribute('src') === url || visible?.currentSrc === new URL(url, document.baseURI).href) return;
+  if (visible?.loading === 'lazy' && xf.getBoundingClientRect().top > innerHeight * 2) {
+    visible.removeAttribute('srcset');
+    visible.src = url;
+    visible.alt = alt;
+    return;
+  }
   preload(url).then(() => {
     if (xf._t !== token) return; // a newer request replaced this one
     const current = xf.querySelector('img:not(.out)');
@@ -80,11 +78,6 @@ const scanName = document.getElementById('scan-name');
 const thumbs = document.querySelector('.thumbs');
 
 function render() {
-  if (root.hasAttribute('data-entrance-only')) {
-    const hero = document.querySelector('.wash-hero-image');
-    setImage(hero, src(hero.dataset.angle), renderAlt(hero.dataset.angle));
-    return;
-  }
   for (const xf of document.querySelectorAll('.xf[data-angle]')) {
     if (xf === scanXf) continue;
     setImage(xf, src(xf.dataset.angle), renderAlt(xf.dataset.angle));
@@ -94,6 +87,7 @@ function render() {
   document.querySelectorAll('[data-scene]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === state.scene)));
   thumbs.querySelectorAll('button').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.angle === state.angle));
+    b.dataset.original = original(b.dataset.angle);
     const im = b.querySelector('img');
     const url = src(b.dataset.angle);
     if (im.getAttribute('src') !== url) im.src = url;
@@ -109,36 +103,8 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- page theme + render lighting ---------- */
-const themeToggle = document.querySelector('.theme-toggle');
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-let hasThemeOverride = false;
-try {
-  hasThemeOverride = ['light', 'dark'].includes(localStorage.getItem('wash-log-theme'));
-} catch {}
-
-function applyTheme(theme) {
-  const dark = theme === 'dark';
-  root.dataset.theme = theme;
-  state.time = dark ? 'night' : 'day';
-  themeToggle.setAttribute('aria-pressed', String(dark));
-  themeColor.content = dark ? '#1c1b18' : '#f7f2ea';
-}
-
-applyTheme(root.dataset.theme);
-themeToggle.hidden = false;
-themeToggle.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  hasThemeOverride = true;
-  try {
-    localStorage.setItem('wash-log-theme', theme);
-  } catch {}
-  applyTheme(theme);
-  render();
-});
-systemTheme.addEventListener('change', ({ matches }) => {
-  if (hasThemeOverride) return;
-  applyTheme(matches ? 'dark' : 'light');
+document.addEventListener('lightingchange', () => {
+  state.time = root.dataset.theme === 'dark' ? 'night' : 'day';
   render();
 });
 
@@ -167,9 +133,6 @@ document.querySelector('.viewer').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') step(1);
 });
 render();
-
-const arrivalHero = document.querySelector('.wash-hero-image');
-startHeadlightReveal(arrivalHero, () => preload(src(arrivalHero.dataset.angle)));
 
 /* ---------- guided wash ---------- */
 const guidedWash = document.getElementById('guided-wash');
@@ -462,7 +425,7 @@ document.querySelectorAll('.care-card--flip').forEach((card) => {
 
 /* ---------- chapter entrances ---------- */
 function watchChapterEntrances() {
-  if (root.hasAttribute('data-entrance-only') || !('IntersectionObserver' in window) ||
+  if (!('IntersectionObserver' in window) ||
       matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const chapters = document.querySelectorAll('#routine, #care-guides > .section, #products, #gallery');
   const observer = new IntersectionObserver((entries) => {

@@ -24,7 +24,8 @@ button {font:inherit; color:inherit; cursor:pointer}
 body:not(.book) .mast,.mast.scrolled {background:color-mix(in srgb,var(--bg) 93%,transparent); backdrop-filter:blur(16px); border-bottom:1px solid var(--line)}
 .mast.away:not(:focus-within) {transform:translateY(-105%)}
 .mark {gap:10px; font-size:21px; font-weight:650; letter-spacing:-.06em}
-.mark svg,.lighting svg {width:68px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.mark img {display:block;width:48px;height:auto;flex-shrink:0}
+.lighting svg {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
 .mast nav {gap:clamp(20px,3vw,60px);font-weight:500}
 .mast nav a {padding:10px 0;position:relative}
 .mast nav a:after {content:"";position:absolute;inset:auto 0 6px;height:1px;background:currentColor;transform:scaleX(0);transition:.3s}
@@ -56,22 +57,16 @@ body:not(.book) .mast,.mast.scrolled {background:color-mix(in srgb,var(--bg) 93%
 .folio b {width:16px;height:16px;border-radius:50%;border:1px solid #78787855}
 .paint {background:linear-gradient(130deg,#fff,#bbbfc7)}
 .hide {background:#a56843}
-.lead,.pair,.drive dl,.close {padding:clamp(70px,10vw,180px) 8vw}
-.lead,.pair,.drive dl {display:flex;justify-content:space-between;align-items:end;gap:4vw}
-.lead>p {width:28%;font-size:clamp(16px,1.34vw,23px);line-height:1.55;text-wrap:pretty}
-.book h2,.options h1 {font-size:clamp(42px,6.8vw,150px);margin-top:26px}
+.lead,.pair,.close {padding:clamp(36px,5vw,80px) 8vw}
+.lead .label {margin-bottom:14px}
+.book h2 {font-size:clamp(42px,6.8vw,110px)}
 .chapter>.plate img {max-height:92svh;object-fit:cover}
-.pair {align-items:start}
-.pair figure:first-child {width:54%}
-.pair figure+figure {width:40%;margin-top:10vw}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4vw}
 figcaption {margin-top:14px;font-size:14px}
 .cabin {background:#e3c7ae;color:#321d12}
 .drive {background:#171819;color:#faf9f6}
-.drive dl {margin:0;align-items:start}
-.drive dl div {flex:1;border-top:1px solid #ffffff60;padding-top:18px}
-.drive dt {font-size:5vw;letter-spacing:-.055em}
-.drive dd {color:#ccc}
-.close a {display:inline-block;margin:40px 32px 0 0;border-bottom:1px solid;padding-bottom:6px}
+.close {text-align:center}
+.close a {display:inline-block;border-bottom:1px solid;padding-bottom:6px}
 .lightbox {border:0;max-width:none;max-height:none;width:100%;height:100%;background:#111;color:white;padding:0}
 .lightbox[open] {display:grid;grid-template-rows:60px 1fr 80px;align-items:center;justify-items:center}
 .lightbox img {width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom}
@@ -91,8 +86,8 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:760px) {
   :root {--bar:58px}
-  .mark svg {display:none}
-  .mark {font-size:18px}
+  .mark img {width:36px}
+  .mark {font-size:18px;gap:4px}
   .mast nav {gap:3.2vw;font-size:clamp(11px,3.1vw,14px)}
   .lighting svg {width:19px}
   .lighting {margin-left:-6px}
@@ -102,14 +97,10 @@ body:has(dialog[open]) {overflow:hidden}
   .folio {font-size:12px;bottom:12svh;justify-content:center;gap:6vw}
   .folio a {top:4svh}
   .label {font-size:10px}
-  .lead,.pair,.drive dl {display:grid;gap:26px}
-  .lead>p,.pair figure:first-child,.pair figure+figure {width:100%}
-  .pair figure+figure {margin-top:8px}
-  .book h2,.options h1 {font-size:10.7vw}
-  .drive dl {grid-template-columns:1fr}
-  .drive dt {font-size:9vw}
+  .pair {grid-template-columns:1fr;gap:26px}
+  .book h2 {font-size:10.7vw}
   .end {font-size:11px}
-  .close a {font-size:14px;margin:24px 14px 0 0}
+  .close a {font-size:14px}
   .guide-links {font-size:12px;gap:4vw}
   .wash .wash-hero-image {bottom:35%}
   .wash .wash-hero {min-height:570px}
@@ -135,4 +126,25 @@ body:has(dialog[open]) {overflow:hidden}
   .cover h1 {font-size:11svh}
   .folio {bottom:6svh;justify-content:space-between}
   .folio a {top:auto}
+}
+
+/* Interior care */
+.care-page {max-width:1440px;margin:auto;padding:calc(var(--bar) + clamp(32px,5vw,76px)) var(--edge) clamp(40px,6vw,88px)}
+.care-intro {display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:clamp(28px,5vw,80px)}
+.care-intro .label {margin:0 0 24px;color:var(--muted)}
+.care-intro h1 {margin:0;font-size:clamp(42px,6vw,88px);font-weight:600;letter-spacing:-.075em;line-height:1}
+.care-intro-copy>p:last-child {max-width:29ch;margin:24px 0 0;color:var(--muted);font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.care-intro img {display:block;width:100%;height:auto;border-radius:3px}
+.care-products {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,76px)}
+.care-products article {border-top:1px solid var(--line);padding-top:21px}
+.care-frequency {margin:0 0 14px;color:var(--accent);font-size:14px;font-weight:600}
+.care-products h2 {margin:0;font-size:clamp(22px,2.3vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.04em}
+.care-products article>p:last-child {margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+@media(max-width:760px) {
+  .care-intro,.care-products {grid-template-columns:1fr}
+  .care-intro .label {margin-bottom:16px;letter-spacing:.12em}
+  .care-intro-copy>p:last-child {margin-top:16px}
+  .care-products {gap:24px}
+  .care-products article {padding-top:17px}
+  .care-frequency {margin-bottom:10px}
 }

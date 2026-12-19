@@ -77,7 +77,7 @@
     if (x !== null && Math.abs(delta) > 50) show(delta < 0 ? 1 : -1);
     x = null;
   };
-  const links = [...document.querySelectorAll('.plate, [data-option-code] a')];
+  const links = [...document.querySelectorAll('.plate')];
   links.forEach((link, i) => link.onclick = e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -98,21 +98,13 @@
         angles.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
     };
   }
-  document.querySelectorAll('[data-option-code]').forEach(row => row.id = 'photo-' + row.dataset.optionCode);
   function restoreLink() {
     const id = location.hash.slice(1);
     if (!id) return;
-    if (id.startsWith('photo-') && document.body.classList.contains('book')) {
-      location.replace('options.html#' + id);
-      return;
-    }
     const alias = /^(paint|courtyard|studio|exterior)/.test(id) ? 'exterior' :
-      /^(cabin|interior)/.test(id) ? 'interior' : id.startsWith('driving') ? 'driving' : 'specification';
+      /^(cabin|interior)/.test(id) ? 'interior' : id.startsWith('driving') ? 'driving' : 'care-overview';
     const target = document.getElementById(id);
-    if (target?.closest('details')) {
-      target.closest('details').open = true;
-      target.scrollIntoView();
-    } else if (!target && document.body.classList.contains('book')) {
+    if (!target && document.body.classList.contains('book')) {
       document.getElementById(alias).scrollIntoView();
     }
   }

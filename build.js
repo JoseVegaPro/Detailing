@@ -22,6 +22,76 @@
   };
   system.addEventListener('change', e => { if (!manual) light(e.matches); });
 
+  const mix = document.querySelector('.mix-controls');
+  if (mix) {
+    const volume = mix.querySelector('#mix-volume');
+    const ratio = mix.querySelector('#mix-ratio');
+    const result = mix.querySelector('output');
+    const sizes = mix.querySelectorAll('.mix-sizes button');
+    const [productLabel, waterLabel] = result.querySelectorAll('b');
+    const bar = mix.querySelector('.mix-bar');
+    const ml = new Intl.NumberFormat('en', {maximumFractionDigits: 2});
+    function updateMix() {
+      const total = volume.valueAsNumber;
+      for (const button of sizes) {
+        button.setAttribute('aria-pressed', Number(button.value) === total);
+      }
+      const valid = volume.validity.valid && Number.isSafeInteger(total);
+      bar.hidden = !valid || !ratio.validity.valid;
+      if (bar.hidden) {
+        productLabel.textContent = waterLabel.textContent = '—';
+        result.dataset.error = valid ? 'Enter at least 0.01 parts water.' : 'Enter a positive whole number of mL.';
+        return;
+      }
+      delete result.dataset.error;
+      const product = total / (1 + ratio.valueAsNumber);
+      const amount = value => value < 0.005 ? '<0.01 mL' : ml.format(value) + ' mL';
+      productLabel.textContent = amount(product);
+      waterLabel.textContent = amount(total - Math.round(product * 100) / 100);
+      bar.style.setProperty('--product', 100 / (1 + ratio.valueAsNumber) + '%');
+    }
+    for (const button of sizes) {
+      button.addEventListener('click', () => {
+        volume.value = button.value;
+        updateMix();
+      });
+    }
+    mix.addEventListener('input', updateMix);
+    updateMix();
+    const calculator = mix.closest('dialog');
+    const context = calculator.querySelector('.mix-context');
+    const hint = calculator.querySelector('small');
+    const launch = document.querySelector('.calculator-launch');
+    launch.hidden = false;
+    launch.addEventListener('click', () => {
+      context.hidden = true;
+      mix.hidden = hint.hidden = false;
+      calculator.showModal();
+    });
+    for (const button of document.querySelectorAll('.mix-open')) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const name = button.closest('div').querySelector('p').innerText.split('pH')[0].trim();
+        context.querySelector('b').textContent = name;
+        context.querySelector('span').textContent = button.dataset.note;
+        context.hidden = false;
+        mix.hidden = hint.hidden = !button.dataset.ratio;
+        if (button.dataset.ratio) {
+          volume.value = button.dataset.volume;
+          ratio.value = button.dataset.ratio;
+          updateMix();
+        }
+        calculator.showModal();
+      });
+    }
+    calculator.addEventListener('click', event => {
+      if (event.target !== calculator) return;
+      const rect = calculator.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) calculator.close();
+    });
+  }
+
   const mast = document.querySelector('.mast');
   let last = 0;
   function scrollHeader() {

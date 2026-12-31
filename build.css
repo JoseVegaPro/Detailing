@@ -1,13 +1,14 @@
 :root {
-  --bg:#faf9f6; --ink:#191919; --muted:#565659; --line:#cccdce;
-  --accent:#285e8c; --accent-photo:#a9cdf0; --tint:#e8e9ec; --edge:5vw;
-  --cover:linear-gradient(#dedfe4 40%, #eeeff3 85%);
+  /* White, panel gray, line and shadow follow the Porsche Design System */
+  --bg:#fff; --ink:#191919; --muted:#535457; --line:#d8d8db;
+  --accent:#285e8c; --accent-photo:#a9cdf0; --tint:#eeeff2; --card:#fff; --shadow:0 8px 40px #00000029; --edge:5vw;
+  --cover:linear-gradient(#dedfe4 40%, #eeeff2 85%, #fff);
   --bar:68px;
   scroll-padding-top:var(--bar);
 }
 :root[data-theme=dark] {
   color-scheme:dark; --bg:#171819; --ink:#faf9f6; --line:#454648;
-  --tint:#232427; --muted:#c3c4c9; --accent:#a9cdf0; --cover:#121116;
+  --tint:#232427; --card:#232427; --muted:#c3c4c9; --accent:#a9cdf0; --cover:#121116;
 }
 * {box-sizing:border-box}
 body {margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased}
@@ -138,13 +139,13 @@ body:has(dialog[open]) {overflow:hidden}
 .products-top a,.calculator-launch {padding:10px 18px;border:1px solid var(--line);border-radius:24px;background:var(--tint);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
 :is(.products-top a,.calculator-launch):hover {border-color:var(--accent)}
 .products {display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.product {position:relative;display:flex;flex-direction:column;padding:12px 12px 16px;border-radius:24px;background:var(--tint);color:var(--muted);font-size:15px;line-height:1.4}
+.product {position:relative;display:flex;flex-direction:column;padding:12px 12px 16px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);color:var(--muted);font-size:15px;line-height:1.4}
 .product > * {margin-inline:6px}
 .product .care-product {width:100%;height:auto;aspect-ratio:1;margin:0 0 16px;padding:18px;object-fit:contain;background:white;border-radius:16px}
 .product p {margin-block:0 4px;color:var(--ink);font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1.2}
 .product p a {text-decoration:none}
 .product p a::after {content:"";position:absolute;inset:0;border-radius:24px}
-.product:has(p a:hover) {box-shadow:0 0 0 2px var(--accent)}
+.product:has(p a:hover) {box-shadow:0 0 0 2px var(--accent),var(--shadow)}
 .product p a:focus-visible {outline:none}
 .product p a:focus-visible::after {outline:3px solid var(--accent)}
 .ph-grade {position:absolute;top:22px;right:18px;padding:2px 10px;border-radius:12px;background:#171819;color:white;font-size:13px;font-weight:600}
@@ -233,7 +234,7 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .guide-progress li {flex:1;padding-top:9px;border-top:4px solid #ffffff59;font-size:13px;font-weight:600;color:#ffffffc7;text-shadow:0 1px 6px #000;transition:border-color .4s}
 .guide-progress .done {border-color:white}
 .guide-progress [aria-current] {border-color:var(--accent-photo);color:white}
-.guide-card {position:absolute;top:50%;right:var(--edge);translate:0 -50%;margin-top:30px;width:min(400px,40vw);max-height:calc(100% - var(--bar) - 110px);overflow:auto;padding:22px;border:1px solid #ffffff4a;border-radius:32px;background:linear-gradient(145deg,#ffffff2e,#ffffff0d 45%),#14161c7a;backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff66,0 30px 80px #000a;text-align:left}
+.guide-card {position:absolute;top:50%;right:var(--edge);translate:0 -50%;margin-top:30px;width:min(400px,40vw);max-height:calc(100% - var(--bar) - 110px);overflow:auto;padding:22px;border:1px solid #ffffff4a;border-radius:32px;background:linear-gradient(145deg,#ffffff2e,#ffffff0d 45%),#14161c7a;backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff66,var(--shadow);text-align:left}
 .guide-card h2 {font-size:34px;letter-spacing:-.05em;line-height:1.08;text-shadow:none}
 .guide-card h2:focus {outline:none}
 .guide-card p {margin:8px 0 0;font-size:17px;line-height:1.4;color:#ffffffd9}
@@ -260,6 +261,7 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
   body:has(.route[data-view=guide]) .end {display:none}
 }
 @media(hover:none) and (orientation:portrait){
+  .route[data-view=guide] {height:calc(100lvh + 160px)} /* the gap differs by iPhone; the spare is never seen */
   /* The wash fills the screen, so dragging it must not reveal the page below. Long cards still scroll. */
   body:has(.route[data-view=guide]) {touch-action:pinch-zoom}
   .guide-card {touch-action:pinch-zoom;overscroll-behavior:contain}

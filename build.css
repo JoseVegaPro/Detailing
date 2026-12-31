@@ -36,8 +36,6 @@ body:not(.book) .mast,.mast.scrolled {background:color-mix(in srgb,var(--bg) 93%
 .lighting[aria-pressed=true] svg {transform:rotate(180deg)}
 .end {padding-block:32px;font-size:13px}
 .end span {color:var(--muted)}
-.end {flex-wrap:wrap}
-.end small {flex:1 0 100%;margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
 .book h1,.book h2,.options h1 {letter-spacing:-.075em;line-height:1;font-weight:600}
 .label,.folio,.guide-links {font-size:12px; font-weight:500}
 .label {display:flex;gap:14px;align-items:center;letter-spacing:.17em;text-transform:uppercase}

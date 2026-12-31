@@ -85,17 +85,3 @@
   .spec-photo img+img {animation:spec-in .45s ease-out}
   @keyframes spec-in {from {opacity:0}}
 }
-/* Headline lettering: Porsche's 911 numerals, and the script from the badge on the tail. */
-.badge {display:flex;justify-content:center;align-items:flex-end;gap:.36em}
-.badge svg {display:block;height:.5em;fill:currentColor}
-.badge .script {height:.69em}
-@media(orientation:portrait) and (max-width:899px) {
-  .badge {flex-direction:column;align-items:center;gap:.34em;margin-top:.3em}
-  .badge svg {height:.86em}
-  .badge .script {width:82vw;height:auto}
-}
-@media(max-height:500px) {
-  .badge {margin-top:.24em}
-  .badge svg {height:.62em}
-  .badge .script {height:.855em}
-}

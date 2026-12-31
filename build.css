@@ -211,7 +211,7 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .stage-zoom {position:absolute;z-index:1;bottom:22px;left:var(--edge);width:44px;height:44px;border:1px solid #ffffff4d;border-radius:50%;background:#14161c80;backdrop-filter:blur(20px) saturate(1.6);color:white;font-size:24px;line-height:1}
 .stage::after {content:"";position:absolute;inset:0;background:radial-gradient(circle at 35% 45%,#0000 20%,#07090ecc 95%);opacity:0;transition:opacity .6s;pointer-events:none}
 .stage:has(.guide-card:not([hidden]))::after {opacity:1}
-.stage:has(.guide-start:not([hidden])) .guide {background:linear-gradient(#0000 45%,#07090ed9)}
+.stage:has(.guide-start:not([hidden]))::after {opacity:1;background:linear-gradient(#0000 45%,#07090ed9 92%)}
 .guide {position:absolute;inset:0;z-index:1;color:white;pointer-events:none}
 .guide :is(a,button,.guide-card) {pointer-events:auto}
 .guide-start {position:absolute;inset:auto var(--edge) 5svh;text-align:center}
@@ -253,6 +253,19 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .guide:not(.washing) .guide-hurry {display:none}
 .washing .guide-top {opacity:0;pointer-events:none;visibility:hidden}
 .stage:has(.washing) .stage-zoom,.stage:has(.guide-start:not([hidden])) .stage-zoom {display:none}
+/* Phones and tablets: the photo runs on behind Safari's floating toolbar, the card stays above it */
+@media(hover:none){
+  .route[data-view=guide] {height:calc(100lvh + 64px)} /* Safari's 100lvh stops short of the screen edge */
+  .route[data-view=guide] .guide {bottom:auto;height:100svh;min-height:360px}
+  body:has(.route[data-view=guide]) .end {display:none}
+}
+@media(hover:none) and (orientation:portrait){
+  /* The wash fills the screen, so dragging it must not reveal the page below. Long cards still scroll. */
+  body:has(.route[data-view=guide]) {touch-action:pinch-zoom}
+  .guide-card {touch-action:pinch-zoom;overscroll-behavior:contain}
+  .guide-card.scrolls {touch-action:pan-y pinch-zoom}
+}
+
 /* The end: the whole car, with the card on the road below it */
 @media(min-width:900px) and (min-height:501px){
   .guide-card.finale {display:grid;grid-template-columns:1fr minmax(300px,38%);align-items:center;column-gap:32px;top:auto;right:auto;bottom:22px;left:50%;translate:-50%;width:max(56vw,760px);margin:0;padding:22px 26px}

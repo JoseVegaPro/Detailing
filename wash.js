@@ -31,7 +31,7 @@
     // The card sits beside the car, or below it on tall screens and at the end.
     const below = !wide.matches || card && card.offsetWidth > width / 2;
     const right = card && !below ? card.offsetLeft : width;
-    const bottom = card && below ? card.offsetTop : height;
+    const bottom = card && below ? card.offsetTop : guide.clientHeight;
     const cover = Math.max(width, height * 16 / 9);
     // On tall screens the photo shows the whole subject over a blurred copy of itself.
     const w = zoom * (!below ? cover * (card ? 1.14 : 1) :
@@ -47,6 +47,7 @@
     if (!step || !layer || layer.dataset.photo !== views[view].photo) return;
     const c = camera();
     stage.classList.toggle('instant', !!instant);
+    guideCard.classList.toggle('scrolls', guideCard.scrollHeight > guideCard.clientHeight);
     layer.classList.toggle('fit', c.h < c.height);
     layer.lastElementChild.style.transform = `translate(${c.x}px,${c.y}px) scale(${c.w / 1920})`;
     stage.classList.toggle('zoomed', zoom > 1);
@@ -512,4 +513,12 @@
   addEventListener('hashchange', () => follow(false));
   document.addEventListener('lightingchange', () => { if (step) showPhoto(view); });
   new ResizeObserver(() => frame(true)).observe(stage);
+  // On an upright phone the wash can't be dragged, so undo any scroll left from loading or turning the phone.
+  const heldPhone = matchMedia('(hover: none) and (orientation: portrait)');
+  function holdStill() {
+    if (route.dataset.view === 'guide' && heldPhone.matches && scrollY > 0 && (visualViewport?.scale ?? 1) === 1)
+      scrollTo({top: 0, behavior: 'instant'});
+  }
+  addEventListener('scroll', holdStill, {passive: true});
+  heldPhone.addEventListener('change', holdStill);
 })();

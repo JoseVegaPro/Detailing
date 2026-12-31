@@ -28,11 +28,13 @@
     const width = stage.clientWidth, height = stage.clientHeight;
     const top = document.querySelector('.mast').offsetHeight;
     const card = !guideCard.hidden && guideCard;
-    const right = card && wide.matches ? card.offsetLeft : width;
-    const bottom = card && !wide.matches ? card.offsetTop : height;
+    // The card sits beside the car, or below it on tall screens and at the end.
+    const below = !wide.matches || card && card.offsetWidth > width / 2;
+    const right = card && !below ? card.offsetLeft : width;
+    const bottom = card && below ? card.offsetTop : height;
     const cover = Math.max(width, height * 16 / 9);
     // On tall screens the photo shows the whole subject over a blurred copy of itself.
-    const w = zoom * (wide.matches ? cover * (card ? 1.14 : 1) :
+    const w = zoom * (!below ? cover * (card ? 1.14 : 1) :
       Math.max(width, Math.min(cover, width / views[view].span)));
     const h = w * 9 / 16;
     const place = (middle, at, size, room) => size < room ? middle - at / 100 * size :
@@ -114,6 +116,8 @@
   const caption = guide.querySelector('.guide-caption');
   const zoomButton = stage.querySelector('.stage-zoom');
   const fx = new WashFx();
+  const coffeePanel = route.querySelector('.coffee-panel');
+  coffeePanel.onclick = e => { if (e.target === coffeePanel) coffeePanel.close(); };
   const answers = {};
   const used = new Set();
   let step = null;
@@ -147,13 +151,13 @@
       product: 'iron', tip: 'No mixing. Let it react, then rinse.', action: 'Spray it on', effect: 'iron'},
 
     // 3pH: alkaline, then acidic, then the everyday wash. Only what the paint needs.
-    {id: 'wash-paint-check', stage: 1, view: 'guide-front', marks: ['dust'], title: 'What’s on the paint?', tip: 'Match the pH to the dirt.', scale: true,
+    {id: 'wash-paint-check', stage: 1, view: 'guide-front', marks: ['dust'], title: 'What’s on the paint?', tip: 'Match the pH to the dirt. Do the full 3pH wash every 2–3 months, if needed.', scale: true,
       key: 'paint', options: [
-        ['Greasy film', 'film', ['film'], 'Alkaline'],
-        ['Pale water rings', 'rings', ['rings'], 'Acidic'],
-        ['Both', 'both', ['film', 'rings'], 'Alkaline, then acidic'],
-        ['Everyday dirt', 'dirt', ['dust'], 'Straight to foam'],
-        ['Just light dust', 'light', [], 'Rinseless']]},
+        ['Greasy film', 'film', ['film'], 'Alkaline', ['green-star'], 'Green Star breaks down grease and road film.'],
+        ['Pale water rings', 'rings', ['rings'], 'Acidic', ['minerals'], 'Reactivation Shampoo dissolves mineral rings.'],
+        ['Both', 'both', ['film', 'rings'], 'Alkaline, then acidic', ['green-star', 'minerals'], 'Green Star cuts the grease, then Reactivation dissolves the rings.'],
+        ['Everyday dirt', 'dirt', ['dust'], 'Straight to foam', ['foam'], 'Ultra Foam gently loosens everyday dirt.'],
+        ['Just light dust', 'light', [], 'Rinseless', [], 'No Rinse lifts light dust without a hose.']]},
     {id: 'wash-film', stage: 1, view: 'guide-rear', marks: ['film'], when: onPaint('film', 'both'), title: 'Alkaline lifts grease.',
       product: 'green-star', short: 'Green Star', mix: mixes.film, tip: 'Cool panels only. Rinse before it dries.', action: 'Foam it on', effect: 'foam'},
     {id: 'wash-minerals', stage: 1, view: 'guide-nose', marks: ['rings'], when: onPaint('rings', 'both'), title: 'Acidic melts minerals.',
@@ -183,7 +187,8 @@
       product: 'fabric', tip: 'Leather, Race-Tex and fabric.', action: 'Wipe the back', effect: 'wipe'},
     {id: 'wash-floor', stage: 4, view: 'guide-floor', marks: ['crumbs'], when: () => answers.cabin, title: 'Finish with the mats.',
       product: 'fabric', tip: 'Brush it in, then blot dry.', action: 'Clean the mats', effect: 'wipe'},
-    {id: 'wash-done', stage: 5, view: 'start', marks: [], title: 'Spotless.'}
+    {id: 'wash-done', stage: 5, view: 'guide-side', marks: [], title: 'Spotless.',
+      tip: 'I hope this guide has demystified how to detail your car! God bless!'}
   ];
   const vessels = {
     spray: ['M35 62Q35 50 48 46V34H72V46Q85 50 85 62V136Q85 146 75 146H45Q35 146 35 136Z', 'M44 34h32V20H34l-12 9M68 34q0 9 9 14'],
@@ -217,7 +222,7 @@
   function drawCard() {
     guideCard.replaceChildren();
     guideCard.dataset.step = step.id;
-    guideCard.className = 'guide-card' + (step.options ? ' asks' : '') + (step.mix ? ' mixes' : '');
+    guideCard.className = 'guide-card' + (step.options ? ' asks' : '') + (step.mix ? ' mixes' : '') + (step.id === 'wash-done' ? ' finale' : '');
     if (step.product) {
       const info = productInfo(step.product);
       const tile = el('div', 'guide-product');
@@ -241,20 +246,29 @@
     if (step.tip) guideCard.append(el('p', '', step.tip));
     if (step.scale) {
       const scale = el('div', 'guide-scale');
+      scale.append(el('b'), el('b'));
       scale.append(el('span', '', 'Acidic'), el('span', '', 'Neutral'), el('span', '', 'Alkaline'));
       guideCard.append(scale);
     }
     const actions = el('div', 'guide-actions');
     if (step.options) {
-      for (const [text, value, marks, note] of step.options) {
-        const option = button(text, 'glass-button', () => {
-          answers[step.key] = value;
-          move(1);
+      for (const [text, value, marks, note, products, does] of step.options) {
+        const current = step;
+        const option = button(text, 'glass-button', e => {
+          answers[current.key] = value;
+          // A finger can't hover, so show the pH move before going on.
+          if (does && e.pointerType === 'touch' && !still.matches) {
+            showPh(products, does);
+            setTimeout(() => { if (step === current) move(1); }, 1100);
+          } else move(1);
         });
         if (note) option.append(el('small', '', note));
         if (marks) {
           // Show what each answer looks like on the car.
-          const preview = () => fx.show(area(), marks);
+          const preview = () => {
+            fx.show(area(), marks);
+            if (does) showPh(products, does);
+          };
           option.addEventListener('pointerenter', preview);
           option.addEventListener('focus', preview);
         }
@@ -274,7 +288,20 @@
         }
         guideCard.append(kit);
       }
-      actions.append(button('Wash again', 'solid-button', () => { location.hash = 'start'; }),
+      const coffee = el('a', 'solid-button coffee');
+      coffee.href = 'https://buymeacoffee.com/josevegapro';
+      coffee.target = '_blank';
+      coffee.rel = 'noopener';
+      // Pay right here. The link still works for opening a new tab.
+      coffee.onclick = e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        const frame = coffeePanel.querySelector('iframe');
+        if (!frame.src) frame.src = frame.dataset.src;
+        coffeePanel.showModal();
+      };
+      coffee.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path class="steam" d="M11 9q-3-3 0-6M17 9q-3-3 0-6"/><path d="M5 13h19v8q0 7-7 7h-5q-7 0-7-7ZM24 15h2q4 0 4 4t-4 4h-2"/></svg>Buy me a coffee`;
+      actions.append(coffee, button('Wash again', 'glass-button', () => { location.hash = 'start'; }),
         button('Browse products', 'glass-button', () => { location.hash = 'products'; }));
     } else {
       actions.append(step.mix ? mixer() : button(step.action, 'solid-button', wash));
@@ -282,6 +309,19 @@
       actions.append(button('Skip', 'plain-button', () => move(1)));
     }
     guideCard.append(actions);
+  }
+  // Slide the pH markers to the products an answer leads to, and say what they do.
+  function showPh(products, does) {
+    guideCard.querySelectorAll('.guide-scale b').forEach((marker, index) => {
+      const ph = products[index] && productInfo(products[index]).ph.replace(/[^\d.]/g, '');
+      marker.classList.toggle('on', !!ph);
+      if (!ph) return;
+      marker.textContent = products.length > 1 ? `${index + 1} · pH ${+ph}` : `pH ${+ph}`;
+      marker.style.left = ph / 14 * 100 + '%';
+    });
+    const line = guideCard.querySelector('p');
+    line.style.minHeight ||= line.offsetHeight + 'px'; // keep the buttons still under the pointer
+    line.textContent = does;
   }
   const area = () => views[view].area || views[view].photo;
   const amounts = ({volume, ratio}) => {
@@ -374,6 +414,7 @@
     guide.classList.remove('washing');
     guide.querySelector('.guide-start').hidden = !isStart;
     guide.querySelector('.guide-top').hidden = isStart;
+    guide.querySelector('.guide-progress').hidden = next.id === 'wash-done';
     guideCard.hidden = true;
     guide.querySelectorAll('.guide-progress li').forEach((item, index) => {
       item.classList.toggle('done', index < next.stage);

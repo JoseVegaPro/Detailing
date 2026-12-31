@@ -11,10 +11,13 @@
   let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try { theme = localStorage.getItem('wash-log-theme') || theme; } catch {}
   document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.add('js');
 </script>
-<link rel="stylesheet" href="build.css?v=mix5">
+<link rel="stylesheet" href="build.css?v=wash6">
 
-<script defer src="build.js?v=mix5"></script>
+<script defer src="build.js?v=wash6"></script>
+<script defer src="wash-fx.js?v=wash6"></script>
+<script defer src="wash.js?v=wash6" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="interior-care" id="top">
 <a class="skip" href="#story-content">Skip to content</a>
@@ -28,18 +31,9 @@
 </header>
 <main id="story-content" class="care-page">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="use-wheel" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M12 5v7l6-2m-6 2-6-2m6 2-4 6m4-6 4 6"/></symbol>
-    <symbol id="use-door" viewBox="0 0 24 24"><path d="M3 20V9l6-6h12v17H3Z M6 10l4-5h8v5Z M15 13h3"/></symbol>
-    <symbol id="use-car" viewBox="0 0 24 24"><path d="M3 18v-6l3-7h12l3 7v6H3Z M4 11h16M6 14h2m8 0h2M5 18v3m14-3v3"/></symbol>
-    <symbol id="use-drop" viewBox="0 0 24 24"><path d="M12 2Q5 11 5 14a7 7 0 0 0 14 0Q19 11 12 2Z M9 15q0 2 3 3"/></symbol>
     <symbol id="use-bucket" viewBox="0 0 24 24"><path d="M4 8h16l-2 13H6Z M6 8a6 6 0 0 1 12 0 M6 13h12"/></symbol>
-    <symbol id="use-cloth" viewBox="0 0 24 24"><path d="M3 5h16v13H3Z M6 18v3h16V8h-3 M6 8h3m-3 3h1"/></symbol>
-    <symbol id="use-shield" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6Z M8 12l3 3 5-6"/></symbol>
-    <symbol id="use-seat" viewBox="0 0 24 24"><path d="M6 3h5v4H6Z M6 9h5l1 6h8v4H6Z M8 19v2m10-2v2"/></symbol>
   </svg>
   <section class="route" aria-labelledby="route-title">
-    <h1 id="route-title">My car care products</h1>
-    <button type="button" class="calculator-launch" aria-haspopup="dialog" aria-controls="calculator" hidden>Dilution calculator</button>
     <dialog class="calculator" id="calculator" aria-labelledby="calculator-title">
       <form method="dialog">
         <b id="calculator-title">Dilution calculator</b>
@@ -81,130 +75,121 @@
       </div>
       <small>Choose a size or enter your own. For 1:15, use 1 part product to 15 parts water.</small>
     </dialog>
-    <div class="branches">
-      <section class="wash-plan">
-        <h2>Ultra Foam is my everyday wash.</h2>
-        <nav class="wash-options" aria-label="Choose a wash by condition">
-          <a href="#routine"><small>Most washes</small>Ultra Foam<span>Everyday dirt</span></a>
-          <a href="#road-film"><small>As needed</small>Alkaline<span>Oily road film</span></a>
-          <a href="#minerals"><small>As needed</small>Acidic<span>Mineral buildup</span></a>
-        </nav>
-        <details class="reset-plan">
-          <summary>3pH reset <span>Every 2–3 months, if needed</span></summary>
-          <p>Check the lower doors for road film and the paint for mineral rings. If both are present, pre-wash with Green Star at 1:30, rinse, then hand-wash with Reactivation Shampoo. Rinse thoroughly and dry. Return to Ultra Foam for the next routine wash.</p>
-        </details>
-      </section>
-      <section id="routine">
-        <h2>Routine wash</h2>
-        <div class="paths">
+    <div class="stage" hidden>
+      <div class="stage-photo"></div>
+      <button type="button" class="stage-zoom" aria-label="Zoom in" aria-pressed="false">+</button>
+      <div class="guide">
+        <div class="guide-start">
+          <h2>Ready to wash?</h2>
+          <button type="button" class="guide-go solid-button">Start</button>
           <div>
-            <span class="use-icons"><svg aria-hidden="true"><use href="#use-car"/></svg></span>
-            <img class="care-product" src="assets/ultra-foam-1l.png" alt="" width="104" height="104">
-            <p><a href="https://www.koch-chemie.com/en/products/ultra_foam">Koch-Chemie Ultra Foam</a><span class="ph-grade" style="--ph:8.5" title="Mildly alkaline · pH 8.5 according to Koch-Chemie UK" aria-label="Mildly alkaline · pH 8.5" role="img">pH 8.5</span></p>
-            <strong>1 L · Foam lance · Mildly alkaline</strong>
-            Use 15–40 mL per minute depending on foam density. Apply from bottom to top on cool panels. Pressure-rinse thoroughly before the foam dries.
-
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator"  data-note="Dose by flow, not a fixed bottle ratio. Use 15–40 mL per minute according to foam density.">Foam lance · 15–40 mL/min</button>
-          </div>
-          <div><span class="use-icons"><svg aria-hidden="true"><use href="#use-cloth"/></svg></span><img class="care-product" src="assets/optimum-onr.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://arinomama.co.jp/products/no-rinse-wash-shine?variant=48729434751284">Optimum No Rinse Wash &amp; Shine V6</a><span class="ph-grade" title="pH unverified">pH —</span></p><strong>Rinseless · 30 mL per 8 L of water</strong>For light soil, wash and dry one panel at a time.
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="266.67" data-volume="8030" data-note="Rinseless bucket wash">Mix · 30 mL + 8 L water</button>
+            <a href="#products">Browse products</a>
+            <button type="button" class="guide-mix">Dilution calculator</button>
           </div>
         </div>
-      </section>
-      <section id="road-film">
-        <h2>Alkaline pre-wash</h2>
-        <p class="care-note">Use before the hand wash when a greasy film clings to the lower doors or rear bumper. Skip it for light dust.</p>
-        <div class="paths">
-          <div><span class="use-icons"><svg aria-hidden="true"><use href="#use-car"/></svg></span><img class="care-product" src="assets/green-star-1l.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf">Koch-Chemie Green Star</a><span class="ph-grade" style="--ph:12.5" title="Alkaline · pH 12.5 in concentrate" aria-label="Alkaline · pH 12.5 in concentrate" role="img">pH 12.5</span></p><strong>Oily road film · 1:30</strong>Spray on cool panels, let it work briefly and rinse thoroughly before it dries.
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="30" data-volume="1000" data-note="Pump sprayer · Green Star for alkaline pre-wash.">Mix · 1:30</button>
-          </div>
+        <div class="guide-top">
+          <button type="button" class="guide-back" aria-label="Previous step">←</button>
+          <ol class="guide-progress" aria-label="Wash progress"></ol>
+          <a href="#products" aria-label="Leave the guided wash">×</a>
         </div>
-      </section>
-      <section id="minerals">
-        <h2>Acidic hand wash</h2>
-        <p class="care-note">For widespread mineral haze or pale rings from dried water, use this in place of Ultra Foam.</p>
-        <div class="paths">
-          <div>
-            <span class="use-icons"><svg aria-hidden="true"><use href="#use-bucket"/></svg><svg aria-hidden="true"><use href="#use-drop"/></svg></span>
-            <img class="care-product" src="assets/reactivation.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://www.koch-chemie.com/us/products/reactivation_shampoo">Koch-Chemie Reactivation Shampoo</a><span class="ph-grade" style="--ph:3" title="Acidic · pH 3.0 at 1:200" aria-label="Acidic · pH 3.0 at 1:200" role="img">pH 3.0</span></p><strong>1 L · Acidic bucket wash for light mineral buildup</strong>
-            Mix 50 mL of shampoo with 10 L of water (1:200). Hand-wash the pre-cleaned car while it’s still wet. Rinse thoroughly before the shampoo dries, then dry the car.
-
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="200" data-volume="10000" data-note="Acidic bucket wash · For exactly 10 L of water, add 50 mL of shampoo.">Mix · 1:200</button>
-          </div>
-        </div>
-      </section>
-      <section>
-        <h2>Wheels, tires &amp; door jambs</h2>
-        <div class="paths">
-          <div>
-            <span class="use-icons"><svg aria-hidden="true"><use href="#use-wheel"/></svg><svg aria-hidden="true"><use href="#use-door"/></svg></span><img class="care-product" src="assets/green-star-1l.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf">Koch-Chemie Green Star</a><span class="ph-grade" style="--ph:12.5" title="Alkaline · pH 12.5 in concentrate" aria-label="Alkaline · pH 12.5 in concentrate" role="img">pH 12.5</span></p><strong>1 L · All-purpose cleaner · 1:15</strong>
-            For a 750 mL spray bottle, mix 47 mL of Green Star with 703 mL of water.
-
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="15" data-volume="750" data-note="Wheels, tires and door jambs">Mix · 1:15</button>
-          </div>
-        </div>
-      </section>
-      <section>
-        <h2>Iron removal · As needed</h2>
-        <p class="care-note">Check the wheels, lower doors and rear bumper for tiny orange dots from brake or rail dust. Skip this step if the surfaces are clean.</p>
-        <div class="paths">
-          <div><span class="use-icons"><svg aria-hidden="true"><use href="#use-wheel"/></svg><svg aria-hidden="true"><use href="#use-car"/></svg></span><img class="care-product" src="assets/iron.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://gyeon.co/product/iron-redefined/">Gyeon Q²M Iron REDEFINED</a><span class="ph-grade" style="--ph:7" title="Neutral · pH ≈7" aria-label="Neutral · pH ≈7" role="img">pH ≈7</span></p><strong>Iron deposits · As needed</strong>Spray the affected areas on cool paint or wheels. Let it react, then rinse thoroughly with water before it dries. Dry and inspect.
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-note="No water dilution for this application. Follow the product label for use.">Mix · No water</button>
-          </div>
-        </div>
-      </section>
-      <section>
-        <h2>Water spot removal · As needed</h2>
-        <p class="care-note">Look for pale rings where droplets dried. If the paint is clear, you’re done washing.</p>
-        <div class="paths">
-          <div><strong>Water spot remover</strong>Product undecided.</div>
-        </div>
-      </section>
-      <section>
-        <h2>Protect the paint</h2>
-        <div class="paths"><div><span class="use-icons"><svg aria-hidden="true"><use href="#use-shield"/></svg></span><img class="care-product" src="assets/ceramic-8-year.png" alt="" width="104" height="104" loading="lazy"><p>CLEAN by Pan<br>8-Year Ceramic Coating<span class="ph-grade" title="pH unverified" aria-label="pH unverified" role="img">pH —</span></p><strong>On prepared paint</strong>
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-note="No water dilution for this application. Follow the product label for use.">Mix · No water</button>
-          </div></div>
-        <div class="paths">
-          <div>
-            <span class="use-icons"><svg aria-hidden="true"><use href="#use-shield"/></svg><svg aria-hidden="true"><use href="#use-drop"/></svg></span>
-            <img class="care-product" src="assets/hydro-foam-1l.png" alt="" width="104" height="104" loading="lazy">
-            <p><a href="https://www.koch-chemie.com/pdf/datasheet/Hydro_Foam_Sealant_S003_en.pdf">Koch-Chemie Hydro Foam Sealant S0.03</a><span class="ph-grade" title="pH unverified" aria-label="pH unverified" role="img">pH —</span></p>
-            <strong>1 L · Occasional topper · After rinsing, before drying</strong>
-            To refresh water beading, apply to clean, wet panels. Let it sit briefly, rinse thoroughly and dry.
-            <details class="topper-mix">
-              <summary>Dilution guide · 1:50–1:150</summary>
-              <dl>
-                <dt>1:50</dt><dd>20 mL per 1 L of water</dd>
-                <dt>1:100</dt><dd>10 mL per 1 L of water</dd>
-                <dt>1:150</dt><dd>≈6.7 mL per 1 L of water</dd>
-              </dl>
-              Use these mixes in a pump sprayer. For a foam cannon, adjust the bottle mix for the extra water it draws. Mix only enough for one wash.
-            </details>
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="100" data-volume="1000" data-note="Pump sprayer · Start at 1:100 within the 1:50–1:150 range. Mix fresh for one wash.">Mix · 1:100</button>
-
-          </div>
-        </div>
-      </section>
-      <section>
-        <h2>Care for the cabin</h2>
-        <div class="paths"><div><span class="use-icons"><svg aria-hidden="true"><use href="#use-seat"/></svg></span><img class="care-product" src="assets/geist-3-minus.png" alt="" width="104" height="104" loading="lazy"><p><a href="https://arinomama.co.jp/products/3-minus-care-kit-for-leather-vinyl-3">Geist 3 Minus Care Kit for Leather &amp; Vinyl</a><span class="ph-grade" title="Kit · pH unverified">pH —</span></p><strong>Leather and vinyl under three years old</strong>Clean with Rapid Cleaner, then apply Dye &amp; Friction Blocker to dry surfaces.
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-note="No water dilution for this application. Follow the product label for use.">Mix · No water</button>
-          </div></div>
-        <div class="paths"><div><span class="use-icons"><svg aria-hidden="true"><use href="#use-cloth"/></svg></span><img class="care-product" src="assets/pol-star-1l.png" alt="" width="104" height="104" loading="lazy"><p>COLOURLOCK Pol Star<span class="ph-grade" style="--ph:7" title="Neutral · pH 7" aria-label="Neutral · pH 7" role="img">pH 7</span></p><strong>1 L on hand · Race-Tex, fabric or carpet</strong>
-            <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="20" data-volume="500" data-note="Light interior cleaning · 1:5 to 1:20 depending on soil.">Mix · 1:20</button>
-          </div></div>
-      </section>
-      <section>
-        <h2>Equipment</h2>
-        <figure class="wash-gear">
-          <img src="assets/epw1095.jpg" width="720" height="720" alt="Mint and black pressure washer with a built-in hose reel">
-          <figcaption><a href="https://kareyou.jp/products/epw1095">Kareyou EPW1095</a><br>I use this pressure washer to rinse off the pre-wash.</figcaption>
-        </figure>
-      </section>
+        <div class="guide-card" hidden></div>
+        <p class="guide-caption" role="status"></p>
+        <button type="button" class="guide-hurry">Skip ahead</button>
+      </div>
+    </div>
+    <div class="products-top">
+      <h1 id="route-title" tabindex="-1">My car care products</h1>
+      <a href="#start">← Guided wash</a>
+      <button type="button" class="calculator-launch" aria-haspopup="dialog" aria-controls="calculator" hidden>Dilution calculator</button>
+    </div>
+    <div class="products">
+      <div class="product" data-product="foam">
+        <img class="care-product" src="assets/ultra-foam-1l.png" alt="" width="320" height="320">
+        <span class="ph-grade">pH 8.5</span>
+        <p><a href="https://www.koch-chemie.com/en/products/ultra_foam">Koch-Chemie Ultra Foam</a></p>
+        <span>Everyday foam and hand wash</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="30" data-volume="1000" data-note="Foam cannon">Cannon 1:30</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="300" data-volume="10000" data-note="Hand-wash bucket">Bucket 1:300</button>
+        </span>
+      </div>
+      <div class="product" data-product="green-star">
+        <img class="care-product" src="assets/green-star-1l.png" alt="" width="320" height="320">
+        <span class="ph-grade">pH 12.5</span>
+        <p><a href="https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf">Koch-Chemie Green Star</a></p>
+        <span>Wheels, tires and greasy film</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="15" data-volume="750" data-note="Wheels, tires and door jambs">Wheels 1:15</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="30" data-volume="1000" data-note="Alkaline pre-wash">Pre-wash 1:30</button>
+        </span>
+      </div>
+      <div class="product" data-product="minerals">
+        <img class="care-product" src="assets/reactivation.png" alt="" width="320" height="320">
+        <span class="ph-grade">pH 3.0</span>
+        <p><a href="https://www.koch-chemie.com/us/products/reactivation_shampoo">Koch-Chemie Reactivation Shampoo</a></p>
+        <span>Water rings and mineral haze</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="200" data-volume="1000" data-note="Acidic pre-wash">Mix 1:200</button>
+        </span>
+      </div>
+      <div class="product" data-product="rinseless">
+        <img class="care-product" src="assets/optimum-onr.png" alt="" width="320" height="320">
+        <p><a href="https://arinomama.co.jp/products/no-rinse-wash-shine?variant=48729434751284">Optimum No Rinse Wash &amp; Shine V6</a></p>
+        <span>Rinseless wash for light dust</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="266.67" data-volume="8030" data-note="Rinseless bucket wash">30 mL + 8 L</button>
+        </span>
+      </div>
+      <div class="product" data-product="iron">
+        <img class="care-product" src="assets/iron.png" alt="" width="320" height="320" loading="lazy">
+        <span class="ph-grade">pH ≈7</span>
+        <p><a href="https://gyeon.co/product/iron-redefined/">Gyeon Q²M Iron REDEFINED</a></p>
+        <span>Iron and brake dust</span>
+        <span class="product-mixes">
+          <small>Use undiluted</small>
+        </span>
+      </div>
+      <div class="product" data-product="topper">
+        <img class="care-product" src="assets/hydro-foam-cutout.png" alt="" width="320" height="320" loading="lazy">
+        <p><a href="https://www.koch-chemie.com/pdf/datasheet/Hydro_Foam_Sealant_S003_en.pdf">Koch-Chemie Hydro Foam Sealant S0.03</a></p>
+        <span>Refreshes water beading</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="50" data-volume="1000" data-note="Foam cannon">Cannon 1:50</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="100" data-volume="1000" data-note="Pump sprayer">Sprayer 1:100</button>
+        </span>
+      </div>
+      <div class="product">
+        <img class="care-product" src="assets/ceramic-8-year.png" alt="" width="320" height="320" loading="lazy">
+        <p>CLEAN by Pan 8-Year Ceramic Coating</p>
+        <span>Long-term paint protection</span>
+        <span class="product-mixes">
+          <small>Use undiluted</small>
+        </span>
+      </div>
+      <div class="product" data-product="leather">
+        <img class="care-product" src="assets/geist-3-minus.png" alt="" width="320" height="320" loading="lazy">
+        <p><a href="https://arinomama.co.jp/products/3-minus-care-kit-for-leather-vinyl-3">Geist 3 Minus Care Kit for Leather &amp; Vinyl</a></p>
+        <span>Leather and vinyl under three years old</span>
+        <span class="product-mixes">
+          <small>Use undiluted</small>
+        </span>
+      </div>
+      <div class="product" data-product="fabric">
+        <img class="care-product" src="assets/pol-star-1l.png" alt="" width="320" height="320" loading="lazy">
+        <span class="ph-grade">pH 7</span>
+        <p>COLOURLOCK Pol Star</p>
+        <span>Smudges, Race-Tex, fabric and carpet</span>
+        <span class="product-mixes">
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="20" data-volume="500" data-note="Light interior cleaning">Mix 1:20</button>
+        </span>
+      </div>
+      <div class="product">
+        <img class="care-product" src="assets/epw1095.jpg" alt="" width="320" height="320" loading="lazy">
+        <p><a href="https://kareyou.jp/products/epw1095">Kareyou EPW1095</a></p>
+        <span>Pressure washer</span>
+      </div>
     </div>
   </section>
-  <p class="care-note">pH runs from 0 (acidic) to 14 (alkaline). The midpoint is neutral. A dash means unverified. Green Star is shown in concentrate, Reactivation Shampoo at 1:200 and Ultra Foam as listed by Koch-Chemie UK.</p>
 </main>
 <footer class="end"><a href="index.html">My 911</a><span>Porsche configurator renders</span><a href="#top">Back to top ↑</a></footer>
 </body>

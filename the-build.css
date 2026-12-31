@@ -1,0 +1,68 @@
+/* The Build page only. Loads after build.css. */
+:root {--bg:#eeeff3}
+:root[data-theme=dark] {--bg:#121116}
+.book h1 {letter-spacing:-.06em}
+.book h2 {font-size:clamp(28px,3vw,46px);letter-spacing:-.045em;line-height:1.1}
+.book .label {color:var(--muted)}
+
+.figures {padding:clamp(64px,10vw,150px) 8vw}
+.figures dl {display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:36px 24px;margin:0}
+.figures div {display:flex;flex-direction:column-reverse}
+.figures dt {font-size:14px;color:var(--muted);margin-top:10px}
+.figures dd {font-size:clamp(44px,6.2vw,96px);font-weight:200;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figures dd small {font-size:.26em;font-weight:400;letter-spacing:0;margin-left:-.35em}
+
+.caption {display:flex;justify-content:space-between;align-items:end;gap:20px 6vw;padding:clamp(24px,2.6vw,40px) 8vw 0}
+.caption .label {margin-bottom:10px}
+.caption>p {max-width:34ch;color:var(--muted);text-align:right}
+.duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4vw;padding:clamp(48px,6vw,96px) 8vw 0}
+.chapter {padding-bottom:clamp(80px,11vw,176px)}
+.book figcaption {color:var(--muted)}
+
+.spec {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6vw;align-items:start;padding:0 8vw clamp(88px,12vw,190px)}
+.spec-photo {position:sticky;top:calc(50svh - 17vw)}
+.spec-photo picture {position:relative;aspect-ratio:16/9}
+.spec-photo img {height:100%;object-fit:cover}
+.spec-photo img+img {position:absolute;inset:0}
+.spec-photo p {margin-top:12px;font-size:13px;color:var(--muted)}
+.spec h2 {margin-top:10px}
+.spec h3 {margin:44px 0 10px;font-size:14px;font-weight:500;color:var(--accent)}
+.spec ul {list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.spec li {border-bottom:1px solid var(--line)}
+.spec li>* {display:flex;justify-content:space-between;align-items:baseline;gap:20px;width:100%;padding:12px 0;border:0;background:none;text-align:left}
+.spec li small {font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.spec li button span {transition:translate .35s cubic-bezier(.2,.6,.3,1),color .2s}
+.spec li button[aria-pressed=true] span {color:var(--accent);translate:8px 0}
+
+.about {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6vw;align-items:center;padding:clamp(56px,8vw,120px) 8vw 0}
+.about img {display:block;width:100%;height:auto}
+.about h2 {margin:10px 0 18px}
+.about p:not(.label) {max-width:44ch;font-size:18px;line-height:1.6;color:var(--muted)}
+.about a {display:inline-block;margin-top:24px;padding:8px 0;border-bottom:1px solid}
+
+@media(hover:hover) {
+  .spec li button:hover span {color:var(--accent)}
+}
+@media(max-width:760px) {
+  .book h2 {font-size:30px}
+  .figures dl {grid-template-columns:repeat(2,auto);justify-content:stretch}
+  .figures dd {font-size:15vw}
+  .caption {display:block}
+  .caption>p {text-align:left;margin-top:10px}
+  #interior>.plate img,#driving>.plate img {aspect-ratio:4/3}
+  .duo {grid-template-columns:1fr;gap:32px}
+  .about {grid-template-columns:1fr;gap:28px}
+  .spec {display:block;padding-inline:0}
+  .spec-photo {top:0;z-index:2;background:var(--bg);transition:top .35s}
+  body:has(.mast.scrolled:not(.away)) .spec-photo {top:var(--bar)}
+  .spec-photo p {margin:0;padding:8px 8vw;font-size:12px}
+  .spec-list {padding:40px 8vw 0}
+  .spec li>* {padding:14px 0}
+  .spec li button {scroll-margin-top:calc(56.25vw + 40px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-fade] {transition:opacity .9s ease-out,translate .9s cubic-bezier(.2,.6,.3,1)}
+  [data-fade].pending {opacity:0;translate:0 18px}
+  .spec-photo img+img {animation:spec-in .45s ease-out}
+  @keyframes spec-in {from {opacity:0}}
+}

@@ -22,7 +22,7 @@
     'green-star': 'Spray cool surfaces. Let it work briefly, then pressure rinse thoroughly before it dries.',
     minerals: 'Remove loose dirt first. Wash the wet surface with the diluted shampoo and rinse thoroughly before it dries.',
     iron: 'Spray on cool surfaces. Watch for the colour change and rinse thoroughly before it dries.',
-    rinseless: 'Use on light dust. Wipe one panel at a time with a soaked mitt, then towel dry. No final rinse.',
+    rinseless: 'Use on light dust. Wipe one panel at a time with a soaked mitt, then towel dry. No final rinse. As a quick detailer or window cleaner, mist lightly and wipe with a clean microfiber towel.',
     topper: 'Apply to clean, wet paint. Let it work briefly, rinse well and dry. Adjust for cannon dilution. Mix only for this wash.',
     ceramic: 'Use the coating instructions for surface preparation, application, flash time and curing before water exposure.',
     leather: 'Clean with the kit cleaner. Let the upholstery dry before applying the protector. Follow the kit timing for each step.',

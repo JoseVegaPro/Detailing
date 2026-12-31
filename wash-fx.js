@@ -3,17 +3,17 @@
   const WIDTH = 1920, HEIGHT = 1080, SCALE = 2 / 3;
   // The washable area in each photo, traced by hand in photo pixels.
   const areas = {
-    '01-front-three-quarter': 'M245 640 300 505 330 440 400 420 590 402 700 392 850 236 1000 212 1200 210 1330 228 1440 285 1530 372 1650 435 1685 510 1688 640 1676 740 1640 776 1580 770 1562 742 1362 790 1322 862 1262 880 1185 845 1040 842 600 826 236 788Z',
-    '02-wheel-detail': 'M1028 150C1230 150 1390 330 1390 560 1390 780 1260 945 1070 945 860 945 664 760 664 520 664 310 820 150 1028 150Z',
-    '04-rear-three-quarter': 'M226 640 262 510 300 455 375 420 470 402 560 290 640 232 780 212 1000 210 1200 240 1350 312 1480 388 1600 450 1655 540 1670 640 1676 748 1580 778 1560 822 1400 830 1300 802 862 815 785 872 680 876 622 830 590 762 372 738 300 776 250 742Z',
+    '01-front-three-quarter': 'M233 782 L244 771 L240 644 Q244 600 302 516 Q313 440 407 422 Q473 407 607 400 Q575 382 618 360 Q691 324 651 393 L665 389 C764 298 807 255 862 236 C920 207 1207 200 1309 222 Q1425 233 1538 367 Q1571 393 1618 411 C1705 451 1698 698 1647 767 Q1633 782 1575 767 L1349 822 Q1305 887 1225 876 L1105 847 Q255 818 233 782Z',
+    '02-wheel-detail': 'M1011 160 C1171 160 1291 276 1345 440 C1367 516 1378 633 1385 778 C1375 876 1218 942 1051 942 C862 942 687 811 662 604 C636 389 778 164 1011 160Z',
+    '04-rear-three-quarter': 'M225 647 C225 596 233 564 258 527 Q273 455 320 440 L393 418 Q371 415 375 385 Q389 364 444 364 L447 396 L436 415 L462 415 Q564 269 622 247 C713 196 1040 200 1222 247 Q1302 262 1476 393 Q1549 418 1593 447 L1622 491 Q1665 505 1669 636 L1665 662 L1673 745 L1651 764 L1585 775 Q1564 825 1516 825 L1418 825 L1367 796 L869 800 Q847 876 775 876 L676 876 Q633 873 611 829 L593 767 L364 742 Q356 775 327 775 L280 771 Q229 764 225 647Z',
     '05-overhead': 'M248 410 270 340 300 305 490 210 560 172 640 154 760 170 850 205 980 183 1080 205 1250 288 1400 375 1560 465 1635 530 1665 610 1660 690 1620 770 1560 830 1440 905 1395 914 1220 897 1150 912 1050 885 990 820 955 795 520 612 440 620 370 590 315 525 255 495Z',
     '09-front-seats': 'M150 520 270 130 520 130 740 530 850 1060 150 1060ZM960 480 1040 140 1200 150 1290 430 1410 760 1130 940Z',
     '08-dashboard:floor': 'M690 800 740 775 960 772 1000 830 1030 930 900 928 770 942 640 990 635 890ZM1270 700 1500 730 1560 790 1540 838 1330 862Z',
     '08-dashboard:trim': 'M470 392 620 352 770 330 1000 322 1240 322 1480 345 1650 392 1640 415 1300 412 1030 412 900 375 780 350 660 375 560 440 430 460ZM1010 560 1250 545 1620 505 1640 440 1720 440 1740 520 1900 570 1900 760 1780 740 1500 650 1480 580 1230 620 1010 640ZM20 860 190 690 340 590 370 470 420 480 450 610 540 690 540 800 440 1000 380 1060 40 1060Z',
     '10-rear-seats': 'M10 340 100 335 200 480 275 600 275 760 260 960 255 1070 10 1070ZM335 800 390 755 470 835 690 755 830 655 910 675 1090 900 840 985 500 1075 340 1075ZM200 325 300 292 830 242 900 420 975 640 880 640 640 730 500 625 390 620 290 460Z',
-    '03-left-profile': 'M172 600 240 560 290 525 380 480 480 462 640 452 760 385 880 325 1000 306 1130 306 1260 330 1500 398 1610 440 1700 478 1748 520 1748 650 1730 690 1540 715 1480 765 1400 775 1310 755 1250 718 640 722 590 765 500 775 420 750 365 735 175 708Z',
-    '06-front': 'M393 560 402 480 440 435 545 395 610 270 680 203 800 187 960 183 1120 187 1240 203 1305 270 1370 395 1475 430 1518 480 1530 560 1528 820 1510 905 1400 900 1350 875 570 875 530 900 405 900 395 820Z',
-    '07-rear': 'M392 600 400 480 450 420 570 370 630 240 690 193 800 181 960 178 1120 181 1230 193 1290 240 1350 370 1470 420 1520 480 1532 600 1532 910 1480 920 1350 915 1330 852 590 852 560 915 440 922 398 905Z'
+    '03-left-profile': 'M175 604 L273 560 L367 487 Q404 465 651 447 L876 335 L891 324 C945 295 1102 305 1255 335 L1273 349 Q1571 415 1698 476 L1716 505 Q1753 527 1742 604 L1749 655 L1735 684 Q1705 702 1538 720 L1505 724 Q1465 771 1400 771 Q1324 771 1276 716 L625 720 Q585 771 502 771 Q433 771 378 727 L182 713 L175 698 L182 691Z',
+    '06-front': 'M393 575 Q396 476 422 462 L487 415 L487 404 Q407 415 415 371 Q422 345 502 338 Q516 342 509 378 L524 404 L545 400 Q633 222 673 211 C778 175 1142 175 1247 211 Q1287 222 1375 400 L1396 404 L1411 378 Q1404 342 1418 338 Q1498 342 1505 371 Q1513 411 1433 404 L1433 415 L1498 458 Q1527 480 1527 575 L1527 782 Q1527 895 1509 902 L1367 902 L1349 869 L571 869 L553 902 L411 902 Q393 891 393 782Z',
+    '07-rear': 'M393 593 Q393 444 451 415 Q415 367 458 356 Q531 335 535 364 L527 385 L564 371 C618 331 618 218 669 204 C745 175 1175 175 1251 204 C1302 218 1302 331 1356 371 L1393 385 L1385 364 Q1389 335 1462 356 Q1505 367 1469 415 Q1527 444 1527 593 L1527 840 Q1527 916 1509 920 L1345 920 L1331 847 L589 847 L575 920 L411 920 Q393 916 393 840Z'
   };
   const make = (w = WIDTH * SCALE, h = HEIGHT * SCALE) => {
     const canvas = document.createElement('canvas');
@@ -71,7 +71,7 @@
       this.canvas.className = 'wash-fx';
       this.canvas.setAttribute('aria-hidden', 'true');
       this.c = inPhoto(this.canvas);
-      for (const name of ['mask', 'grime', 'foam', 'temp']) {
+      for (const name of ['mask', 'lather', 'grime', 'foam', 'temp', 'light']) {
         this[name] = make();
         this[name + 'C'] = inPhoto(this[name]);
       }
@@ -88,17 +88,39 @@
       if (this.photo === photo) return;
       this.photo = photo;
       const path = new Path2D(rounded(areas[photo] || 'M0 0 1920 0 1920 1080 0 1080Z'));
-      // Drawn small and scaled up, which softens the edge in every browser.
+      // Spray positions are sampled at low resolution.
       const small = make(320, 180), c = small.getContext('2d');
       c.scale(1 / 6, 1 / 6);
       c.fill(path);
       this.wipeClean(this.maskC);
-      this.maskC.drawImage(small, 0, 0, WIDTH, HEIGHT);
+      // Enlarging a smaller copy softens the edge. Close-fitting outlines need less of it.
+      const fitted = areas[photo]?.includes('C'), soft = fitted ? make(480, 270) : small;
+      if (fitted) {
+        const s = soft.getContext('2d');
+        s.scale(1 / 4, 1 / 4);
+        s.fill(path);
+      }
+      this.maskC.imageSmoothingQuality = 'high';
+      this.maskC.drawImage(soft, 0, 0, WIDTH, HEIGHT);
       const pixels = c.getImageData(0, 0, 320, 180).data;
       this.inside = [];
       for (let y = 0; y < 180; y += 3) for (let x = 0; x < 320; x += 3) {
         if (pixels[(y * 320 + x) * 4 + 3] > 200) this.inside.push([x * 6, y * 6]);
       }
+      // Thick foam bulges a little past the bodywork instead of stopping at a cut line.
+      const edge = make(480, 270), e = edge.getContext('2d');
+      e.scale(1 / 4, 1 / 4);
+      e.fill(path);
+      const random = seeded(5), solid = (x, y) => pixels[(y * 320 + x) * 4 + 3] > 128;
+      for (let y = 1; y < 179; y++) for (let x = 1; x < 319; x++) {
+        if (!solid(x, y) || solid(x - 1, y) && solid(x + 1, y) && solid(x, y - 1) && solid(x, y + 1)) continue;
+        e.beginPath();
+        e.arc(x * 6 + between(0, 6, random), y * 6 + between(0, 6, random), between(4, 12, random), 0, 7);
+        e.fill();
+      }
+      this.wipeClean(this.latherC);
+      this.latherC.imageSmoothingQuality = 'high';
+      this.latherC.drawImage(edge, 0, 0, WIDTH, HEIGHT);
       const xs = this.inside.map(p => p[0]), ys = this.inside.map(p => p[1]);
       this.box = {left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys)};
     }
@@ -232,6 +254,7 @@
       const words = {foam: 'Foam', spray: 'Spray', iron: 'Reacting', mitt: 'Wash', mist: 'Mist', wipe: 'Wipe'};
       const shine = 1000, total = effect.apply + effect.wait + effect.rinse + shine;
       this.playing = true;
+      this.thick = effect.amount >= .8;
       return new Promise(resolve => {
         this.finish = resolve;
         let start, last, phase;
@@ -356,22 +379,29 @@
         t.fillRect(0, 0, WIDTH, HEIGHT);
         t.globalCompositeOperation = 'source-over';
       }
+      t.globalCompositeOperation = 'destination-in';
+      t.drawImage(this.thick ? this.lather : this.mask, 0, 0, WIDTH, HEIGHT);
+      t.globalCompositeOperation = 'source-over';
+      // Passing light stays on the car itself.
+      const l = this.lightC;
       const band = (x, width, strength) => {
-        const shade = t.createLinearGradient(x - width, 0, x + width, 60);
+        const shade = l.createLinearGradient(x - width, 0, x + width, 60);
         shade.addColorStop(0, 'rgba(255,255,255,0)');
         shade.addColorStop(.5, `rgba(255,255,255,${strength})`);
         shade.addColorStop(1, 'rgba(255,255,255,0)');
-        t.save();
-        t.transform(1, 0, -160 / (bottom - top), 1, 160 * (top + bottom) / 2 / (bottom - top), 0);
-        t.fillStyle = shade;
-        t.fillRect(x - width, 0, width * 2, HEIGHT);
-        t.restore();
+        this.wipeClean(l);
+        l.save();
+        l.transform(1, 0, -160 / (bottom - top), 1, 160 * (top + bottom) / 2 / (bottom - top), 0);
+        l.fillStyle = shade;
+        l.fillRect(x - width, 0, width * 2, HEIGHT);
+        l.restore();
+        l.globalCompositeOperation = 'destination-in';
+        l.drawImage(this.mask, 0, 0, WIDTH, HEIGHT);
+        l.globalCompositeOperation = 'source-over';
+        t.drawImage(this.light, 0, 0, WIDTH, HEIGHT);
       };
       if (this.front) band(this.front.x, this.front.dry ? 90 : 130, this.front.dry ? .5 : .62);
       if (this.glint !== null) band(left - 200 + (right - left + 400) * smooth(this.glint), 170, .75);
-      t.globalCompositeOperation = 'destination-in';
-      t.drawImage(this.mask, 0, 0, WIDTH, HEIGHT);
-      t.globalCompositeOperation = 'source-over';
       c.globalAlpha = .88; // let the bodywork show through
       c.drawImage(this.temp, 0, 0, WIDTH, HEIGHT);
       c.globalAlpha = 1;

@@ -154,7 +154,7 @@ body:has(dialog[open]) {overflow:hidden}
 .product-mixes small {display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}
 @media(max-width:560px){
   .products {grid-template-columns:1fr 1fr;gap:10px}
-  .product {padding:8px 8px 12px;border-radius:18px;font-size:13px}
+  .product {--shadow:0 3px 8px #00000029;padding:8px 8px 12px;border-radius:18px;font-size:13px}
   .product > * {margin-inline:4px}
   .product .care-product {margin-bottom:10px;padding:10px;border-radius:12px}
   .product p {font-size:16px;overflow-wrap:break-word}
@@ -167,8 +167,6 @@ html:has(.calculator[open]) {overflow:hidden;scrollbar-gutter:stable}
 .calculator form {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;letter-spacing:-.04em}
 .calculator form button {background:var(--bg);color:var(--ink);border:0;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}
 .calculator small {color:var(--muted)}
-.mix-context {margin-top:12px;font-size:15px}
-.mix-context span {display:block;color:var(--muted);margin:4px 0}
 .mix-controls:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px 0 8px}
 .mix-controls label {display:flex;flex-direction:column;justify-content:space-between;min-width:0;font-size:14px;font-weight:600}
 .mix-ratio {display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -182,7 +180,6 @@ html:has(.calculator[open]) {overflow:hidden;scrollbar-gutter:stable}
 .mix-controls output {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;font-size:14px;font-variant-numeric:tabular-nums}
 .mix-controls output b {display:block;color:var(--accent);font-size:clamp(17px,3vw,23px);letter-spacing:-.035em}
 .mix-controls output span:last-child b {color:var(--ink)}
-.mix-controls output[data-error]::after {content:attr(data-error);grid-column:1/-1;color:var(--accent)}
 .mix-bar {grid-column:1/-1;background:#739db7;height:8px;border-radius:5px;overflow:hidden;margin-bottom:5px}
 .mix-bar::before {content:"";display:block;width:var(--product);height:100%;background:var(--accent)}
 @media(max-width:420px){
@@ -228,6 +225,7 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .guide-start div > * {padding:10px 14px;border:0;background:none;color:white;font:500 15px/1.5 inherit;font-family:inherit;text-decoration:none;text-shadow:0 1px 8px #000}
 .guide-start div > :hover {text-decoration:underline}
 .guide-top > a {margin-left:auto}
+.guide-top > [hidden] {display:none !important}
 .guide-top {position:absolute;top:calc(var(--bar) + 16px);inset-inline:var(--edge);display:flex;align-items:center;gap:14px}
 .guide-top > :is(a,button) {display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #ffffff4d;border-radius:50%;background:#14161c80;backdrop-filter:blur(20px) saturate(1.6);color:white;font-size:20px;text-decoration:none}
 .guide-progress {flex:1;display:flex;gap:8px;max-width:680px;margin:0 auto;padding:0;list-style:none}
@@ -295,9 +293,6 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 
 /* Mixing */
 .guide-ph {display:inline-block;margin-left:8px;padding:1px 8px;border-radius:12px;background:#ffffff24;color:white;font-size:13px;white-space:nowrap}
-.guide-scale b {position:absolute;top:3px;left:50%;translate:-50% -50%;padding:1px 9px;border-radius:12px;background:white;color:#14161c;font-size:12px;line-height:18px;white-space:nowrap;box-shadow:0 2px 10px #0007;opacity:0;transition:left .5s cubic-bezier(.3,1.3,.5,1),opacity .25s}
-.guide-scale b.on {opacity:1}
-.guide-scale {position:relative;display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;background:linear-gradient(90deg,#df6850,#deaa43,#55a676,#468dd0,#8960bf) 0 0/100% 6px no-repeat;font-size:13px;font-weight:600;color:#ffffffc7}
 .asks .glass-button:has(small) {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding-block:8px}
 .asks .glass-button small {font-size:13px;font-weight:500;color:#ffffffc7;text-align:right}
 .mixes .guide-product {grid-template:100%/repeat(2,minmax(0,1fr));padding:0 6%;overflow:hidden}
@@ -322,7 +317,7 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
   [data-mix=product] .vessel-pour {stroke:var(--tint);animation:pour .9s}
   @keyframes pour {0%,100% {opacity:0} 15%,80% {opacity:1}}
   .guide-product[data-mix=product] img {animation:tip-bottle 1.1s ease-in-out}
-  @keyframes tip-bottle {30%,75% {rotate:38deg;translate:12% -8%}}
+  @keyframes tip-bottle {30%,75% {scale:1;rotate:38deg;translate:12% -8%}}
   [data-mix=mixed] .vessel-body {transform-origin:60px 90px;animation:shake 1s ease-in-out}
   @keyframes shake {15%,45%,75% {rotate:-13deg;translate:-4px -5px} 30%,60%,90% {rotate:13deg;translate:4px -5px}}
 }
@@ -371,8 +366,6 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
   .guide-card.asks:has(small) .guide-actions {display:grid;grid-template-columns:1fr 1fr;margin-top:6px}
   .asks .glass-button:has(small) {display:block;padding:4px 14px;line-height:1.2}
   .asks .glass-button small {display:block;text-align:left}
-  .guide-scale {margin-top:7px;padding-top:10px;font-size:11px;line-height:1.2}
-  .guide-scale b {padding:0 7px;font-size:10.5px;line-height:14px}
   .guide-kit li {width:44px;height:44px}
   .guide-top {right:calc(var(--edge) + 48vw)}
   .guide-progress li {font-size:0}
@@ -384,4 +377,134 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
   @keyframes product-in {from {opacity:0;scale:.6;rotate:-6deg}}
   .guide-go {animation:ready 2.4s ease-in-out infinite}
   @keyframes ready {50% {box-shadow:0 0 0 12px #ffffff26}}
+}
+.mix-mode {grid-column:1/-1;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mix-mode {display:flex;padding:3px}
+.mix-mode button {flex:1;background:transparent;color:var(--muted);border:0;border-radius:7px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.mix-mode button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+.mix-controls output span {min-width:0;overflow-wrap:anywhere}
+
+/* Car Care library */
+.route[data-view=guide] .float-mix {display:none}
+.float-mix {background:var(--accent);color:var(--bg);font-weight:600;border:none;border-radius:28px;padding:11px 18px;font-size:15px}
+.float-mix {position:fixed;right:var(--edge);bottom:calc(24px + env(safe-area-inset-bottom));z-index:4;box-shadow:var(--shadow);min-height:50px;padding-inline:24px}
+.product details {position:relative;margin-top:6px}
+.product summary {color:var(--accent);font-weight:600;padding:11px 0;cursor:pointer}
+.product:has(details[open]) {align-self:start}
+@media(max-width:650px) {
+  .guide-start div > * {font-size:14px;padding-inline:9px}
+  .products-top {gap:6px;margin-bottom:20px}
+  .products-top :is(a,button) {font-size:14px;padding:10px 12px}
+  .care-page {padding-bottom:100px}
+}
+@media(max-width:650px) {
+  .guide-start {text-align:left}
+  .guide-start div {justify-content:flex-start;margin-left:-9px}
+  .product .ph-grade {position:absolute;top:14px;right:10px;font-size:11px;padding:2px 7px}
+  .product .care-product {padding-top:23px}
+}
+@media(max-width:360px) {
+  .guide-start h2 {font-size:38px}
+}
+.calculator form {position:sticky;top:-1px;background:var(--tint);z-index:3}
+@media(max-width:360px) {
+  .mix-controls label {font-size:12px}
+}
+
+/* Dilution preview */
+.pour-scene {grid-column:1/-1;position:relative;isolation:isolate;border-radius:18px;overflow:hidden;background:#091322;color:white}
+.pour-scene canvas {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pour-scene.invalid canvas {visibility:hidden}
+.mix-controls .pour-scene output {margin:0;gap:0;display:flex;justify-content:space-between;text-align:center;align-items:center;padding:18px 0}
+.pour-scene.liquid-ready output {height:clamp(130px,22svh,196px)}
+.pour-scene output span {width:34%;font-size:13px;font-weight:500;letter-spacing:.025em}
+.mix-controls .pour-scene output b {font-size:clamp(15px,4.4vw,23px);line-height:1.18;margin-top:6px;color:var(--dye)}
+.mix-controls .pour-scene output span:last-child b {color:var(--accent)}
+.pour-scene button {display:none;position:absolute;bottom:7px;right:8px;font:23px/1 sans-serif;border:1px solid #ffffff38;border-radius:50%;width:36px;height:36px;background:#ffffff14}
+@media(prefers-reduced-motion:no-preference){
+  .pour-scene.liquid-ready:not(.invalid) button {display:block}
+}
+.mix-bar {height:4px;margin:-5px 0 0;background:#56bbec}
+.mix-bar::before {background:var(--signal)}
+.guide-product.liquid-ready .vessel {display:none}
+.guide-product.liquid-ready canvas {width:100%;height:100%;min-width:0;object-fit:contain}
+.mixes .guide-product.liquid-ready {padding:0}
+.mixes .guide-product.liquid-ready img {max-width:100%;scale:1.16}
+@media(max-width:639px),(max-width:899px) and (orientation:portrait) {
+  .guide-card.mixes:has(.liquid-ready) {display:block}
+  .guide-card.mixes .guide-product.liquid-ready {height:clamp(102px,19svh,168px);margin-bottom:12px}
+  .guide-card.mixes:has(.liquid-ready) .guide-actions {margin-top:10px}
+}
+@media(max-width:440px) {
+  .pour-scene.liquid-ready output {height:38vw}
+  .pour-scene button {width:30px;height:30px;font-size:18px;bottom:4px}
+  .mix-controls .pour-scene output b {font-size:4vw}
+}
+.pour-scene:not(.liquid-ready) output span {width:50%}
+.pour-scene.invalid button {visibility:hidden}
+@media(max-width:360px) {
+  .pour-scene button {bottom:1px;right:3px}
+}
+.guide-scale b {position:absolute;top:3px;left:50%;translate:-50% -50%;padding:1px 9px;border-radius:12px;background:white;color:#14161c;font-size:12px;line-height:18px;white-space:nowrap;box-shadow:0 2px 10px #0007;opacity:0;transition:left .5s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.guide-scale b.on {opacity:1}
+.guide-scale {position:relative;display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;background:linear-gradient(90deg,#df6850,#deaa43,#55a676,#468dd0,#8960bf) 0 0/100% 6px no-repeat;font-size:13px;font-weight:600;color:#ffffffc7}
+@media(max-width:640px) {
+  .guide-scale {margin-top:12px;font-size:11px}
+  .guide-scale b {font-size:11px;padding:0 6px}
+}
+@media(max-height:500px) {
+  .guide-scale {margin-top:7px;padding-top:10px;font-size:11px;line-height:1.2}
+  .guide-scale b {padding:0 7px;font-size:10.5px;line-height:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .guide-scale b {transition:none}
+}
+
+/* Satin surfaces, high-contrast readouts and a red selection index. */
+.calculator {
+  --signal:#d5001c;--panel:#f2f3f5;--metal:#e6e7ea;
+  color-scheme:light;background:var(--bg);border:1px solid var(--line);
+  border-radius:20px;box-shadow:0 22px 80px #0004;padding:20px
+}
+[data-theme=dark] .calculator {--signal:#ff4254;--panel:#101114;--metal:#292a2e;color-scheme:dark;background:#1b1c1f}
+.calculator form {background:inherit;font-size:23px}
+#calculator-title {display:flex;gap:10px;align-items:center;font-weight:600;letter-spacing:-.05em}
+#calculator-title::before {content:"";width:4px;height:21px;background:var(--signal);transform:skew(-13deg)}
+.calculator form button {background:var(--panel)}
+.calculator .mix-controls input {background:var(--panel);border:1px solid var(--line);border-radius:7px;min-height:44px}
+/* Preset dilutions: rows with the product photo, in place of the browser's own list */
+.recipe {position:relative;grid-column:1/-1}
+.recipe button {display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 14px 7px 8px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#mix-recipe {grid-template-columns:44px 1fr auto auto;border:1px solid var(--line);background:var(--panel)}
+#mix-recipe::after {content:"";width:8px;height:8px;margin:-5px 4px 0 0;border:solid;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s,margin .2s}
+#mix-recipe[aria-expanded=true]::after {rotate:225deg;margin-top:5px}
+.recipe i {display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:white;color:#14161c;font:600 15px/1 inherit;font-style:normal}
+.recipe img {width:100%;height:100%;padding:4px;object-fit:contain}
+.recipe span {min-width:0;font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.recipe small {display:block;font-size:13px;font-weight:400;letter-spacing:0}
+.recipe em {font-style:normal;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+#mix-recipes {position:absolute;inset:calc(100% + 6px) 0 auto;z-index:2;max-height:min(344px,52dvh);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+#mix-recipes button[aria-pressed=true] {background:var(--tint)}
+[data-theme=dark] #mix-recipes button[aria-pressed=true] {background:#ffffff1c}
+@media(hover:hover) {
+  #mix-recipes button:hover {background:var(--tint)}
+  [data-theme=dark] #mix-recipes button:hover {background:#ffffff1c}
+  #mix-recipe:hover {border-color:var(--accent)}
+}
+.calculator .mix-mode {background:var(--metal);border:0;border-radius:8px}
+.calculator .mix-mode button[aria-pressed=true] {background:var(--bg);color:var(--ink);box-shadow:0 1px 5px #0002}
+.calculator .mix-sizes button {position:relative;border-radius:8px;background:var(--bg);font-weight:500}
+.calculator .mix-sizes button[aria-pressed=true] {background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mix-sizes button[aria-pressed=true]::after {content:"";position:absolute;bottom:0;left:32%;right:32%;height:3px;background:#ee1734}
+.calculator .mix-sizes svg {stroke-width:1.6}
+.calculator .pour-scene {background:var(--panel);color:var(--ink);border-radius:12px;border:1px solid var(--line)}
+.calculator .pour-scene output span {font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.calculator .pour-scene output span b {color:var(--ink);text-transform:none;font-weight:600;letter-spacing:-.045em}
+.calculator .pour-scene button {background:var(--bg);border-color:var(--line);color:var(--ink)}
+.calculator .mix-bar {background:var(--metal);height:3px;margin-top:-3px}
+.calculator .mix-bar::before {background:var(--signal)}
+@media(max-width:440px) {
+  .calculator {padding:14px}
+  .calculator form {font-size:20px}
+  .calculator .pour-scene output span {font-size:10px}
 }

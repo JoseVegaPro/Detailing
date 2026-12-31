@@ -13,11 +13,13 @@
   document.documentElement.dataset.theme = theme;
   document.documentElement.classList.add('js');
 </script>
-<link rel="stylesheet" href="build.css?v=wash23">
+<link rel="stylesheet" href="build.css?v=wash37">
 
-<script defer src="build.js?v=wash23"></script>
-<script defer src="wash-fx.js?v=wash23"></script>
-<script defer src="wash.js?v=wash23" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="liquid.js?v=5"></script>
+<script defer src="build.js?v=wash37"></script>
+<script defer src="wash-fx.js?v=wash37"></script>
+<script defer src="wash.js?v=wash37" onerror="document.documentElement.classList.remove('js')"></script>
+<script defer src="care.js?v=4"></script>
 </head>
 <body class="interior-care" id="top">
 <a class="skip" href="#story-content">Skip to content</a>
@@ -39,11 +41,15 @@
         <b id="calculator-title">Dilution calculator</b>
         <button autofocus aria-label="Close calculator">×</button>
       </form>
-      <div class="mix-context" hidden>
-        <b></b>
-        <span></span>
-      </div>
       <div class="mix-controls">
+        <div class="recipe">
+          <button type="button" id="mix-recipe" aria-expanded="false" aria-controls="mix-recipes"></button>
+          <div id="mix-recipes" role="group" aria-label="Preset dilutions" hidden></div>
+        </div>
+        <div class="mix-mode" role="group" aria-label="What are you measuring?">
+          <button type="button" value="total">Finished mix</button>
+          <button type="button" value="water">Water only</button>
+        </div>
         <div class="mix-sizes" role="group" aria-label="Quick sizes">
           <button type="button" value="500">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 12h10v6l5 6v18H14V24l5-6Z M19 16h10M14 29h8m-8 5h5"/></svg>
@@ -59,21 +65,24 @@
           </button>
           <button type="button" value="10000">
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#use-bucket"/></svg>
-            10 L bucket
+            10 L
           </button>
         </div>
-        <label>Finished volume (mL)
+        <label><span id="mix-label">Finished mix (mL)</span>
           <input id="mix-volume" type="number" min="1" step="1" value="750" required inputmode="numeric">
         </label>
         <label>Product : water
           <span class="mix-ratio">1 : <input id="mix-ratio" aria-label="Parts water per part of product" type="number" min="0.01" step="any" value="15" required inputmode="decimal"></span>
         </label>
-        <output for="mix-volume mix-ratio" aria-live="polite">
-          <span>Product <b></b></span><span>Water <b></b></span>
-        </output>
+        <div class="pour-scene">
+          <output for="mix-volume mix-ratio" aria-live="polite">
+            <span>Product <b></b></span><span>Water <b></b></span>
+          </output>
+          <button type="button" aria-label="Replay pour">↻</button>
+        </div>
         <span class="mix-bar" aria-hidden="true"></span>
       </div>
-      <small>Choose a size or enter your own. For 1:15, use 1 part product to 15 parts water.</small>
+      <small class="mix-hint" aria-live="polite"></small>
     </dialog>
     <dialog class="coffee-panel" aria-label="Buy me a coffee">
       <form method="dialog"><button aria-label="Close">×</button></form>
@@ -94,7 +103,7 @@
         <div class="guide-top">
           <button type="button" class="guide-back" aria-label="Previous step">←</button>
           <ol class="guide-progress" aria-label="Wash progress"></ol>
-          <a href="#products" aria-label="Leave the guided wash">×</a>
+          <a href="#start" aria-label="Back to the start">×</a>
         </div>
         <div class="guide-card" hidden></div>
         <p class="guide-caption" role="status"></p>
@@ -102,8 +111,8 @@
       </div>
     </div>
     <div class="products-top">
-      <h1 id="route-title" tabindex="-1">My car care products</h1>
-      <a href="#start">← Guided wash</a>
+      <h1 id="route-title" tabindex="-1">Car care products</h1>
+      <a href="#start">Guided wash</a>
       <button type="button" class="calculator-launch" aria-haspopup="dialog" aria-controls="calculator" hidden>Dilution calculator</button>
     </div>
     <div class="products">
@@ -113,8 +122,8 @@
         <p><a href="https://www.koch-chemie.com/en/products/ultra_foam">Koch-Chemie Ultra Foam</a></p>
         <span>Everyday foam and hand wash</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="30" data-volume="1000" data-note="Foam cannon">Cannon 1:30</button>
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="300" data-volume="10000" data-note="Hand-wash bucket">Bucket 1:300</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Ultra Foam · Cannon" data-ratio="30" data-volume="1000" data-note="Foam cannon">Cannon 1:30</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Ultra Foam · Bucket" data-ratio="300" data-volume="10000" data-note="Hand-wash bucket">Bucket 1:300</button>
         </span>
       </div>
       <div class="product" data-product="green-star">
@@ -123,8 +132,8 @@
         <p><a href="https://www.koch-chemie.com/pdf/datasheet/Green_Star_en.pdf">Koch-Chemie Green Star</a></p>
         <span>Wheels, tires and greasy film</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="15" data-volume="750" data-note="Wheels, tires and door jambs">Wheels 1:15</button>
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="30" data-volume="1000" data-note="Alkaline pre-wash">Pre-wash 1:30</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Green Star · Wheels" data-ratio="15" data-volume="750" data-note="Wheels, tires and door jambs">Wheels 1:15</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Green Star · Pre-wash" data-ratio="30" data-volume="1000" data-note="Alkaline pre-wash">Pre-wash 1:30</button>
         </span>
       </div>
       <div class="product" data-product="minerals">
@@ -133,7 +142,7 @@
         <p><a href="https://www.koch-chemie.com/us/products/reactivation_shampoo">Koch-Chemie Reactivation Shampoo</a></p>
         <span>Water rings and mineral haze</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="200" data-volume="1000" data-note="Acidic pre-wash">Mix 1:200</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Reactivation · Pre-wash" data-ratio="200" data-volume="1000" data-note="Acidic pre-wash">Mix 1:200</button>
         </span>
       </div>
       <div class="product" data-product="rinseless">
@@ -141,7 +150,7 @@
         <p><a href="https://arinomama.co.jp/products/no-rinse-wash-shine?variant=48729434751284">Optimum No Rinse Wash &amp; Shine V6</a></p>
         <span>Rinseless wash for light dust</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="266.67" data-volume="8030" data-note="Rinseless bucket wash">30 mL + 8 L</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="ONR V6 · Bucket" data-ratio="266.67" data-volume="8030" data-note="Rinseless bucket wash">30 mL + 8 L</button>
         </span>
       </div>
       <div class="product" data-product="iron">
@@ -158,11 +167,11 @@
         <p><a href="https://www.koch-chemie.com/pdf/datasheet/Hydro_Foam_Sealant_S003_en.pdf">Koch-Chemie Hydro Foam Sealant S0.03</a></p>
         <span>Refreshes water beading</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="50" data-volume="1000" data-note="Foam cannon">Cannon 1:50</button>
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="100" data-volume="1000" data-note="Pump sprayer">Sprayer 1:100</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="S0.03 · Cannon" data-ratio="50" data-volume="1000" data-note="Foam cannon">Cannon 1:50</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="S0.03 · Sprayer" data-ratio="100" data-volume="1000" data-note="Pump sprayer">Sprayer 1:100</button>
         </span>
       </div>
-      <div class="product">
+      <div class="product" data-product="ceramic">
         <img class="care-product" src="assets/ceramic-8-year.png" alt="" width="320" height="320" loading="lazy">
         <p>CLEAN by Pan 8-Year Ceramic Coating</p>
         <span>Long-term paint protection</span>
@@ -184,7 +193,7 @@
         <p>COLOURLOCK Pol Star</p>
         <span>Smudges, Race-Tex, fabric and carpet</span>
         <span class="product-mixes">
-          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-ratio="20" data-volume="500" data-note="Light interior cleaning">Mix 1:20</button>
+          <button type="button" hidden aria-haspopup="dialog" class="mix-open" aria-controls="calculator" data-label="Pol Star · Interior" data-ratio="20" data-volume="500" data-note="Light interior cleaning">Mix 1:20</button>
         </span>
       </div>
       <div class="product">
@@ -193,6 +202,7 @@
         <span>Pressure washer</span>
       </div>
     </div>
+    <button class="float-mix" hidden aria-label="Open dilution calculator">Mix</button>
   </section>
 </main>
 <footer class="end"><a href="index.html">My 911</a><span>Made with <span role="img" aria-label="love">❤️</span> by Jose Vega</span><a href="#top">Back to top ↑</a></footer>

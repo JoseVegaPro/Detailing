@@ -120,7 +120,7 @@
   const coffeePanel = route.querySelector('.coffee-panel');
   coffeePanel.onclick = e => { if (e.target === coffeePanel) coffeePanel.close(); };
   const answers = {};
-  const used = new Set();
+  const used = new Map();
   let step = null;
   const setZoom = value => {
     zoom = value;
@@ -258,7 +258,7 @@
         const option = button(text, 'glass-button', e => {
           answers[current.key] = value;
           // A finger can't hover, so show the pH move before going on.
-          if (does && e.pointerType === 'touch' && !still.matches) {
+          if (does && e.pointerType === 'touch') {
             showPh(products, does);
             setTimeout(() => { if (step === current) move(1); }, 1100);
           } else move(1);
@@ -278,7 +278,7 @@
     } else if (step.id === 'wash-done') {
       if (used.size) {
         const kit = el('ul', 'guide-kit');
-        const products = new Map([...used].map(name => [productInfo(name).name, productInfo(name)]));
+        const products = new Map([...new Set(used.values())].map(name => [productInfo(name).name, productInfo(name)]));
         for (const info of products.values()) {
           const item = el('li'), photo = new Image();
           photo.src = info.photo;
@@ -318,7 +318,7 @@
       marker.classList.toggle('on', !!ph);
       if (!ph) return;
       marker.textContent = products.length > 1 ? `${index + 1} · pH ${+ph}` : `pH ${+ph}`;
-      marker.style.left = ph / 14 * 100 + '%';
+      marker.style.left = 'clamp(42px, ' + ph / 14 * 100 + '%, 100% - 42px)';
     });
     const line = guideCard.querySelector('p');
     line.style.minHeight ||= line.offsetHeight + 'px'; // keep the buttons still under the pointer
@@ -326,10 +326,10 @@
   }
   const area = () => views[view].area || views[view].photo;
   const amounts = ({volume, ratio}) => {
-    const product = volume / (ratio + 1);
-    return {product: Math.round(product), water: Math.round(volume - product)};
+    const product = Math.round(volume / (ratio + 1)); // whole mL, so it can be measured by hand
+    return {product, water: volume - product};
   };
-  const measure = ml => ml >= 2000 || ml === 1000 ? `${+(ml / 1000).toFixed(1)} L` : `${ml} mL`;
+  const measure = ml => ml % 1000 === 0 ? `${+(ml / 1000).toFixed(1)} L` : `${ml} mL`;
   const vessel = ({tool, tint}) => `<svg class="vessel" viewBox="0 0 120 150" aria-hidden="true" style="--tint:${tint}">
     <clipPath id="vessel-shape"><path d="${vessels[tool][0]}"/></clipPath>
     <g class="vessel-body"><path class="vessel-glass" d="${vessels[tool][0]}"/>
@@ -342,6 +342,7 @@
   function mixer() {
     const current = step, {product, water} = amounts(step.mix);
     const tile = guideCard.querySelector('.guide-product');
+    const liquid = window.liquidView?.(tile, step.mix.tint, step.mix.ratio);
     const note = guideCard.querySelector('p');
     note.setAttribute('aria-live', 'polite');
     note.textContent = `${measure(step.mix.volume)} ${step.mix.name} · 1:${Math.round(step.mix.ratio)}`;
@@ -358,6 +359,7 @@
       const [, state, said, time] = moves[index++];
       const next = moves[index]?.[0] || current.action;
       tile.dataset.mix = state;
+      liquid?.play(state);
       const ready = () => {
         busy = false;
         main.classList.remove('waiting');
@@ -391,7 +393,7 @@
     guide.classList.remove('washing');
     caption.textContent = '';
     if (!finished || step !== current) return;
-    if (current.product) used.add(current.product);
+    if (current.product) used.set(current, current.product);
     move(1);
   }
   // A new photo arrived without a new step (day/night): keep the effects where they are.
@@ -402,6 +404,9 @@
   function openStep(next, initial) {
     const from = view, isStart = next.id === 'start';
     fx.stop();
+    for (const completed of used.keys()) {
+      if (steps.indexOf(completed) >= steps.indexOf(next)) used.delete(completed);
+    }
     step = next;
     view = next.view;
     if (isStart) {
@@ -415,6 +420,8 @@
     guide.classList.remove('washing');
     guide.querySelector('.guide-start').hidden = !isStart;
     guide.querySelector('.guide-top').hidden = isStart;
+    // On the first step, back would only repeat what × does.
+    guide.querySelector('.guide-back').hidden = steps.indexOf(next) <= 1;
     guide.querySelector('.guide-progress').hidden = next.id === 'wash-done';
     guideCard.hidden = true;
     guide.querySelectorAll('.guide-progress li').forEach((item, index) => {
@@ -453,7 +460,7 @@
   guide.querySelector('.guide-hurry').onclick = () => {
     const current = step;
     fx.stop();
-    if (current.product) used.add(current.product);
+    if (current.product) used.set(current, current.product);
     move(1);
   };
   guide.querySelector('.guide-mix').onclick = () => route.querySelector('.calculator-launch').click();

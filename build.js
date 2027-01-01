@@ -160,8 +160,7 @@
     for (const item of recipes) {
       item.button.hidden = false;
       item.button.addEventListener('click', () => {
-        // Guided wash supplies the current step's values on click.
-        chooseRecipe({...item, ...item.button.dataset});
+        chooseRecipe(item);
         calculator.showModal();
         replay();
       });

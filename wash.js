@@ -154,11 +154,11 @@
     // 3pH: alkaline, then acidic, then the everyday wash. Only what the paint needs.
     {id: 'wash-paint-check', stage: 1, view: 'guide-front', marks: ['dust'], title: 'What’s on the paint?', tip: 'Match the pH to the dirt. Do the full 3pH wash every 2–3 months, if needed.', scale: true,
       key: 'paint', options: [
-        ['Greasy film', 'film', ['film'], 'Alkaline', ['green-star'], 'Green Star breaks down grease and road film.'],
-        ['Pale water rings', 'rings', ['rings'], 'Acidic', ['minerals'], 'Reactivation Shampoo dissolves mineral rings.'],
-        ['Both', 'both', ['film', 'rings'], 'Alkaline, then acidic', ['green-star', 'minerals'], 'Green Star cuts the grease, then Reactivation dissolves the rings.'],
-        ['Everyday dirt', 'dirt', ['dust'], 'Straight to foam', ['foam'], 'Ultra Foam gently loosens everyday dirt.'],
-        ['Just light dust', 'light', [], 'Rinseless', [], 'No Rinse lifts light dust without a hose.']]},
+        ['Greasy film', 'film', ['film'], 'Alkaline', ['green-star'], 'Green Star breaks down grease and road film.', {spot: 'A dull, slick layer that plain water won’t rinse off. Look behind the wheels and low on the doors.', use: 'Green Star also cleans wheels, tires and door jambs.', photos: ['green-star']}],
+        ['Pale water rings', 'rings', ['rings'], 'Acidic', ['minerals'], 'Reactivation Shampoo dissolves mineral rings.', {spot: 'Chalky circles left where water dried. Sprinklers, rain and hard tap water leave them.', use: 'Reactivation is for mineral marks, not every wash.', photos: ['minerals']}],
+        ['Both', 'both', ['film', 'rings'], 'Alkaline, then acidic', ['green-star', 'minerals'], 'Green Star cuts the grease, then Reactivation dissolves the rings.', {spot: 'Slick film down low and chalky rings up top.', use: 'This is the full 3pH wash: alkaline, acidic, then your usual soap.', photos: ['green-star', 'minerals', 'foam']}],
+        ['Everyday dirt', 'dirt', ['dust'], 'Straight to foam', ['foam'], 'Ultra Foam gently loosens everyday dirt.', {spot: 'Normal grime from driving. No slick film, no rings.', use: 'Ultra Foam does both jobs: foam first, then the mitt.', photos: ['foam']}],
+        ['Just light dust', 'light', [], 'Rinseless', [], 'No Rinse lifts light dust without a hose.', {spot: 'A thin, dry layer. If it feels gritty or muddy, pick Everyday dirt.', use: 'No Rinse also works as a quick detailer and window cleaner.', photos: ['rinseless']}]]},
     {id: 'wash-film', stage: 1, view: 'guide-rear', marks: ['film'], when: onPaint('film', 'both'), title: 'Alkaline lifts grease.',
       product: 'green-star', short: 'Green Star', mix: mixes.film, tip: 'Cool panels only. Rinse before it dries.', action: 'Foam it on', effect: 'foam'},
     {id: 'wash-minerals', stage: 1, view: 'guide-nose', marks: ['rings'], when: onPaint('rings', 'both'), title: 'Acidic melts minerals.',
@@ -180,14 +180,16 @@
 
     {id: 'wash-cabin-check', stage: 4, view: 'guide-seats', marks: ['dust'], title: 'Do the cabin too?',
       key: 'cabin', options: [['Yes', true], ['No, I’m done', false]]},
-    {id: 'wash-leather', stage: 4, view: 'guide-seats', marks: ['dust'], when: () => answers.cabin, title: 'Seats first.',
+    {id: 'wash-floor', stage: 4, view: 'guide-floor', marks: ['crumbs'], when: () => answers.cabin, title: 'Carpets first.',
+      product: 'fabric', short: 'Pol Star', mix: mixes.fabric, tip: 'Vacuum first. Brush it in, then blot dry.', action: 'Clean the carpets', effect: 'wipe'},
+    {id: 'wash-leather', stage: 4, view: 'guide-seats', marks: ['dust'], when: () => answers.cabin, title: 'Now the seats.',
       product: 'leather', tip: 'Clean, then protect once dry.', action: 'Clean the seats', effect: 'wipe'},
     {id: 'wash-trim', stage: 4, view: 'guide-trim', marks: ['smudges'], when: () => answers.cabin, title: 'Smudges? Pol Star.',
-      product: 'fabric', short: 'Pol Star', mix: mixes.fabric, tip: 'Spray the cloth, not the car. Skip the screens.', action: 'Wipe the smudges', effect: 'wipe'},
+      product: 'fabric', short: 'Pol Star', tip: 'Spray the cloth, not the car. Skip the screens.', action: 'Wipe the smudges', effect: 'wipe',
+      // Already mixed for the carpets, unless that step was skipped.
+      get mix() { return [...used.keys()].some(done => done.id === 'wash-floor') ? undefined : mixes.fabric; }},
     {id: 'wash-back', stage: 4, view: 'guide-back', marks: ['smudges'], when: () => answers.cabin, title: 'Same bottle, back seats.',
       product: 'fabric', tip: 'Leather, Race-Tex and fabric.', action: 'Wipe the back', effect: 'wipe'},
-    {id: 'wash-floor', stage: 4, view: 'guide-floor', marks: ['crumbs'], when: () => answers.cabin, title: 'Finish with the mats.',
-      product: 'fabric', tip: 'Brush it in, then blot dry.', action: 'Clean the mats', effect: 'wipe'},
     {id: 'wash-done', stage: 5, view: 'guide-side', marks: [], title: 'Spotless.',
       tip: 'I hope this guide has demystified how to detail your car! God bless!'}
   ];
@@ -253,7 +255,7 @@
     }
     const actions = el('div', 'guide-actions');
     if (step.options) {
-      for (const [text, value, marks, note, products, does] of step.options) {
+      for (const [text, value, marks, note, products, does, help] of step.options) {
         const current = step;
         const option = button(text, 'glass-button', e => {
           answers[current.key] = value;
@@ -264,16 +266,16 @@
           } else move(1);
         });
         if (note) option.append(el('small', '', note));
+        // Show what each answer looks like on the car.
+        const preview = () => {
+          fx.show(area(), marks);
+          if (does) showPh(products, does);
+        };
         if (marks) {
-          // Show what each answer looks like on the car.
-          const preview = () => {
-            fx.show(area(), marks);
-            if (does) showPh(products, does);
-          };
           option.addEventListener('pointerenter', preview);
           option.addEventListener('focus', preview);
         }
-        actions.append(option);
+        actions.append(help ? explained(option, text, help, preview) : option);
       }
     } else if (step.id === 'wash-done') {
       if (used.size) {
@@ -306,10 +308,52 @@
         button('Browse products', 'glass-button', () => { location.hash = 'products'; }));
     } else {
       actions.append(step.mix ? mixer() : button(step.action, 'solid-button', wash));
-      if (step.mix) actions.append(button('Calculator', 'glass-button', openMix));
       actions.append(button('Skip', 'plain-button', () => move(1)));
     }
     guideCard.append(actions);
+  }
+  // A puzzled face beside an answer. Tap it for an explanation, and it gets it: aha!
+  function explained(option, text, {spot, use, photos}, preview) {
+    const row = el('div', 'ask-row'), face = button('', 'ask-face', () => {
+      const open = face.getAttribute('aria-expanded') !== 'true';
+      const actions = row.parentElement;
+      if (open) {
+        face.classList.add('aha');
+        preview();
+      }
+      // The other answers step aside. Hold the card's size so it doesn't jump.
+      actions.style.minHeight = open ? actions.offsetHeight + 'px' : '';
+      for (const other of actions.children) other.hidden = open && other !== row;
+      face.setAttribute('aria-expanded', open);
+      panel.hidden = !open;
+      guideCard.scrollTop = 0;
+      frame();
+    });
+    const panel = el('div', 'ask-help'), pictures = el('span');
+    face.setAttribute('aria-label', `What is “${text}”?`);
+    face.setAttribute('aria-expanded', 'false');
+    face.innerHTML = `<svg viewBox="4 5 40 40" aria-hidden="true">
+      <path class="rays" d="M24 5V1M10.5 10.5 7.6 7.6M37.5 10.5l2.9-2.9M5 24H1M43 24h4"/>
+      <circle class="head" cx="24" cy="25" r="14.5"/>
+      <g class="puzzled"><path d="M16 18.2q2.6-1.6 5-.4M27 15.6q3-1.8 5.6.6"/><circle cx="19" cy="23" r="1.3"/><circle cx="29.5" cy="22.4" r="1.3"/><path d="M18.5 32q2.6-3 5.4-1.2t5.6-1.6"/></g>
+      <g class="happy"><path d="M16 23.4q2.6-3.6 5.2 0M26.8 23.4q2.6-3.6 5.2 0M16.5 28.4q7.5 9 15 0Z"/></g></svg>`;
+    panel.id = `help-${step.options.findIndex(item => item[0] === text)}`;
+    panel.hidden = true;
+    face.setAttribute('aria-controls', panel.id);
+    for (const name of photos) {
+      const photo = new Image();
+      photo.src = productInfo(name).photo;
+      photo.alt = productInfo(name).name;
+      pictures.append(photo);
+    }
+    const words = el('div');
+    words.append(el('p', '', spot), el('p', '', use));
+    panel.append(pictures, words, button('See all options', 'plain-button', () => {
+      face.click();
+      face.focus({preventScroll: true});
+    }));
+    row.append(option, face, panel);
+    return row;
   }
   // Slide the pH markers to the products an answer leads to, and say what they do.
   function showPh(products, does) {
@@ -373,16 +417,6 @@
     });
     return main;
   }
-  // Open the calculator with this step's mix, to work out another bottle size.
-  function openMix() {
-    const source = productInfo(step.product).mix, before = {...source.dataset};
-    Object.assign(source.dataset, {ratio: step.mix.ratio, volume: step.mix.volume, note: `Guided wash · ${step.mix.name}`});
-    source.click();
-    for (const key of ['ratio', 'volume', 'note']) {
-      if (key in before) source.dataset[key] = before[key];
-      else delete source.dataset[key];
-    }
-  }
   async function wash() {
     const current = step;
     guideCard.hidden = true;
@@ -413,6 +447,8 @@
       used.clear();
       for (const key of Object.keys(answers)) delete answers[key];
     }
+    // Refreshing or opening a cabin step directly keeps the rest of the cabin.
+    if (next.stage === 4 && next.key !== 'cabin') answers.cabin = true;
     setZoom(1);
     focus = {x: views[view].x, y: views[view].y};
     route.dataset.view = 'guide';

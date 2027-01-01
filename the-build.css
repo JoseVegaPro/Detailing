@@ -36,14 +36,23 @@
 .spec li button[aria-pressed=true] span {color:var(--accent);translate:8px 0}
 
 .about {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6vw;align-items:center;padding:clamp(56px,8vw,120px) 8vw 0}
+.about figure {margin:0}
 .about img {display:block;width:100%;height:auto}
+.about figcaption {margin-top:10px;font-size:14px;color:var(--muted)}
 .about h2 {margin:10px 0 18px}
 .about p:not(.label) {max-width:44ch;font-size:18px;line-height:1.6;color:var(--muted)}
+.about p+p {margin-top:14px}
+.games {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.games figure {order:1}
+.track {padding-bottom:clamp(56px,8vw,120px);grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,48px)}
+.track p:not(.label) {max-width:60ch}
+.track-photos {display:grid;grid-template-columns:16fr 9fr 16fr;gap:clamp(8px,1.2vw,18px)}
 .about a {display:inline-block;margin-top:24px;padding:8px 0;color:var(--accent);border-bottom:1px solid}
 
 /* Glass over the big photos. Smaller screens keep the text below, so the car stays clear. */
 @media(min-width:761px) and (min-height:501px) {
   .about {padding-bottom:clamp(56px,8vw,120px)}
+  .about+.about {padding-top:0}
   .chapter {display:grid;grid-template-columns:minmax(0,1fr)}
   .chapter>.plate,.chapter>.caption,.chapter>.figures {grid-area:1/1}
   .chapter>.caption,.chapter>.figures {z-index:1;border:1px solid #ffffff4a;border-radius:28px;background:linear-gradient(145deg,#ffffff2e,#ffffff0d 45%),#14161c94;backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff66,var(--shadow);color:white;pointer-events:none}
@@ -71,6 +80,9 @@
   #interior>.plate img,#driving>.plate img {aspect-ratio:4/3}
   .duo {grid-template-columns:1fr;gap:32px}
   .about {grid-template-columns:1fr;gap:28px}
+  .games figure {order:0}
+  .track-photos {grid-template-columns:9fr 16fr}
+  .track-photos :first-child {grid-column:1/-1}
   .spec {display:block;padding-inline:0}
   .spec-photo {top:0;z-index:2;background:var(--bg);transition:top .35s}
   body:has(.mast.scrolled:not(.away)) .spec-photo {top:var(--bar)}

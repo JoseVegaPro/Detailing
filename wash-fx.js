@@ -275,7 +275,7 @@
             say(effect.dry ? words.wipe : 'Rinse');
             this.sweep((time - effect.apply - effect.wait) / effect.rinse, step, effect.dry);
           } else {
-            say('Clean');
+            say('done');
             this.wipeClean(this.foamC);
             this.wipeClean(this.grimeC);
             this.glint = clamp((time - total + shine) / shine);

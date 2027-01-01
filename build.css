@@ -244,7 +244,10 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .guide-actions .glass-button {flex:1 1 auto}
 .asks .guide-actions {flex-direction:column}
 .asks .glass-button {min-height:56px;text-align:left;font-size:18px}
-.guide-actions .plain-button {flex:1 0 100%}
+.guide-actions:has(.guide-skip) {flex-wrap:nowrap}
+.guide-actions:has(.guide-skip) .solid-button {flex:1 1 0;min-width:0;padding-inline:12px}
+.guide-actions .guide-skip {display:grid;place-items:center;flex:none;width:54px;min-height:54px;padding:0;border-radius:50%}
+.guide-skip svg {width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 .ask-row {display:grid;grid-template-columns:1fr 48px;align-items:center;gap:0 6px}
 .ask-face {display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:#ffffffb8;cursor:pointer}
 .ask-face svg {width:42px;height:42px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -316,7 +319,9 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
 .asks .glass-button:has(small) {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding-block:8px}
 .asks .glass-button small {font-size:13px;font-weight:500;color:#ffffffc7;text-align:right}
 .mixes .guide-product {grid-template:100%/repeat(2,minmax(0,1fr));padding:0 6%;overflow:hidden}
-.mixes .guide-product img {height:92%;max-width:none}
+/* Bottle photos have white backgrounds: blend them, and keep the beaker in front when they tip. */
+.mixes .guide-product img {height:92%;max-width:none;mix-blend-mode:multiply}
+.mixes .guide-product :is(canvas,.vessel) {position:relative;z-index:1}
 .vessel {height:86%;max-width:100%;overflow:visible}
 .vessel-glass {fill:#e9eef4}
 .vessel-line {fill:none;stroke:#2b303a;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
@@ -391,6 +396,8 @@ body:has(.route[data-view=guide]) .mast {background:color-mix(in srgb,var(--bg) 
   .guide-card:has(.guide-product) .guide-actions {grid-column:1/-1}
   .guide-actions {margin-top:10px;gap:6px}
   .guide-actions button,.asks .glass-button {min-height:44px;padding-block:8px;font-size:15px}
+  .guide-actions .guide-skip {width:48px;min-height:48px;padding:0}
+  .guide-actions:has(.guide-skip) .solid-button {min-height:48px}
   .guide-kit {margin-top:8px;gap:5px}
   .guide-card.mixes {display:grid;grid-template-columns:150px 1fr;max-height:calc(100% - var(--bar) - 24px)}
   .guide-card.mixes .guide-product {height:108px;margin:0}

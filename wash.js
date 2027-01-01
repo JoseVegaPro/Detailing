@@ -308,7 +308,11 @@
         button('Browse products', 'glass-button', () => { location.hash = 'products'; }));
     } else {
       actions.append(step.mix ? mixer() : button(step.action, 'solid-button', wash));
-      actions.append(button('Skip', 'plain-button', () => move(1)));
+      const skip = button('', 'glass-button guide-skip', () => move(1));
+      skip.setAttribute('aria-label', 'Skip this step');
+      skip.title = 'Skip';
+      skip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5v11l8-5.5ZM12.5 6.5v11l8-5.5Z"/></svg>';
+      actions.append(skip);
     }
     guideCard.append(actions);
   }
@@ -423,7 +427,10 @@
     guide.classList.add('washing');
     frame();
     guide.querySelector('.guide-hurry').focus({preventScroll: true});
-    const finished = await fx.play(current.effect, word => { caption.textContent = word; });
+    const finished = await fx.play(current.effect, word => {
+      const list = visibleSteps(), last = list[list.indexOf(current) + 1]?.id === 'wash-done';
+      caption.textContent = word !== 'done' ? word : last ? 'All done' : 'Next';
+    });
     guide.classList.remove('washing');
     caption.textContent = '';
     if (!finished || step !== current) return;

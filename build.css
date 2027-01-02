@@ -51,13 +51,9 @@ body:not(.book) .mast,.mast.scrolled {background:color-mix(in srgb,var(--bg) 93%
 .cover picture {mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 [data-theme=dark] .cover .plate {mask-image:linear-gradient(transparent,#000 21%,#000 83%,transparent)}
 [data-theme=dark] .cover picture {mask-image:linear-gradient(90deg,transparent,#000 14%,#000 87%,transparent)}
-.folio {position:absolute;inset:auto var(--edge) 4svh; font-size:14px}
-.folio>span,.folio a {display:flex;align-items:center;gap:10px}
-.folio a {position:absolute;left:50%;transform:translateX(-50%);padding:8px}
+.folio {position:absolute;inset:auto var(--edge) 3svh;justify-content:center;font-size:14px}
+.folio a {display:flex;align-items:center;gap:10px;padding:10px 14px}
 .folio a span {font-size:21px}
-.folio b {width:16px;height:16px;border-radius:50%;border:1px solid #78787855}
-.paint {background:linear-gradient(130deg,#fff,#bbbfc7)}
-.hide {background:#a56843}
 .lead,.pair,.close {padding:clamp(36px,5vw,80px) 8vw}
 .lead .label {margin-bottom:14px}
 .book h2 {font-size:clamp(42px,6.8vw,110px)}
@@ -95,8 +91,7 @@ body:has(dialog[open]) {overflow:hidden}
   .cover h1 {font-size:11.8vw}
   .cover .plate {width:111vw;margin-top:4svh}
   .cover {padding-bottom:18svh}
-  .folio {font-size:12px;bottom:12svh;justify-content:center;gap:6vw}
-  .folio a {top:4svh}
+  .folio {font-size:14px;bottom:7svh}
   .label {font-size:10px}
   .pair {grid-template-columns:1fr;gap:26px}
   .book h2 {font-size:10.7vw}
@@ -125,8 +120,7 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:760px) and (orientation:landscape){
   .cover .plate {width:105svh;margin-top:0}
   .cover h1 {font-size:11svh}
-  .folio {bottom:6svh;justify-content:space-between}
-  .folio a {top:auto}
+  .folio {bottom:3svh}
 }
 
 /* Car care */

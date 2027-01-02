@@ -37,6 +37,18 @@
     observer.observe(el);
   }
 })();
+/* The Build: the ending plays once a third of the car is on screen. */
+(() => {
+  const end = document.querySelector('.dream');
+  if (!end || !('IntersectionObserver' in window)) return;
+  end.classList.add('asleep');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    end.classList.remove('asleep');
+    observer.disconnect();
+  }, {threshold: .35});
+  end.querySelectorAll('.leaving').forEach(scene => observer.observe(scene));
+})();
 /* The Build: the carousels. Without this it is still a row you can swipe. */
 document.querySelectorAll('.reel').forEach(reel => {
   const strip = reel.querySelector('.reel-strip');
@@ -128,4 +140,18 @@ document.querySelectorAll('.reel').forEach(reel => {
   Promise.all([read, loaded]).then(reveal, reveal);
   for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown']) addEventListener(type, reveal, {once: true, passive: true});
   addEventListener('scroll', () => { if (scrollY > 40) reveal(); }, {passive: true});
+})();
+/* About: pay without leaving the page. The link still works for opening a new tab. */
+(() => {
+  const link = document.querySelector('.thanks .coffee');
+  const panel = document.querySelector('.coffee-panel');
+  if (!link || !panel?.showModal) return;
+  const frame = panel.querySelector('iframe');
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    if (!frame.src) frame.src = frame.dataset.src;
+    panel.showModal();
+  });
+  panel.addEventListener('click', event => { if (event.target === panel) panel.close(); });
 })();

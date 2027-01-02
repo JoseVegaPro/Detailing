@@ -68,6 +68,13 @@
   .chapter>.figures dd small {font-size:max(.26em,13px);margin-left:-.1em}
 }
 
+/* Phones and tablets: the cover runs on behind Safari's floating toolbar and fades out below the screen.
+   A border adds the height without moving anything inside the cover. */
+@media(hover:none) {
+  :root:not([data-theme=dark]) {--cover:linear-gradient(#dedfe4 40svh,#eeeff2 85svh,#eeeff2 calc(100% - 90px),#fff)}
+  .cover {border-bottom:calc(100lvh - 100svh + 160px) solid transparent;min-height:calc(100lvh + 160px);background-origin:border-box}
+  #about {padding-top:16px}
+}
 @media(hover:hover) {
   .spec li button:hover span {color:var(--accent)}
 }

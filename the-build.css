@@ -102,7 +102,7 @@
 .reel-dots button[aria-current]::before {width:30px;opacity:1}
 .playing .reel-dots button[aria-current]::before {opacity:.35}
 .playing .reel-dots button[aria-current]::after {content:"";width:30px;height:8px;border-radius:4px;background:var(--ink);animation:fill 5s linear both}
-.playing.waiting .reel-dots button::after {animation-play-state:paused}
+.playing.holding .reel-dots button::after {animation-play-state:paused}
 .reel-dots button::before,.reel-dots button::after {grid-area:1/1}
 @keyframes fill {from {clip-path:inset(0 100% 0 0 round 4px)} to {clip-path:inset(0 round 4px)}}
 .reel-nav .pause {width:44px;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,transparent)}

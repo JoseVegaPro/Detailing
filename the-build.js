@@ -117,7 +117,7 @@ document.querySelectorAll('.reel').forEach(reel => {
   const waits = new Set(['away']);
   const wait = (why, on) => {
     waits[on ? 'add' : 'delete'](why);
-    reel.classList.toggle('waiting', waits.size > 0);
+    reel.classList.toggle('holding', waits.size > 0);
   };
   wait('away', true);
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => wait('away', !entry.isIntersecting), {threshold: .6}).observe(strip);

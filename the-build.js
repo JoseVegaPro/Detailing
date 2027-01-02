@@ -37,17 +37,6 @@
     observer.observe(el);
   }
 })();
-/* The Build: the blueprint draws itself once half of it is on screen. */
-(() => {
-  const sheet = document.querySelector('.blueprint');
-  if (!sheet || !('IntersectionObserver' in window)) return;
-  sheet.classList.add('undrawn');
-  new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-    sheet.classList.remove('undrawn');
-    observer.disconnect();
-  }, {threshold: .5}).observe(sheet);
-})();
 /* The Build: the carousels. Without this it is still a row you can swipe. */
 document.querySelectorAll('.reel').forEach(reel => {
   const strip = reel.querySelector('.reel-strip');

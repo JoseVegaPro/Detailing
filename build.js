@@ -274,8 +274,7 @@
   function restoreLink() {
     const id = location.hash.slice(1);
     if (!id) return;
-    const alias = /^(paint|courtyard|studio|exterior)/.test(id) ? 'exterior' :
-      /^(cabin|interior|driving)/.test(id) ? 'interior' : 'care-overview';
+    const alias = /^(paint|courtyard|studio|exterior|cabin|interior|driving|mine)/.test(id) ? 'spec' : 'care-overview';
     const target = document.getElementById(id);
     if (!target && document.body.classList.contains('book')) {
       document.getElementById(alias)?.scrollIntoView();

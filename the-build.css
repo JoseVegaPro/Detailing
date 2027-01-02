@@ -32,33 +32,35 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
 .caption {display:flex;justify-content:space-between;align-items:end;gap:20px 6vw;padding:clamp(24px,2.6vw,40px) 8vw 0}
 .caption .label {margin-bottom:10px}
 .caption>p {max-width:34ch;color:var(--muted);text-align:right}
-.duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4vw;padding:clamp(48px,6vw,96px) 8vw 0}
 .chapter {padding-bottom:clamp(80px,11vw,176px)}
 .book figcaption {color:var(--muted)}
 
-/* Blueprint: the car from above opens the specification. */
-.blueprint {padding-bottom:clamp(64px,9vw,140px)}
+/* The big section titles. */
 .book .opener {margin:0 0 clamp(28px,4vw,64px);text-align:center;font-size:clamp(44px,7.2vw,124px);font-weight:600;letter-spacing:-.055em;line-height:1}
-.blueprint svg {display:block;width:min(64vw,1100px);margin:0 auto;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
-.blueprint :is(path,line,circle,ellipse,polyline,polygon,rect) {vector-effect:non-scaling-stroke}
-.blueprint .heavy {stroke-width:1.3px}
-.blueprint .fine {stroke-width:.7px;opacity:.7}
 
-/* As configured: the best options as one wall of tiles, the full list behind the last one. */
+/* My Specification: the best options as one wall of tiles, the full list behind the last one. */
 .spec {padding:0 8vw clamp(88px,12vw,190px)}
-.spec>h2 {margin-bottom:clamp(20px,2.6vw,40px);text-align:center}
-.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,17.5vw,330px);grid-auto-flow:dense;gap:clamp(10px,1.2vw,18px);margin:0;padding:0;list-style:none}
-.tile {position:relative;overflow:hidden;border-radius:clamp(18px,1.9vw,28px);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,11.4vw,215px);grid-auto-flow:dense;gap:clamp(10px,.95vw,16px);width:min(100%,clamp(880px,66vw,1240px));margin:0 auto;padding:0;list-style:none}
+.tile {position:relative;overflow:hidden;border-radius:clamp(16px,1.5vw,24px);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
 .tile.wide {grid-column:span 2}
 .tile.big {grid-area:span 2/span 2}
 .tile>* {display:block;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .tile picture,.tile img {width:100%;height:100%;object-fit:cover}
-.tile-text {position:absolute;inset:auto 0 0;display:grid;gap:3px;padding:clamp(40px,4vw,64px) clamp(14px,1.5vw,24px) clamp(13px,1.4vw,22px);background:linear-gradient(#0000,#000000b8);color:white;font-size:clamp(13px,1.05vw,16px);line-height:1.3}
-.tile-text strong {font-size:clamp(17px,1.6vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.tile.big strong {font-size:clamp(26px,2.9vw,48px);letter-spacing:-.045em}
-.tile.light .tile-text {inset:0 0 auto;padding-block:clamp(13px,1.4vw,22px) 32px;background:linear-gradient(#e9eaeee6,#e9eaee00);color:#17181b}
+.tile-text {position:absolute;inset:auto 0 0;display:grid;gap:3px;padding:clamp(34px,3vw,52px) clamp(14px,1.2vw,20px) clamp(12px,1.05vw,18px);background:linear-gradient(#0000,#000000b8);color:white;font-size:clamp(13px,.9vw,15px);line-height:1.3}
+.tile-text strong {font-size:clamp(16px,1.25vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.tile.big strong {font-size:clamp(24px,2.2vw,38px);letter-spacing:-.045em}
+.tile.light .tile-text {inset:0 0 auto;padding-block:clamp(12px,1.05vw,18px) 24px;background:linear-gradient(#e9eaeee6,#e9eaee00);color:#17181b}
+/* A whole car is shown whole: the photo keeps its shape and fades into a tile of its own colour. */
+.tile.whole picture {position:absolute;inset:auto 0 0;height:auto;mask-image:linear-gradient(transparent,#000 22%)}
+.tile.whole img {display:block;height:auto}
+.tile.whole {background:#dedfe4}
+.tile.whole.big picture {bottom:5%;mask-image:linear-gradient(transparent,#000 12%,#000 93%,transparent)}
+.tile.whole.big {background:linear-gradient(#dedfe4 45%,#e9eaee 85%)}
+.tile.whole.wide {background:#76787b}
+.tile.whole.wide picture {inset:0 0 0 auto;width:auto;height:100%;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.tile.whole.wide img {width:auto;height:100%}
 .tile.words .tile-text {inset:0;align-content:center;justify-items:center;padding:16px;background:none;color:var(--muted);text-align:center}
-.tile.words strong {font-size:clamp(40px,4.6vw,78px);letter-spacing:-.06em;line-height:1;color:var(--accent)}
+.tile.words strong {font-size:clamp(36px,3.4vw,60px);letter-spacing:-.06em;line-height:1;color:var(--accent)}
 .spec-all {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw;margin-top:clamp(28px,3vw,48px)}
 .spec-all[hidden] {display:none}
 .spec-all h3 {margin:0 0 10px;font-size:14px;font-weight:500;color:var(--accent)}
@@ -71,7 +73,6 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
   .spec-all a:hover span {color:var(--accent)}
 }
 @media(max-width:1000px) {
-  .tiles {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,40vw,300px)}
   .spec-all {grid-template-columns:1fr;gap:36px}
 }
 
@@ -88,7 +89,6 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
 .reel figcaption strong {color:var(--ink)}
 .technical.reel .plate img {object-position:50% 50%}
 [data-theme=dark] .technical .plate img {filter:brightness(.8)}
-.book .opener.between {margin-bottom:clamp(40px,5vw,80px)}
 .book .opener.dream {margin:0;padding:clamp(40px,7vw,110px) 6vw clamp(110px,15vw,240px);line-height:1.08}
 .dream span {display:block}
 .reel.ready figure:not(.current) .plate {opacity:.45}
@@ -140,7 +140,7 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
   .chapter>.caption .label {margin-bottom:6px;color:var(--accent-photo)}
   .chapter>.caption h2 {font-size:clamp(24px,2.2vw,34px)}
   .chapter>.caption>p {margin-top:6px;font-size:clamp(13px,1.2vw,15px);line-height:1.4;text-align:left;color:#ffffffd9}
-  :is(#performance,#exterior)>.caption {align-self:start}
+  #performance>.caption {align-self:start}
   .chapter>.figures {align-self:end;justify-self:center;width:min(1000px,100% - 2*clamp(16px,2.4vw,36px));margin-bottom:clamp(16px,2.4vw,36px);padding:clamp(16px,1.8vw,26px) clamp(20px,2.6vw,38px)}
   .chapter>.figures dt {margin-top:6px;color:#ffffffd9}
   .chapter>.figures dd {font-size:clamp(34px,4.2vw,64px);font-weight:300}
@@ -154,13 +154,12 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
   .cover {border-bottom:calc(100lvh - 100svh + 160px) solid transparent;min-height:calc(100lvh + 160px);background-origin:border-box}
 }
 @media(max-width:760px) {
+  .tiles {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(138px,33vw,250px);width:100%}
   .book h2 {font-size:30px}
   .figures dl {grid-template-columns:repeat(2,auto);justify-content:stretch}
   .figures dd {font-size:15vw}
   .caption {display:block}
   .caption>p {text-align:left;margin-top:10px}
-  #interior>.plate img {aspect-ratio:4/3}
-  .duo {grid-template-columns:1fr;gap:32px}
   .about {grid-template-columns:1fr;gap:28px}
   .about a {margin-right:16px}
   .games figure {order:0}
@@ -173,14 +172,9 @@ body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
   .technical.reel .plate img {aspect-ratio:16/9}
   .reel-nav .step {display:none}
   .book .opener.dream {font-size:clamp(34px,11.2vw,80px)}
-  .blueprint svg {width:88vw}
-  .blueprint .heavy {stroke-width:1px}
-  .blueprint .fine {stroke-width:.5px}
 }
 @media(prefers-reduced-motion:no-preference) {
   [data-fade] {transition:opacity .9s ease-out,translate .9s cubic-bezier(.2,.6,.3,1)}
   [data-fade].pending {opacity:0;translate:0 18px}
   .dream span+span {transition-delay:.7s}
-  .blueprint svg {clip-path:inset(-2px);transition:clip-path 1.5s .15s cubic-bezier(.5,0,.2,1)}
-  .blueprint.undrawn svg {clip-path:inset(-2px 100% -2px -2px);transition:none}
 }

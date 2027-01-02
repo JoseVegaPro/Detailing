@@ -6,6 +6,10 @@
 .cover .label {color:var(--muted)}
 .label i {background:var(--accent)}
 
+/* Safari colours the strip behind the clock from the page body, so at the top of the page match the cover. */
+body:has(.cover):has(.mast:not(.scrolled)) {background:#dedfe4}
+[data-theme=dark] body:has(.cover):has(.mast:not(.scrolled)) {background:#121116}
+
 /* Intro: the outline draws from nose to tail, then gives way to the car. */
 .reveal-car {position:relative}
 .opening {display:none}

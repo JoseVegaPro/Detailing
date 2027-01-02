@@ -134,7 +134,7 @@ document.querySelectorAll('.reel').forEach(reel => {
   if (!page.contains('intro')) return;
   const reveal = () => page.add('revealed');
   const read = Promise.all(document.querySelector('.opening').getAnimations({subtree: true}).map(item => item.finished))
-    .then(() => new Promise(done => setTimeout(done, 900)));
+    .then(() => new Promise(done => setTimeout(done, 2300)));
   const loaded = document.querySelector('.cover .plate img').decode().catch(() => {});
   Promise.all([read, loaded]).then(reveal, reveal);
   for (const type of ['pointerdown', 'wheel', 'touchmove', 'keydown']) addEventListener(type, reveal, {once: true, passive: true});

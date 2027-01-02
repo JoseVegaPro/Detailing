@@ -275,7 +275,7 @@
     const id = location.hash.slice(1);
     if (!id) return;
     const alias = /^(paint|courtyard|studio|exterior)/.test(id) ? 'exterior' :
-      /^(cabin|interior)/.test(id) ? 'interior' : id.startsWith('driving') ? 'driving' : 'care-overview';
+      /^(cabin|interior|driving)/.test(id) ? 'interior' : 'care-overview';
     const target = document.getElementById(id);
     if (!target && document.body.classList.contains('book')) {
       document.getElementById(alias)?.scrollIntoView();

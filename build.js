@@ -278,7 +278,7 @@
       /^(cabin|interior)/.test(id) ? 'interior' : id.startsWith('driving') ? 'driving' : 'care-overview';
     const target = document.getElementById(id);
     if (!target && document.body.classList.contains('book')) {
-      document.getElementById(alias).scrollIntoView();
+      document.getElementById(alias)?.scrollIntoView();
     }
   }
   restoreLink();

@@ -1,6 +1,7 @@
-/* The Build page only: spec photo switching and soft entrances. */
+/* The Build: spec photo switching. About has none. */
 (() => {
   const stage = document.querySelector('.spec-photo .plate');
+  if (!stage) return;
   const frame = stage.querySelector('picture');
   const rows = [...document.querySelectorAll('.spec button')];
   let latest = rows[0];
@@ -33,7 +34,9 @@
     row.addEventListener('focus', () => { if (row.matches(':focus-visible')) show(row); });
     row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(row); });
   }
-
+})();
+/* Both pages: soft entrances. */
+(() => {
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {

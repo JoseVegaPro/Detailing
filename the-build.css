@@ -1,4 +1,4 @@
-/* The Build page only. Loads after build.css. */
+/* The Build and About pages. Loads after build.css. */
 :root[data-theme=dark] {--bg:#121116}
 .book h1 {letter-spacing:-.06em}
 .book h2 {font-size:clamp(28px,3vw,46px);letter-spacing:-.045em;line-height:1.1}
@@ -39,7 +39,9 @@
 .about figure {margin:0}
 .about img {display:block;width:100%;height:auto}
 .about figcaption {margin-top:10px;font-size:14px;color:var(--muted)}
-.about h2 {margin:10px 0 18px}
+.about:first-child {padding-top:calc(var(--bar) + clamp(28px,6vw,96px))}
+.about h1 {font-size:clamp(34px,4.4vw,68px);line-height:1.05}
+.about :is(h1,h2) {margin:10px 0 18px}
 .about p:not(.label) {max-width:44ch;font-size:18px;line-height:1.6;color:var(--muted)}
 .about p+p {margin-top:14px}
 .games {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -47,7 +49,10 @@
 .track {padding-bottom:clamp(56px,8vw,120px);grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,48px)}
 .track p:not(.label) {max-width:60ch}
 .track-photos {display:grid;grid-template-columns:16fr 9fr 16fr;gap:clamp(8px,1.2vw,18px)}
-.about a {display:inline-block;margin-top:24px;padding:8px 0;color:var(--accent);border-bottom:1px solid}
+.signoff {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin:0 8vw;padding:clamp(32px,4vw,60px) 0;border-top:1px solid var(--line)}
+.signoff p {font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1.2}
+.signoff a {padding:8px 0;color:var(--accent);border-bottom:1px solid}
+.about a {display:inline-block;margin:24px 28px 0 0;padding:8px 0;color:var(--accent);border-bottom:1px solid}
 
 /* Glass over the big photos. Smaller screens keep the text below, so the car stays clear. */
 @media(min-width:761px) and (min-height:501px) {
@@ -73,7 +78,6 @@
 @media(hover:none) {
   :root:not([data-theme=dark]) {--cover:linear-gradient(#dedfe4 40svh,#eeeff2 85svh,#eeeff2 calc(100% - 90px),#fff)}
   .cover {border-bottom:calc(100lvh - 100svh + 160px) solid transparent;min-height:calc(100lvh + 160px);background-origin:border-box}
-  #about {padding-top:16px}
 }
 @media(hover:hover) {
   .spec li button:hover span {color:var(--accent)}
@@ -87,6 +91,7 @@
   #interior>.plate img,#driving>.plate img {aspect-ratio:4/3}
   .duo {grid-template-columns:1fr;gap:32px}
   .about {grid-template-columns:1fr;gap:28px}
+  .about a {margin-right:16px}
   .games figure {order:0}
   .track-photos {grid-template-columns:9fr 16fr}
   .track-photos :first-child {grid-column:1/-1}

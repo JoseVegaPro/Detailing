@@ -11,13 +11,14 @@
   let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   try { theme = localStorage.getItem('wash-log-theme') || theme; } catch {}
   document.documentElement.dataset.theme = theme;
+  if (location.hash === '#about') location.replace('about.html'); // it used to be a section here
 </script>
 
 <link rel="stylesheet" href="build.css?v=wash47">
-<link rel="stylesheet" href="the-build.css?v=13">
+<link rel="stylesheet" href="the-build.css?v=14">
 
-<script defer src="build.js"></script>
-<script defer src="the-build.js"></script>
+<script defer src="build.js?v=wash41"></script>
+<script defer src="the-build.js?v=2"></script>
 
 </head>
 <body class="book" id="top">
@@ -27,6 +28,7 @@
   <nav aria-label="Main">
     <a href="index.html#build" aria-current="page">The Build</a>
     <a href="wash.html">Car Care</a>
+    <a href="about.html">About</a>
     <button class="lighting" aria-label="Night mode" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
   </nav>
 </header>
@@ -38,30 +40,8 @@
   <a class="plate" href="assets/studio/day/01-front-three-quarter.jpg" data-night="assets/urban/night/01-front-three-quarter.jpg" aria-label="Enlarge 911 Carrera GTS in Ice Grey Metallic"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact/urban/night/01-front-three-quarter.webp 800w, assets/urban/night/01-front-three-quarter.jpg 1920w"><img src="assets/studio/day/01-front-three-quarter.jpg" srcset="assets/compact/studio/day/01-front-three-quarter.webp 800w, assets/studio/day/01-front-three-quarter.jpg 1920w" sizes="100vw" alt="911 Carrera GTS in Ice Grey Metallic" width="1920" height="1080" fetchpriority="high"></picture></a>
   <div class="folio">
     <span><b class="paint"></b>Ice Grey Metallic</span>
-    <a href="#about">Explore <span aria-hidden="true">↓</span></a>
+    <a href="#exterior">Explore <span aria-hidden="true">↓</span></a>
     <span><b class="hide"></b>Classic Cognac</span>
-  </div>
-</section>
-<section id="about" class="about" data-fade>
-  <figure><img src="assets/jose-at-the-wheel.webp" srcset="assets/compact/jose-at-the-wheel.webp 800w, assets/jose-at-the-wheel.webp 1600w" sizes="(max-width:639px) 84vw, 36vw" alt="Jose at the wheel of a Porsche 911 convertible" width="1600" height="1200" loading="lazy"><figcaption>991.2 Cabrio S in Germany</figcaption></figure>
-  <div><p class="label">About</p><h2>Hi, I’m Jose</h2>
-    <p>I’m passionate about engineering. I tinker a lot, and I’m always exploring how to build new solutions.</p>
-    <p>Cars have been a big part of my life, and I really enjoy driving. I had a great opportunity in Germany, where I got to have a 991.2 Cabrio S. Tinkering in the Porsche Configurator became something I would do for fun.</p>
-    <p>I was always drawn to the GTS. As an engineer I’m weighing many things, and it’s the car that fits me. I made this site to keep the story of mine in one place: how I specified it, how it was built and how I look after it.</p>
-    <a href="wash.html">See how I care for it <span aria-hidden="true">→</span></a></div>
-</section>
-<section class="about games" data-fade>
-  <figure><img src="assets/gran-turismo.webp" srcset="assets/compact/gran-turismo.webp 800w, assets/gran-turismo.webp 1600w" sizes="(max-width:760px) 84vw, 44vw" alt="Four race cars in a corner in Gran Turismo, with a turquoise and white Porsche 911 in the middle" width="1600" height="900" loading="lazy"></figure>
-  <div><p class="label">Games</p><h2>From GT2 to GT7</h2>
-    <p>I’ve played Gran Turismo from GT2 to GT7, and the original Forza. I remember creating tunes and finding the best setups. In GT7 I also enjoyed creating liveries and modifying others.</p></div>
-</section>
-<section class="about track" data-fade>
-  <div><p class="label">Porsche Experience Center Tokyo</p><h2>A rainy day in the GTS</h2>
-    <p>My new 911 came with a Porsche Experience session. I really got to enjoy the 992.2 GTS and learn about it. It was a rainy day, and the traction still impressed me.</p></div>
-  <div class="track-photos">
-    <img src="assets/pec-tokyo-911.webp" srcset="assets/compact/pec-tokyo-911.webp 800w, assets/pec-tokyo-911.webp 1600w" sizes="(max-width:760px) 84vw, 32vw" alt="A lime green 911 covered in raindrops at Porsche Experience Center Tokyo" width="1600" height="1200" loading="lazy">
-    <img src="assets/pec-tokyo-track.webp" srcset="assets/compact/pec-tokyo-track.webp 800w, assets/pec-tokyo-track.webp 1200w" sizes="(max-width:760px) 30vw, 18vw" alt="A red and white 911 crossing a bridge on the wet track" width="1200" height="1600" loading="lazy">
-    <img src="assets/pec-tokyo-dream.webp" srcset="assets/compact/pec-tokyo-dream.webp 800w, assets/pec-tokyo-dream.webp 1600w" sizes="(max-width:760px) 53vw, 32vw" alt="A gold wall with the word Dream in English and Japanese" width="1600" height="1200" loading="lazy">
   </div>
 </section>
 <section id="exterior" class="chapter">
@@ -143,6 +123,7 @@
     <figure data-fade><a class="plate" href="assets/factory/03-right-side.jpg" data-night="assets/factory/03-right-side.jpg" aria-label="Enlarge The assembled 911 from the right"><picture><img src="assets/factory/03-right-side.jpg" srcset="assets/compact/factory/03-right-side.webp 800w, assets/factory/03-right-side.jpg 2000w" sizes="(min-width: 761px) 45vw, 100vw" alt="The assembled 911 from the right" width="2000" height="1333" loading="lazy"></picture></a><figcaption>The other side, with the fuel flap</figcaption></figure>
   </div>
 </section>
+<section class="signoff" data-fade><p>I’m Jose, and this is my 911.</p><a href="about.html">Read my story <span aria-hidden="true">→</span></a></section>
 </main>
 <footer class="end" id="care-overview"><a href="index.html">J. Vega</a><span>Made with <span role="img" aria-label="love">❤️</span> by Jose Vega</span><a href="#top">Back to top ↑</a></footer>
 </body>
